@@ -3,6 +3,7 @@ import { MapPin, ArrowRight } from "lucide-react";
 import { CITIES_DATA } from "../data/cities";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
+import { generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 
 interface CitiesIndexProps {
   onNavigate: (path: string) => void;
@@ -13,6 +14,22 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
     { label: "Cidades Atendidas" }
   ];
 
+  const collectionSchema = generateCollectionPageSchema(
+    "Cidades Atendidas na Região dos Lagos RJ | Construtor Legalizado",
+    "Cidades atendidas com construtor legalizado e equipe completa: São Pedro da Aldeia, Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama e Saquarema RJ.",
+    "/cidades",
+    CITIES_DATA.map((c) => ({
+      name: `${c.name} - RJ`,
+      url: `/${c.slug}/`,
+      description: c.heroText,
+    }))
+  );
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Início", url: "/" },
+    { name: "Cidades Atendidas", url: "/cidades" },
+  ]);
+
   return (
     <div className="w-full bg-white">
       {/* SEO Dinâmico e Canonical Oficial do Índice de Cidades */}
@@ -20,6 +37,7 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
         title="Cidades Atendidas | Construção e Reformas em São Pedro da Aldeia RJ"
         description="Cidades atendidas com construtor legalizado e equipe completa: São Pedro da Aldeia, Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama e Saquarema RJ."
         path="/cidades"
+        jsonLd={[collectionSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">
@@ -86,13 +104,17 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              <button
-                onClick={() => onNavigate(`/${city.slug}`)}
+              <a
+                href={`/${city.slug}/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/${city.slug}/`);
+                }}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#0a2540] hover:bg-[#0284c7] text-white text-sm font-bold py-3 px-4 rounded-xl transition-colors cursor-pointer"
               >
                 <span>Ver serviços em {city.name}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           ))}
         </div>

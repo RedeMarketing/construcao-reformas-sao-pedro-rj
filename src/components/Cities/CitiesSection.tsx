@@ -36,13 +36,17 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
               </p>
             </div>
 
-            <button
-              onClick={() => onSelectCity(primaryCity.slug)}
+            <a
+              href={`/${primaryCity.slug}/`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCity(primaryCity.slug);
+              }}
               className="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition-all cursor-pointer"
             >
               <span>Ver Bairros de {primaryCity.name}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           {/* Quick list of neighborhoods in São Pedro da Aldeia */}
@@ -66,9 +70,13 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
         {/* Grid of Other 6 Cities */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {otherCities.map((city) => (
-            <div
+            <a
               key={city.slug}
-              onClick={() => onSelectCity(city.slug)}
+              href={`/${city.slug}/`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCity(city.slug);
+              }}
               className="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-sky-300 transition-all cursor-pointer flex flex-col justify-between"
             >
               <div>
@@ -102,7 +110,7 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
                 <span>Página da Cidade</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
-            </div>
+            </a>
           ))}
         </div>
 

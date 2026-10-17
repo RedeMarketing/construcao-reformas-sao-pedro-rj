@@ -99,12 +99,14 @@ export function getCitiesIndexMetadata(): PageMetadata {
 }
 
 export function getServiceMetadata(service: ServiceItem): PageMetadata {
+  const title = service.seoTitle || `${service.name} em São Pedro da Aldeia e Região | Construtor Legalizado`;
+  const description = service.seoDescription || service.shortDescription;
   return {
-    title: `${service.name} em São Pedro da Aldeia e Região | Construtor Legalizado`,
-    description: service.shortDescription,
+    title,
+    description,
     canonical: buildCanonicalUrl(`/servicos/${service.slug}`),
-    ogTitle: `${service.name} em São Pedro da Aldeia RJ`,
-    ogDescription: service.shortDescription,
+    ogTitle: title,
+    ogDescription: description,
     ogImage: service.heroImage || APP_CONFIG.defaultOgImage,
   };
 }
@@ -156,10 +158,10 @@ export function getContactMetadata(): PageMetadata {
 export function getPrivacyPolicyMetadata(): PageMetadata {
   return {
     title: `Política de Privacidade | ${BUSINESS_DATA.name}`,
-    description: "Saiba como tratamos suas informações e dados pessoais conforme a Lei Geral de Proteção de Dados (LGPD).",
+    description: "Política de privacidade e proteção de dados pessoais (LGPD) para solicitações de orçamento e serviços de construção civil em São Pedro da Aldeia RJ.",
     canonical: buildCanonicalUrl("/politica-de-privacidade"),
     ogTitle: `Política de Privacidade | ${BUSINESS_DATA.name}`,
-    ogDescription: "Privacidade e proteção de dados pessoais.",
+    ogDescription: "Política de privacidade e proteção de dados pessoais (LGPD) em nossos serviços.",
     ogImage: APP_CONFIG.defaultOgImage,
   };
 }
@@ -167,7 +169,7 @@ export function getPrivacyPolicyMetadata(): PageMetadata {
 export function getTermsOfUseMetadata(): PageMetadata {
   return {
     title: `Termos de Uso | ${BUSINESS_DATA.name}`,
-    description: "Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas.",
+    description: "Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas em São Pedro da Aldeia e Região dos Lagos.",
     canonical: buildCanonicalUrl("/termos-de-uso"),
     ogTitle: `Termos de Uso | ${BUSINESS_DATA.name}`,
     ogDescription: "Termos e condições de uso dos serviços e simulações do site.",
@@ -211,9 +213,15 @@ export function updateDocumentMeta(meta: PageMetadata) {
   // 3. Meta Description
   setMeta("name", "description", meta.description);
 
-  // 4. Tag Canonical - Busca por tag existente ou cria nova
-  let linkCanonical = document.querySelector('link[rel="canonical"]');
-  if (!linkCanonical) {
+  // 4. Tag Canonical - Busca por tag existente ou cria nova (garantindo apenas 1 canonical)
+  const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+  let linkCanonical: HTMLLinkElement;
+  if (existingCanonicals.length > 0) {
+    linkCanonical = existingCanonicals[0] as HTMLLinkElement;
+    for (let i = 1; i < existingCanonicals.length; i++) {
+      existingCanonicals[i].remove();
+    }
+  } else {
     linkCanonical = document.createElement("link");
     linkCanonical.setAttribute("rel", "canonical");
     document.head.appendChild(linkCanonical);

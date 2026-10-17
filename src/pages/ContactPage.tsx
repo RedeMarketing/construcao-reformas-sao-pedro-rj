@@ -3,6 +3,7 @@ import { Phone, Clock, MapPin, Mail, MessageSquare } from "lucide-react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
 import { SEO } from "../components/SEO";
+import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../utils/whatsapp";
 
@@ -15,6 +16,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     { label: "Contato" }
   ];
 
+  const pageSchema = generateWebPageSchema(
+    "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
+    "Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região.",
+    "/contato"
+  );
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Início", url: "/" },
+    { name: "Contato", url: "/contato" },
+  ]);
+
   return (
     <div className="w-full bg-white">
       {/* SEO Dinâmico e Canonical Oficial da Página de Contato */}
@@ -22,6 +34,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         title="Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ"
         description="Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região."
         path="/contato"
+        jsonLd={[pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">

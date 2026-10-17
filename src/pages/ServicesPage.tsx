@@ -14,6 +14,7 @@ import {
 import { SERVICES_DATA } from "../data/services";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
+import { generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 
 interface ServicesPageProps {
   onNavigate: (path: string) => void;
@@ -23,6 +24,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
   const breadcrumbs = [
     { label: "Serviços" }
   ];
+
+  const collectionSchema = generateCollectionPageSchema(
+    "Serviços de Construção Civil e Reformas em São Pedro da Aldeia RJ",
+    "Soluções completas para construção residencial Região dos Lagos e reforma de casas com construtor legalizado.",
+    "/servicos",
+    SERVICES_DATA.map((s) => ({
+      name: s.name,
+      url: `/servicos/${s.slug}/`,
+      description: s.shortDescription,
+    }))
+  );
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Início", url: "/" },
+    { name: "Serviços", url: "/servicos" },
+  ]);
 
   const getIcon = (name: string) => {
     switch (name) {
@@ -44,6 +61,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         title="Serviços de Construção e Reforma | São Pedro da Aldeia RJ"
         description="Conheça nossas soluções completas: construção nova do zero, reformas residenciais e comerciais, telhados, pisos, áreas gourmet e instalações com construtor legalizado."
         path="/servicos"
+        jsonLd={[collectionSchema, breadcrumbSchema]}
       />
 
       <div className="bg-white/80 backdrop-blur-sm border-b border-slate-200/80">
@@ -95,13 +113,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <button
-                    onClick={() => onNavigate(`/servicos/${service.slug}`)}
+                  <a
+                    href={`/servicos/${service.slug}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/servicos/${service.slug}/`);
+                    }}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284c7] hover:underline cursor-pointer"
                   >
                     <span>Ver detalhes do serviço</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
               </div>
             );

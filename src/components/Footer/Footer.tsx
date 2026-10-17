@@ -126,22 +126,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2.5 text-sm">
               {SERVICES_DATA.map((srv) => (
                 <li key={srv.slug}>
-                  <button
-                    onClick={() => handleLinkClick(`/servicos/${srv.slug}`)}
+                  <a
+                    href={`/servicos/${srv.slug}/`}
+                    onClick={(e) => handleLinkClick(`/servicos/${srv.slug}/`, e)}
                     className="text-slate-400 hover:text-white transition-colors text-left flex items-center gap-1.5 group cursor-pointer"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 text-[#0284c7] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#0284c7] opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                     <span>{srv.name}</span>
-                  </button>
+                  </a>
                 </li>
               ))}
               <li className="pt-1">
-                <button
-                  onClick={() => handleLinkClick("/servicos")}
-                  className="text-xs font-bold text-[#38bdf8] hover:underline cursor-pointer"
+                <a
+                  href="/servicos/"
+                  onClick={(e) => handleLinkClick("/servicos/", e)}
+                  className="text-xs font-bold text-[#38bdf8] hover:underline cursor-pointer inline-block"
                 >
                   Ver todos os serviços →
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -155,8 +157,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2 text-sm">
               {CITIES_DATA.map((city) => (
                 <li key={city.slug}>
-                  <button
-                    onClick={() => handleLinkClick(`/${city.slug}`)}
+                  <a
+                    href={`/${city.slug}/`}
+                    onClick={(e) => handleLinkClick(`/${city.slug}/`, e)}
                     className="text-slate-400 hover:text-white transition-colors text-left flex items-center justify-between w-full group cursor-pointer"
                   >
                     <span className="group-hover:translate-x-1 transition-transform">
@@ -167,16 +170,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                         Sede
                       </span>
                     )}
-                  </button>
+                  </a>
                 </li>
               ))}
               <li className="pt-1">
-                <button
-                  onClick={() => handleLinkClick("/cidades")}
-                  className="text-xs font-bold text-[#38bdf8] hover:underline cursor-pointer"
+                <a
+                  href="/cidades/"
+                  onClick={(e) => handleLinkClick("/cidades/", e)}
+                  className="text-xs font-bold text-[#38bdf8] hover:underline cursor-pointer inline-block"
                 >
                   Ver cidades atendidas na região →
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -189,44 +193,49 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button
-                  onClick={() => handleLinkClick("/")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/"
+                  onClick={(e) => handleLinkClick("/", e)}
+                  className="text-slate-400 hover:text-white transition-colors cursor-pointer block"
                 >
                   Página Inicial
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick("/calculadora-de-construcao-e-reforma")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer text-[#38bdf8] font-semibold"
+                <a
+                  href="/calculadora-de-construcao-e-reforma/"
+                  onClick={(e) => handleLinkClick("/calculadora-de-construcao-e-reforma/", e)}
+                  className="text-[#38bdf8] font-semibold hover:text-white transition-colors cursor-pointer block"
                 >
                   Calculadora de Obra e Reforma
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick("/#vantagens")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/#vantagens"
+                  onClick={(e) => handleLinkClick("/#vantagens", e)}
+                  className="text-slate-400 hover:text-white transition-colors cursor-pointer block"
                 >
                   Vantagens do Construtor Legalizado
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick("/sobre")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/sobre/"
+                  onClick={(e) => handleLinkClick("/sobre/", e)}
+                  className="text-slate-400 hover:text-white transition-colors cursor-pointer block"
                 >
                   Sobre Nossa Empresa
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick("/contato")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/contato/"
+                  onClick={(e) => handleLinkClick("/contato/", e)}
+                  className="text-slate-400 hover:text-white transition-colors cursor-pointer block"
                 >
                   Fale Conosco
-                </button>
+                </a>
               </li>
             </ul>
 
@@ -250,19 +259,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              onClick={() => handleLinkClick("/politica-de-privacidade")}
+            <a
+              href="/politica-de-privacidade/"
+              onClick={(e) => handleLinkClick("/politica-de-privacidade/", e)}
               className="hover:text-slate-300 transition-colors cursor-pointer"
             >
               Política de Privacidade
-            </button>
+            </a>
             <span>•</span>
-            <button
-              onClick={() => handleLinkClick("/termos-de-uso")}
+            <a
+              href="/termos-de-uso/"
+              onClick={(e) => handleLinkClick("/termos-de-uso/", e)}
               className="hover:text-slate-300 transition-colors cursor-pointer"
             >
               Termos de Uso
-            </button>
+            </a>
             <span>•</span>
             <span className="text-slate-400">São Pedro da Aldeia - RJ</span>
           </div>

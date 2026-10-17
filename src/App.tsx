@@ -30,15 +30,16 @@ import {
   getNotFoundMetadata
 } from "./seo/seoUtils";
 
-export default function App() {
-  // Normalize current path from window.location
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps = {}) {
+  // Normalize current path from window.location or initialPath
   const getCleanPath = () => {
+    if (initialPath) return initialPath;
     if (typeof window === "undefined") return "/";
     let p = window.location.pathname;
-    // Strip trailing slash if not root
-    if (p.length > 1 && p.endsWith("/")) {
-      p = p.slice(0, -1);
-    }
     return p || "/";
   };
 
@@ -46,16 +47,23 @@ export default function App() {
 
   useEffect(() => {
     const handleLocationChange = () => {
-      setCurrentPath(getCleanPath());
+      setCurrentPath(window.location.pathname || "/");
     };
 
     window.addEventListener("popstate", handleLocationChange);
     return () => window.removeEventListener("popstate", handleLocationChange);
   }, []);
 
+  // Normaliza o caminho para comparação de rotas (remove barras extras e trailing slashes para matching)
+  const normalizedRoute = (() => {
+    const p = currentPath.split("?")[0].split("#")[0];
+    const stripped = p.replace(/^\/+|\/+$/g, "");
+    return stripped ? `/${stripped}` : "/";
+  })();
+
   // Global SEO effect: atualiza dinamicamente as tags canônicas, title e meta description a cada mudança de rota
   useEffect(() => {
-    const path = currentPath;
+    const path = normalizedRoute;
 
     // 1. Home
     if (path === "/" || path === "") {
@@ -94,7 +102,10 @@ export default function App() {
 
     // 6. Página específica de Serviço
     if (path.startsWith("/servicos/")) {
-      const serviceSlug = path.replace("/servicos/", "");
+      let serviceSlug = path.replace("/servicos/", "").replace(/\/$/, "");
+      if (serviceSlug === "instalacoes-hidraulicas-e-redes-de-esgoto") {
+        serviceSlug = "instalacoes-hidraulicas-e-esgoto";
+      }
       const matchedService = SERVICES_DATA.find((s) => s.slug === serviceSlug);
       if (matchedService) {
         updateDocumentMeta(getServiceMetadata(matchedService));
@@ -126,23 +137,25 @@ export default function App() {
 
     // 10. 404 Not Found (com noindex: true)
     updateDocumentMeta(getNotFoundMetadata());
-  }, [currentPath]);
+  }, [normalizedRoute]);
 
   const navigateTo = (path: string) => {
-    let clean = path;
-    if (clean.length > 1 && clean.endsWith("/")) {
-      clean = clean.slice(0, -1);
+    // Formata o caminho canônico com barra final se não for raiz, em conformidade com o sitemap.xml
+    const cleanSegment = path.split("?")[0].split("#")[0].replace(/^\/+|\/+$/g, "");
+    const canonicalPath = cleanSegment ? `/${cleanSegment}/` : "/";
+
+    if (typeof window !== "undefined" && window.location.pathname !== canonicalPath) {
+      window.history.pushState({}, "", canonicalPath);
     }
-    if (window.location.pathname !== clean) {
-      window.history.pushState({}, "", clean);
+    setCurrentPath(canonicalPath);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    setCurrentPath(clean);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Route matching logic
   const renderCurrentRoute = () => {
-    const path = currentPath;
+    const path = normalizedRoute;
 
     // 1. Home
     if (path === "/" || path === "") {
@@ -176,7 +189,10 @@ export default function App() {
 
     // 6. Service detail page (/servicos/construcao-nova-do-zero, etc.)
     if (path.startsWith("/servicos/")) {
-      const serviceSlug = path.replace("/servicos/", "");
+      let serviceSlug = path.replace("/servicos/", "").replace(/\/$/, "");
+      if (serviceSlug === "instalacoes-hidraulicas-e-redes-de-esgoto") {
+        serviceSlug = "instalacoes-hidraulicas-e-esgoto";
+      }
       const matchedService = SERVICES_DATA.find((s) => s.slug === serviceSlug);
       if (matchedService) {
         return <ServiceDetailPage service={matchedService} onNavigate={navigateTo} />;

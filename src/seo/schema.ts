@@ -127,3 +127,61 @@ export function generateWebSiteSchema() {
     }
   };
 }
+
+export function generateWebApplicationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Obra e Reforma | São Pedro da Aldeia RJ",
+    "url": `${BUSINESS_DATA.baseUrl}/calculadora-de-construcao-e-reforma/`,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "description": "Simulador interativo de obras residenciais e comerciais para cálculo de prazos, etapas e equipe necessária na Região dos Lagos RJ.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL"
+    }
+  };
+}
+
+export function generateWebPageSchema(title: string, description: string, url: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": title,
+    "description": description,
+    "url": url.startsWith("http") ? url : `${BUSINESS_DATA.baseUrl}${url.endsWith("/") ? url : `${url}/`}`,
+    "publisher": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": BUSINESS_DATA.name,
+      "url": BUSINESS_DATA.baseUrl
+    }
+  };
+}
+
+export function generateCollectionPageSchema(
+  title: string, 
+  description: string, 
+  url: string,
+  items: { name: string; url: string; description?: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": title,
+    "description": description,
+    "url": url.startsWith("http") ? url : `${BUSINESS_DATA.baseUrl}${url.endsWith("/") ? url : `${url}/`}`,
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": items.map((item, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": item.name,
+        "url": item.url.startsWith("http") ? item.url : `${BUSINESS_DATA.baseUrl}${item.url}`,
+        "description": item.description
+      }))
+    }
+  };
+}

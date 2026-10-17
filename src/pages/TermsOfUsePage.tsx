@@ -1,6 +1,7 @@
 import React from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
+import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
 
 interface TermsOfUsePageProps {
@@ -12,13 +13,25 @@ export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({ onNavigate }) =>
     { label: "Termos de Uso" }
   ];
 
+  const pageSchema = generateWebPageSchema(
+    `Termos de Uso | ${BUSINESS_DATA.name}`,
+    "Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas em São Pedro da Aldeia e Região dos Lagos.",
+    "/termos-de-uso"
+  );
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Início", url: "/" },
+    { name: "Termos de Uso", url: "/termos-de-uso" },
+  ]);
+
   return (
     <div className="w-full bg-white">
       {/* SEO Dinâmico e Canonical Oficial dos Termos de Uso */}
       <SEO
         title={`Termos de Uso | ${BUSINESS_DATA.name}`}
-        description="Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas."
+        description="Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas em São Pedro da Aldeia e Região dos Lagos."
         path="/termos-de-uso"
+        jsonLd={[pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">

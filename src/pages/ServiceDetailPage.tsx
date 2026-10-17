@@ -11,7 +11,8 @@ import {
   Clock,
   Sparkles
 } from "lucide-react";
-import { ServiceItem } from "../data/services";
+import { ServiceItem, SERVICES_DATA } from "../data/services";
+import { CITIES_DATA } from "../data/cities";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
@@ -281,6 +282,91 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
 
           </div>
 
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* LINKAGEM INTERNA: CIDADES ATENDIDAS PARA ESTE SERVIÇO                     */}
+      {/* ========================================================================= */}
+      <section className="py-12 bg-white border-t border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0a2540] tracking-tight mb-2">
+              Atendimento Regional de {service.name}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600">
+              Levamos equipe completa, construtor legalizado e materiais de qualidade para as principais cidades da Região dos Lagos RJ.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+            {CITIES_DATA.map((city) => (
+              <a
+                key={city.slug}
+                href={`/${city.slug}/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/${city.slug}/`);
+                }}
+                className="p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col justify-between group cursor-pointer"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-bold text-[#0284c7] flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{city.stateCode}</span>
+                  </span>
+                  {city.isPrimary && (
+                    <span className="text-[10px] bg-sky-100 text-[#0284c7] font-extrabold px-1.5 py-0.5 rounded">
+                      Sede
+                    </span>
+                  )}
+                </div>
+                <span className="text-sm sm:text-base font-bold text-[#0a2540] group-hover:text-[#0284c7] transition-colors">
+                  {city.name}
+                </span>
+                <span className="text-xs text-slate-500 mt-1 line-clamp-1">
+                  {city.neighborhoods.slice(0, 3).join(", ")}
+                </span>
+              </a>
+            ))}
+            <a
+              href="/cidades/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/cidades/");
+              }}
+              className="p-4 rounded-2xl bg-[#0a2540] hover:bg-[#0284c7] text-white transition-all flex flex-col items-center justify-center text-center group cursor-pointer"
+            >
+              <span className="text-xs font-semibold text-slate-300">Ver Todas as</span>
+              <span className="text-sm sm:text-base font-bold mt-0.5 flex items-center gap-1">
+                <span>Cidades Atendidas</span>
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </a>
+          </div>
+
+          {/* Outros Serviços Especializados */}
+          <div className="pt-8 border-t border-slate-100">
+            <h3 className="text-lg font-bold text-[#0a2540] mb-4 text-center">
+              Outros Serviços de Construção e Reformas na Região
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {SERVICES_DATA.filter((s) => s.slug !== service.slug).map((s) => (
+                <a
+                  key={s.slug}
+                  href={`/servicos/${s.slug}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/servicos/${s.slug}/`);
+                  }}
+                  className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 hover:text-[#0284c7] text-slate-700 transition-colors cursor-pointer"
+                >
+                  <span>{s.name}</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

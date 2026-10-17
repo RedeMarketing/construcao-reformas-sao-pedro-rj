@@ -4,7 +4,9 @@
  */
 
 export const SITE_DOMAIN = "construcaoreformasemsaopedro.com";
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string) || "https://construcaoreformasemsaopedro.com";
+export const SITE_URL = (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) 
+  ? (import.meta.env.VITE_SITE_URL as string) 
+  : "https://construcaoreformasemsaopedro.com";
 
 export const APP_CONFIG = {
   domain: SITE_DOMAIN,

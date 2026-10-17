@@ -43,8 +43,8 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     category: "Obras do Zero",
     imageUrl: "/images/Fundação e alvenaria, Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ. (2).jpg",
     alt: "Fundação e alvenaria, Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ.",
-    serviceSlug: "construcao-residencial-comercial",
-    serviceName: "Construção Nova Residencial e Comercial",
+    serviceSlug: "construcao-de-casas-e-obras-do-zero",
+    serviceName: "Construção de Casas e Obras do Zero",
     headline: "Fundações Sólidas e Alvenaria com Proteção Contra Maresia",
     contextDescription:
       "A fundação é a alma de qualquer construção segura. Em São Pedro da Aldeia e região litorânea, executamos sapatas, estacas e vigas baldrames com impermeabilização dupla e recobrimento reforçado de concreto, blindando a estrutura contra o salitre e a umidade do solo.",
@@ -67,8 +67,8 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     category: "Coberturas",
     imageUrl: "/images/Telhados, Vigamentos e Calhas em São Pedro da Aldeia rj e Regiao dos Lagos.jpg",
     alt: "Telhados, Vigamentos e Calhas em São Pedro da Aldeia rj e Regiao dos Lagos",
-    serviceSlug: "telhados-coberturas-impermeabilizacao",
-    serviceName: "Telhados, Coberturas e Calhas",
+    serviceSlug: "reformas-de-telhados-e-coberturas",
+    serviceName: "Reformas de Telhados e Coberturas",
     headline: "Estruturas de Madeira Tratada e Manta Térmica Impermeável",
     contextDescription:
       "Construção e reforma completa de telhados coloniais, embutidos e termoacústicos. Empregamos madeiramento de lei tratado contra cupins e fungos, manta térmica de dupla face que reduz a temperatura interna em até 8°C e calhas galvanizadas com rufos vedados.",
@@ -91,8 +91,8 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     category: "Acabamentos Finos",
     imageUrl: "/images/Acabamentos Finos Assentamento de Porcelanatos e Pisos Nivelamento a Laser e Alinhamento Milimétrico colocação de pisos e porcelanatos em São Pedro da Aldeia Rj e regiao dos lagos.jpg",
     alt: "Acabamentos Finos Assentamento de Porcelanatos e Pisos Nivelamento a Laser e Alinhamento Milimétrico colocação de pisos e porcelanatos em São Pedro da Aldeia Rj e regiao dos lagos",
-    serviceSlug: "pisos-porcelanatos-revestimentos",
-    serviceName: "Pisos, Porcelanatos e Revestimentos",
+    serviceSlug: "assentamento-de-pisos-e-porcelanatos",
+    serviceName: "Assentamento de Pisos e Porcelanatos",
     headline: "Nivelamento a Laser e Alinhamento Milimétrico",
     contextDescription:
       "A colocação de pisos e porcelanatos exige precisão de mestre. Realizamos o nivelamento a laser do contrapiso, aplicação da argamassa correta para grandes formatos (AC-III) e uso de niveladores de tração para juntas perfeitas e sem dentes.",
@@ -111,26 +111,26 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
   },
   {
     id: "instalacoes-eletrica-hidraulica",
-    title: "Redes Elétricas e Hidráulicas",
+    title: "Redes Elétricas e Iluminação",
     category: "Instalações",
     imageUrl: "/images/Instalação de quadros de distribuição com disjuntores termomagnéticos e DR em São Pedro da Aldeia RJ.png",
     alt: "Instalação de quadros de distribuição com disjuntores termomagnéticos e DR em São Pedro da Aldeia RJ",
-    serviceSlug: "eletrica-hidraulica-predial",
-    serviceName: "Instalações Elétricas e Hidráulicas",
-    headline: "Sistemas Dimensionados Conforme Normas ABNT NBR 5410 e 5626",
+    serviceSlug: "instalacoes-eletricas-e-iluminacao",
+    serviceName: "Instalações Elétricas e Iluminação",
+    headline: "Sistemas Dimensionados Conforme Normas ABNT NBR 5410",
     contextDescription:
-      "A segurança oculta da sua casa. Instalamos quadros de distribuição com disjuntores termomagnéticos e DR para proteção total contra choques elétricos, além de encanamentos soldados e pressurizados sem risco de vazamentos embutidos nas paredes.",
+      "A segurança oculta da sua casa. Instalamos quadros de distribuição com disjuntores termomagnéticos e DR para proteção total contra choques elétricos, além de fiação antichama e iluminação técnica em LED.",
     keyFeatures: [
       "Quadro de distribuição equilibrado por fases sem sobrecargas",
-      "Teste hidrostático de pressão nas tubulações antes do fechamento",
-      "Tubos de esgoto com ventilação técnica contra mau cheiro",
+      "Dispositivo DR e aterramento para proteção humana e de eletrônicos",
+      "Tubulações antichama e cabeamento normatizado",
       "Infraestrutura completa para ar-condicionado e chuveiros potentes"
     ],
     technicalSpecs: [
       { label: "Norma Elétrica", value: "ABNT NBR 5410" },
-      { label: "Norma Hidráulica", value: "ABNT NBR 5626" },
       { label: "Materiais", value: "Marcas Líderes Certificadas" },
-      { label: "Teste", value: "Pressurização prévia de 24h" }
+      { label: "Garantia", value: "Instalação 100% Segura e Aprovada" },
+      { label: "Equipe", value: "Eletricista Profissional" }
     ]
   }
 ];
@@ -535,9 +535,19 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                   <ChevronRight className="w-4 h-4" />
                 </button>
 
+                <a
+                  href={`/servicos/${selectedServicePhoto.serviceSlug}/`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-3.5 rounded-full font-bold text-sm shadow-md transition-all cursor-pointer"
+                >
+                  <span>Página Deste Serviço</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
                 {onNavigateToServices && (
-                  <button
-                    onClick={() => {
+                  <a
+                    href="/servicos/"
+                    onClick={(e) => {
+                      e.preventDefault();
                       setSelectedServicePhoto(null);
                       onNavigateToServices();
                     }}
@@ -545,7 +555,7 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                   >
                     <span>Ver Todos os Serviços</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </a>
                 )}
               </div>
 

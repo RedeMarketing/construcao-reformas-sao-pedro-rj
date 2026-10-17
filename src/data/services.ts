@@ -331,8 +331,8 @@ export const SERVICES_DATA: ServiceItem[] = [
     ]
   },
   {
-    id: "instalacoes-hidraulicas-e-redes-de-esgoto",
-    slug: "instalacoes-hidraulicas-e-redes-de-esgoto",
+    id: "instalacoes-hidraulicas-e-esgoto",
+    slug: "instalacoes-hidraulicas-e-esgoto",
     name: "Instalações Hidráulicas e Esgoto",
     h1Title: "Orçamento para Instalações Hidráulicas e Esgoto em São Pedro da Aldeia e Região dos Lagos",
     shortDescription: "Redes completas de água fria e quente, esgoto sanitário, caixas de gordura, cisternas e reservatórios.",

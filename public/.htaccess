@@ -1,4 +1,24 @@
+# Apache Configuration for SEO & SPA (Hostinger / cPanel)
 Options -MultiViews
 RewriteEngine On
+
+# 1. Preservar arquivos e diretórios físicos existentes
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. Padronização com barra final (trailing slash) via 301 para conformidade com sitemap.xml
 RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]+)$
+RewriteCond %{REQUEST_URI} !(.*)/$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [L,R=301]
+
+# 3. Suporte a index.html pré-renderizado em subpastas
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.*)/$ $1/index.html [L]
+
+# 4. Fallback padrão da SPA
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [QSA,L]
+

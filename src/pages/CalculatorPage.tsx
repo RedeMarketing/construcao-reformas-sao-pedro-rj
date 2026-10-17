@@ -3,6 +3,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
 import { SEO } from "../components/SEO";
 import { getCalculatorMetadata } from "../seo/metadata";
+import { generateWebApplicationSchema, generateBreadcrumbSchema } from "../seo/schema";
 
 interface CalculatorPageProps {
   onNavigate: (path: string) => void;
@@ -14,6 +15,12 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({ onNavigate }) =>
     { label: "Calculadora de Obra e Reforma" }
   ];
 
+  const appSchema = generateWebApplicationSchema();
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Início", url: "/" },
+    { name: "Calculadora de Obra e Reforma", url: "/calculadora-de-construcao-e-reforma" },
+  ]);
+
   return (
     <div className="w-full bg-white">
       {/* SEO Dinâmico e Canonical Oficial da Calculadora */}
@@ -22,6 +29,7 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({ onNavigate }) =>
         description={meta.description}
         path="/calculadora-de-construcao-e-reforma"
         ogImage={meta.ogImage}
+        jsonLd={[appSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">

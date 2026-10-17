@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { MapPin, ShieldCheck, ArrowRight, Layers, HelpCircle, Phone, Building2 } from "lucide-react";
-import { CityData } from "../data/cities";
+import { CityData, CITIES_DATA } from "../data/cities";
+import { SERVICES_DATA } from "../data/services";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
@@ -175,6 +176,67 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
               </div>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Internal Linking Hub: Serviços Executados nesta Cidade */}
+      <section className="py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0a2540]">
+              SERVIÇOS DE CONSTRUÇÃO E REFORMA EM {city.name.toUpperCase()}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-2">
+              Conheça nossas soluções completas executadas com mestre de obras e equipe especializada em {city.name}.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            {SERVICES_DATA.map((srv) => (
+              <a
+                key={srv.slug}
+                href={`/servicos/${srv.slug}/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/servicos/${srv.slug}/`);
+                }}
+                className="p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex items-center justify-between group cursor-pointer"
+              >
+                <div>
+                  <h3 className="text-sm font-bold text-[#0a2540] group-hover:text-[#0284c7] transition-colors">
+                    {srv.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
+                    {srv.shortDescription}
+                  </p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284c7] flex-shrink-0 ml-2" />
+              </a>
+            ))}
+          </div>
+
+          {/* Outras Cidades Atendidas */}
+          <div className="pt-8 border-t border-slate-200 text-center">
+            <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">
+              Outras Cidades Atendidas na Região dos Lagos:
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {CITIES_DATA.filter((c) => c.slug !== city.slug).map((c) => (
+                <a
+                  key={c.slug}
+                  href={`/${c.slug}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/${c.slug}/`);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#0a2540] hover:text-white text-slate-700 transition-all cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#0284c7]" />
+                  <span>{c.name} - RJ</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

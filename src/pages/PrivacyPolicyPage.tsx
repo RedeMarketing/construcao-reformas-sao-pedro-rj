@@ -1,6 +1,7 @@
 import React from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
+import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
 
 interface PrivacyPolicyPageProps {
@@ -12,13 +13,25 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
     { label: "Política de Privacidade" }
   ];
 
+  const pageSchema = generateWebPageSchema(
+    `Política de Privacidade | ${BUSINESS_DATA.name}`,
+    "Política de privacidade e proteção de dados pessoais (LGPD) para solicitações de orçamento e serviços de construção civil em São Pedro da Aldeia RJ.",
+    "/politica-de-privacidade"
+  );
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Início", url: "/" },
+    { name: "Política de Privacidade", url: "/politica-de-privacidade" },
+  ]);
+
   return (
     <div className="w-full bg-white">
       {/* SEO Dinâmico e Canonical Oficial da Política de Privacidade */}
       <SEO
         title={`Política de Privacidade | ${BUSINESS_DATA.name}`}
-        description="Saiba como tratamos suas informações e dados pessoais conforme a Lei Geral de Proteção de Dados (LGPD)."
+        description="Política de privacidade e proteção de dados pessoais (LGPD) para solicitações de orçamento e serviços de construção civil em São Pedro da Aldeia RJ."
         path="/politica-de-privacidade"
+        jsonLd={[pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">

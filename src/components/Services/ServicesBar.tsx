@@ -27,9 +27,13 @@ export const ServicesBar: React.FC<ServicesBarProps> = ({ onSelectService }) => 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
           {SERVICES_DATA.map((service) => (
-            <button
+            <a
               key={service.slug}
-              onClick={() => onSelectService(service.slug)}
+              href={`/servicos/${service.slug}/`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectService(service.slug);
+              }}
               className="group py-6 px-4 text-center flex flex-col items-center justify-center hover:bg-white transition-all cursor-pointer focus:outline-none"
             >
               <div className="mb-3 flex items-center justify-center text-[#0284c7] group-hover:scale-110 transition-transform">
@@ -38,7 +42,7 @@ export const ServicesBar: React.FC<ServicesBarProps> = ({ onSelectService }) => 
               <h3 className="text-xs sm:text-[13px] font-extrabold text-[#0a2540] group-hover:text-[#0284c7] transition-colors leading-snug max-w-[170px]">
                 {service.name}
               </h3>
-            </button>
+            </a>
           ))}
         </div>
       </div>

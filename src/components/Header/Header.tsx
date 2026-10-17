@@ -95,7 +95,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           {/* Desktop Navigation & Action */}
           <div className="hidden lg:flex items-center">
             <nav className="flex items-center gap-4 xl:gap-6 text-sm xl:text-[15px] font-semibold text-slate-700">
-            <button
+            <a
+              href="/"
               onClick={(e) => handleNavClick("/", e)}
               id="nav-link-inicio"
               className={`relative py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
@@ -106,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               {currentPath === "/" && (
                 <span className="absolute -bottom-3 left-0 w-full h-[3px] bg-[#0284c7] rounded-full" />
               )}
-            </button>
+            </a>
 
             {/* Serviços Dropdown */}
             <div
@@ -114,8 +115,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               onMouseEnter={() => setIsServicesDropdownOpen(true)}
               onMouseLeave={() => setIsServicesDropdownOpen(false)}
             >
-              <button
-                onClick={(e) => handleNavClick("/servicos", e)}
+              <a
+                href="/servicos/"
+                onClick={(e) => handleNavClick("/servicos/", e)}
                 id="nav-link-servicos"
                 className={`flex items-center gap-1 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                   currentPath.startsWith("/servicos") ? "text-[#0284c7]" : "text-slate-700"
@@ -123,25 +125,27 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               >
                 <span>Serviços</span>
                 <ChevronDown className="w-4 h-4 opacity-70" />
-              </button>
+              </a>
 
               {isServicesDropdownOpen && (
                 <div className="absolute top-full left-0 w-80 max-h-[75vh] overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50 divide-y divide-slate-50">
-                  <button
-                    onClick={(e) => handleNavClick("/servicos", e)}
+                  <a
+                    href="/servicos/"
+                    onClick={(e) => handleNavClick("/servicos/", e)}
                     className="w-full text-left px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:bg-sky-50 transition-colors block"
                   >
                     Todos os Serviços de Construção →
-                  </button>
+                  </a>
                   <div className="py-1">
                     {SERVICES_DATA.map((srv) => (
-                      <button
+                      <a
                         key={srv.slug}
-                        onClick={(e) => handleNavClick(`/servicos/${srv.slug}`, e)}
+                        href={`/servicos/${srv.slug}/`}
+                        onClick={(e) => handleNavClick(`/servicos/${srv.slug}/`, e)}
                         className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-sky-50 hover:text-[#0284c7] transition-colors block leading-snug"
                       >
                         {srv.name}
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -154,8 +158,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               onMouseEnter={() => setIsCitiesDropdownOpen(true)}
               onMouseLeave={() => setIsCitiesDropdownOpen(false)}
             >
-              <button
-                onClick={(e) => handleNavClick("/cidades", e)}
+              <a
+                href="/cidades/"
+                onClick={(e) => handleNavClick("/cidades/", e)}
                 id="nav-link-cidades"
                 className={`flex items-center gap-1 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                   currentPath === "/cidades" || CITIES_DATA.some(c => currentPath === `/${c.slug}`)
@@ -165,20 +170,22 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               >
                 <span>Cidades</span>
                 <ChevronDown className="w-4 h-4 opacity-70" />
-              </button>
+              </a>
 
               {isCitiesDropdownOpen && (
                 <div className="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 py-2.5 z-50">
-                  <button
-                    onClick={(e) => handleNavClick("/cidades", e)}
-                    className="w-full text-left px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0284c7] border-b border-slate-100 hover:bg-sky-50 transition-colors"
+                  <a
+                    href="/cidades/"
+                    onClick={(e) => handleNavClick("/cidades/", e)}
+                    className="w-full text-left px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0284c7] border-b border-slate-100 hover:bg-sky-50 transition-colors block"
                   >
                     Todas as Cidades Atendidas →
-                  </button>
+                  </a>
                   {CITIES_DATA.map((city) => (
-                    <button
+                    <a
                       key={city.slug}
-                      onClick={(e) => handleNavClick(`/${city.slug}`, e)}
+                      href={`/${city.slug}/`}
+                      onClick={(e) => handleNavClick(`/${city.slug}/`, e)}
                       className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-sky-50 hover:text-[#0284c7] transition-colors flex items-center justify-between"
                     >
                       <span>{city.name}</span>
@@ -187,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                           Base
                         </span>
                       )}
-                    </button>
+                    </a>
                   ))}
                 </div>
               )}
@@ -199,8 +206,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               onMouseEnter={() => setIsCalculatorDropdownOpen(true)}
               onMouseLeave={() => setIsCalculatorDropdownOpen(false)}
             >
-              <button
-                onClick={(e) => handleNavClick("/calculadora-de-construcao-e-reforma", e)}
+              <a
+                href="/calculadora-de-construcao-e-reforma/"
+                onClick={(e) => handleNavClick("/calculadora-de-construcao-e-reforma/", e)}
                 id="nav-link-calculadora"
                 className={`flex items-center gap-1.5 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                   currentPath === "/calculadora-de-construcao-e-reforma" ? "text-[#0284c7]" : "text-slate-700"
@@ -209,12 +217,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 <Calculator className="w-4 h-4 text-[#0284c7]" />
                 <span>Calculadora de Obra</span>
                 <ChevronDown className="w-4 h-4 opacity-70" />
-              </button>
+              </a>
 
               {isCalculatorDropdownOpen && (
                 <div className="absolute top-full left-0 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
                   <a
-                    href="#vantagens"
+                    href="/#vantagens"
                     onClick={(e) => handleNavClick("/#vantagens", e)}
                     id="nav-link-vantagens"
                     className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-sky-50 hover:text-[#0284c7] transition-colors block cursor-pointer focus:outline-none"
@@ -225,25 +233,27 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               )}
             </div>
 
-            <button
-              onClick={(e) => handleNavClick("/sobre", e)}
+            <a
+              href="/sobre/"
+              onClick={(e) => handleNavClick("/sobre/", e)}
               id="nav-link-sobre"
               className={`py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                 currentPath === "/sobre" ? "text-[#0284c7]" : "text-slate-700"
               }`}
             >
               Sobre Nós
-            </button>
+            </a>
 
-            <button
-              onClick={(e) => handleNavClick("/contato", e)}
+            <a
+              href="/contato/"
+              onClick={(e) => handleNavClick("/contato/", e)}
               id="nav-link-contato"
               className={`py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                 currentPath === "/contato" ? "text-[#0284c7]" : "text-slate-700"
               }`}
             >
               Contato
-            </button>
+            </a>
           </nav>
 
           {/* Right WhatsApp Button */}
@@ -275,58 +285,64 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
         <div id="mobile-menu-drawer" className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl max-h-[85vh] overflow-y-auto">
-          <button
-            onClick={() => handleNavClick("/")}
+          <a
+            href="/"
+            onClick={(e) => handleNavClick("/", e)}
             className={`w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold min-h-[48px] flex items-center cursor-pointer ${
               currentPath === "/" ? "bg-sky-50 text-[#0284c7]" : "text-slate-700 hover:bg-slate-50"
             }`}
           >
             Início
-          </button>
+          </a>
 
-          <button
-            onClick={() => handleNavClick("/servicos")}
+          <a
+            href="/servicos/"
+            onClick={(e) => handleNavClick("/servicos/", e)}
             className="w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 min-h-[48px] flex items-center cursor-pointer"
           >
             Serviços
-          </button>
+          </a>
 
-          <button
-            onClick={() => handleNavClick("/cidades")}
+          <a
+            href="/cidades/"
+            onClick={(e) => handleNavClick("/cidades/", e)}
             className="w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 min-h-[48px] flex items-center cursor-pointer"
           >
             Cidades Atendidas
-          </button>
+          </a>
 
-          <button
-            onClick={() => handleNavClick("/calculadora-de-construcao-e-reforma")}
+          <a
+            href="/calculadora-de-construcao-e-reforma/"
+            onClick={(e) => handleNavClick("/calculadora-de-construcao-e-reforma/", e)}
             className="w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2 min-h-[48px] cursor-pointer"
           >
             <Calculator className="w-5 h-5 text-[#0284c7] flex-shrink-0" />
             <span>Calculadora de Obra e Reforma</span>
-          </button>
+          </a>
 
           <a
-            href="#vantagens"
+            href="/#vantagens"
             onClick={(e) => handleNavClick("/#vantagens", e)}
             className="w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 min-h-[48px] flex items-center cursor-pointer"
           >
             Vantagens
           </a>
 
-          <button
-            onClick={() => handleNavClick("/sobre")}
+          <a
+            href="/sobre/"
+            onClick={(e) => handleNavClick("/sobre/", e)}
             className="w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 min-h-[48px] flex items-center cursor-pointer"
           >
             Sobre Nós
-          </button>
+          </a>
 
-          <button
-            onClick={() => handleNavClick("/contato")}
+          <a
+            href="/contato/"
+            onClick={(e) => handleNavClick("/contato/", e)}
             className="w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 min-h-[48px] flex items-center cursor-pointer"
           >
             Contato
-          </button>
+          </a>
 
           {/* Quick services links in mobile menu */}
           <div className="pt-2 border-t border-slate-100">
@@ -335,14 +351,15 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
             </span>
             <div className="grid grid-cols-1 gap-1 px-1 max-h-48 overflow-y-auto">
               {SERVICES_DATA.map((srv) => (
-                <button
+                <a
                   key={srv.slug}
-                  onClick={() => handleNavClick(`/servicos/${srv.slug}`)}
+                  href={`/servicos/${srv.slug}/`}
+                  onClick={(e) => handleNavClick(`/servicos/${srv.slug}/`, e)}
                   className="text-left px-3 py-2.5 text-xs text-slate-700 hover:text-[#0284c7] rounded-lg hover:bg-slate-50 flex items-center justify-between min-h-[40px] cursor-pointer"
                 >
                   <span className="truncate">{srv.name}</span>
                   <ChevronRight className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                </button>
+                </a>
               ))}
             </div>
           </div>
@@ -354,13 +371,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
             </span>
             <div className="grid grid-cols-2 gap-1.5 px-1">
               {CITIES_DATA.map((city) => (
-                <button
+                <a
                   key={city.slug}
-                  onClick={() => handleNavClick(`/${city.slug}`)}
+                  href={`/${city.slug}/`}
+                  onClick={(e) => handleNavClick(`/${city.slug}/`, e)}
                   className="text-left px-3 py-2 text-xs text-slate-600 hover:text-[#0284c7] rounded-lg hover:bg-slate-50 min-h-[40px] flex items-center cursor-pointer"
                 >
                   {city.name}
-                </button>
+                </a>
               ))}
             </div>
           </div>
