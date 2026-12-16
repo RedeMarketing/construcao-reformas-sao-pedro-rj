@@ -149,7 +149,9 @@ export default function App({ initialPath }: AppProps = {}) {
     }
     setCurrentPath(canonicalPath);
     if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
     }
   };
 

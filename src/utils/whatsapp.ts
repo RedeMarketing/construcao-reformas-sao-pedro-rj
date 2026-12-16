@@ -26,6 +26,23 @@ export function buildWhatsAppUrl(message: string, phone: string = BUSINESS_DATA.
 }
 
 /**
+ * Abre o link do WhatsApp de forma confiável em desktop, mobile e iframes.
+ */
+export function openWhatsAppUrl(url: string): void {
+  if (typeof window === "undefined") return;
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  if (!opened) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+}
+
+/**
  * Cria a mensagem de WhatsApp a partir do resultado detalhado da Calculadora de Obra e Reforma.
  */
 export function buildCalculatorWhatsAppMessage(

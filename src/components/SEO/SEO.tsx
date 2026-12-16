@@ -62,46 +62,25 @@ export const SEO: React.FC<SEOProps> = ({
       noindex,
     };
 
-    // Atualiza sincronicamente o head do documento no cliente
+    // Atualiza sincronicamente o head do documento no cliente sem conflito de DOM
     updateDocumentMeta(metaPayload);
   }, [title, description, canonicalUrl, ogImage, ogType, noindex]);
 
   return (
     <>
-      {/* React 19 Document Metadata Hoisting */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={canonicalUrl} />
-
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
-
-      {/* OpenGraph */}
-      <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:site_name" content={BUSINESS_DATA.name} />
-      <meta property="og:image" content={ogImage} />
-
-      {/* Twitter Cards */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={canonicalUrl} />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
-
       {/* Dados Estruturados Schema.org (JSON-LD) */}
       {jsonLd && (
         Array.isArray(jsonLd) ? (
           jsonLd.map((schemaItem, index) => (
             <script
-              key={`jsonld-schema-${index}`}
+              key={`${canonicalUrl}-jsonld-${index}`}
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaItem) }}
             />
           ))
         ) : (
           <script
+            key={`${canonicalUrl}-jsonld`}
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
@@ -110,3 +89,4 @@ export const SEO: React.FC<SEOProps> = ({
     </>
   );
 };
+

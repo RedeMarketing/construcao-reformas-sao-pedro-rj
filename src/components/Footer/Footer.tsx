@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, Clock, ArrowRight, Building2, ShieldCheck, CheckCi
 import { BUSINESS_DATA } from "../../data/business";
 import { CITIES_DATA } from "../../data/cities";
 import { SERVICES_DATA } from "../../data/services";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
 
 interface FooterProps {
@@ -20,17 +20,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       onNavigate("/");
       setTimeout(() => {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-      }, 150);
+      }, 200);
       return;
     }
     onNavigate(path);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleWhatsApp = () => {
     trackEvent("whatsapp_clicked", { source: "footer" });
     const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage("Rodapé"));
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   return (
@@ -253,16 +252,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom Bar: Copyright & Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
           <div>
             © {currentYear} CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ. Todos os direitos reservados.
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
             <a
               href="/politica-de-privacidade/"
               onClick={(e) => handleLinkClick("/politica-de-privacidade/", e)}
-              className="hover:text-slate-300 transition-colors cursor-pointer"
+              className="hover:text-slate-300 transition-colors cursor-pointer py-1"
             >
               Política de Privacidade
             </a>
@@ -270,7 +269,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <a
               href="/termos-de-uso/"
               onClick={(e) => handleLinkClick("/termos-de-uso/", e)}
-              className="hover:text-slate-300 transition-colors cursor-pointer"
+              className="hover:text-slate-300 transition-colors cursor-pointer py-1"
             >
               Termos de Uso
             </a>

@@ -92,14 +92,20 @@ export const GOAL_OPTIONS = [
   "Quero orçamento formal com construtor legalizado"
 ];
 
+import type { CityData } from "./cities";
+
 /**
  * Realiza o dimensionamento preliminar de cronograma executivo, equipe necessária
  * e etapas de obra com base nos parâmetros da construção/reforma.
  */
-export function calculateConstructionSimulation(input: CalculatorInput): CalculatorResult {
+export function calculateConstructionSimulation(
+  input: CalculatorInput,
+  cityContext?: CityData
+): CalculatorResult {
   const area = Math.max(20, input.approximateAreaM2 || 100);
   const finish = input.finishLevel || "Padrão Médio / Conforto";
   const project = input.projectType || "Construção Nova do Zero (Casa Completa)";
+  const targetCity = cityContext?.name || input.city || "São Pedro da Aldeia";
 
   // 1. Duração estimada da obra em meses
   let minMonths = 2;
@@ -179,13 +185,32 @@ export function calculateConstructionSimulation(input: CalculatorInput): Calcula
     stages.push("6. Instalação de acabamentos, testes de estanqueidade e entrega");
   }
 
-  // 4. Dicas regionais específicas da Região dos Lagos / São Pedro da Aldeia
-  const regionalTips: string[] = [
-    `Em ${input.city}, as ferragens devem receber cobertura mínima de concreto reforçado de 3cm para proteção total contra maresia.`,
-    `Impermeabilização dupla obrigatória nos alicerces/baldrames para conter a umidade ascendente típica de terrenos litorâneos.`,
-    `Estrutura de telhados com travamento reforçado contra rajadas de vento frequentes na orla da Laguna de Araruama.`,
-    `Recomenda-se instalação de reservatório de água (cisterna + caixa superior) dimensionado com margem de segurança para períodos de alta temporada.`
-  ];
+  // 4. Dicas técnicas exclusivas para a cidade da página ou padrão geral
+  const regionalTips: string[] = cityContext
+    ? [
+        `Em ${cityContext.name}, as ferragens devem receber cobertura mínima de concreto reforçado de 3cm para proteção contra corrosão e maresia.`,
+        cityContext.waterTableNotes,
+        `Fundações recomendadas em ${cityContext.name}: ${cityContext.recommendedDepthEstimate}.`,
+        `Dimensionamento de reservatório de água (cisterna + caixa superior) adequado ao padrão construtivo e abastecimento em ${cityContext.name}.`
+      ]
+    : [
+        `Em ${targetCity}, as ferragens devem receber cobertura mínima de concreto reforçado de 3cm para proteção total contra maresia.`,
+        `Impermeabilização dupla obrigatória nos alicerces/baldrames para conter a umidade ascendente típica de terrenos litorâneos.`,
+        `Estrutura de telhados com travamento reforçado contra rajadas de vento frequentes na orla da Laguna de Araruama.`,
+        `Recomenda-se instalação de reservatório de água (cisterna + caixa superior) dimensionado com margem de segurança para períodos de alta temporada.`
+      ];
+
+  const technicalNotes: string[] = cityContext
+    ? [
+        `Área simulada: ${area} m² no padrão "${finish}".`,
+        `Equipe estimada: Mestre de obras, pedreiros oficiais, eletricista, encanador, telhadista, ladrilheiro e serventes.`,
+        `Planejamento de materiais e logística de obra dedicados ao atendimento em ${cityContext.name}${input.neighborhood ? ` (${input.neighborhood})` : ""}.`
+      ]
+    : [
+        `Área simulada: ${area} m² no padrão "${finish}".`,
+        `Equipe estimada: Mestre de obras, pedreiros oficiais, eletricista, encanador, telhadista, ladrilheiro e serventes.`,
+        `Economia inteligente com compras diretas em distribuidoras parceiras de São Pedro da Aldeia e região.`
+      ];
 
   return {
     projectCategory: project,
@@ -202,11 +227,8 @@ export function calculateConstructionSimulation(input: CalculatorInput): Calcula
     supervisionNote: "Coordenação presencial diária pelo construtor com mais de 35 anos de experiência e mestre de obras qualificado.",
     warrantyInfo: "5 anos de garantia estrutural, contrato formalizado de prestação de serviços e cronograma executivo de etapas.",
     regionalTips,
-    technicalNotes: [
-      `Área simulada: ${area} m² no padrão "${finish}".`,
-      `Equipe estimada: Mestre de obras, pedreiros oficiais, eletricista, encanador, telhadista, ladrilheiro e serventes.`,
-      `Economia inteligente com compras diretas em distribuidoras parceiras de São Pedro da Aldeia e região.`
-    ],
+    technicalNotes,
     disclaimer: "Estimativa preliminar referencial para planejamento financeiro e de cronograma. O projeto executivo definitivo, lista quantitativa de materiais e valor de mão de obra são detalhados após vistoria técnica presencial no imóvel pelo construtor."
   };
 }
+

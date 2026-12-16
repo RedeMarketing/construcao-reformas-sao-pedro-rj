@@ -1,7 +1,7 @@
 import React from "react";
 import { Home, ArrowRight, Phone, Search } from "lucide-react";
 import { SEO } from "../components/SEO";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 
 interface NotFoundPageProps {
   onNavigate: (path: string) => void;
@@ -10,7 +10,7 @@ interface NotFoundPageProps {
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
   const handleWhatsApp = () => {
     const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage("Página 404"));
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   return (

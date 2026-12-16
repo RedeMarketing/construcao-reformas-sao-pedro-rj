@@ -14,12 +14,13 @@ import {
   Building2, 
   Calculator
 } from "lucide-react";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../../utils/whatsapp";
+import { buildWhatsAppUrl, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
 
 interface BenefitsSectionProps {
   onNavigateToServices?: () => void;
   onNavigateToCalculator?: () => void;
+  onSelectService?: (slug: string) => void;
 }
 
 interface ServicePhotoContext {
@@ -137,7 +138,8 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
 
 export const BenefitsSection: React.FC<BenefitsSectionProps> = ({ 
   onNavigateToServices,
-  onNavigateToCalculator 
+  onNavigateToCalculator,
+  onSelectService,
 }) => {
   const [selectedServicePhoto, setSelectedServicePhoto] = useState<ServicePhotoContext | null>(null);
   const [isBenefitsModalOpen, setIsBenefitsModalOpen] = useState<boolean>(false);
@@ -165,7 +167,7 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
     trackEvent("whatsapp_clicked", { source: "service_photo_modal", service: serviceName });
     const message = `Olá! Gostaria de um orçamento para o serviço de ${serviceName} para o meu imóvel em São Pedro da Aldeia e região.`;
     const url = buildWhatsAppUrl(message);
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   const handleScrollToGallery = () => {
@@ -450,11 +452,11 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/80 flex items-start sm:items-center justify-center p-3 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
           onClick={() => setSelectedServicePhoto(null)}
         >
           <div
-            className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-800 my-8"
+            className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-800 my-4 sm:my-8 max-h-[92dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -537,6 +539,13 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
 
                 <a
                   href={`/servicos/${selectedServicePhoto.serviceSlug}/`}
+                  onClick={(e) => {
+                    if (onSelectService) {
+                      e.preventDefault();
+                      setSelectedServicePhoto(null);
+                      onSelectService(selectedServicePhoto.serviceSlug);
+                    }
+                  }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-3.5 rounded-full font-bold text-sm shadow-md transition-all cursor-pointer"
                 >
                   <span>Página Deste Serviço</span>
@@ -569,11 +578,11 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/80 flex items-start sm:items-center justify-center p-3 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
           onClick={() => setIsBenefitsModalOpen(false)}
         >
           <div
-            className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-800 my-8"
+            className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-800 my-4 sm:my-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#061d3d] p-6 sm:p-8 text-white relative">

@@ -1,6 +1,6 @@
 import React from "react";
 import { ChevronRight, ShieldCheck, Users, Award } from "lucide-react";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
 import heroBgImage from "../../assets/images/hero_silverado_trailer_1789334463953.jpg";
 
@@ -23,7 +23,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
   const handleWhatsApp = () => {
     trackEvent("whatsapp_clicked", { source: "hero_whatsapp_round" });
     const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage("Hero"));
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   return (
@@ -65,7 +65,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           </p>
 
           {/* 3 Destaques horizontais com ícones e divisores verticais */}
-          <div className="grid grid-cols-1 xs:grid-cols-3 sm:flex sm:flex-nowrap items-center gap-3.5 sm:gap-6 mb-8 py-2">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 sm:flex sm:flex-nowrap items-center gap-3.5 sm:gap-6 mb-8 py-2">
             
             {/* Item 1: Construtor Legalizado */}
             <div className="flex items-center gap-2.5">

@@ -44,7 +44,7 @@ export const CITIES_DATA: CityData[] = [
     tagline: "Base operacional central com equipe completa e mais de 35 anos de tradição",
     heroText: "Construção de casas do zero e reformas em geral em São Pedro da Aldeia. Construtor legalizado com equipe completa de pedreiros, mestres de obras, eletricistas, encanadores e pintores para entregar sua obra com segurança e garantia.",
     localGeology: "O relevo e o solo de São Pedro da Aldeia exigem conhecimento técnico apurado sobre fundações em solo argilo-arenoso e zonas lacustres. Nossas obras empregam sapatas impermeabilizadas, vigas baldrames reforçadas e drenagem adequada para evitar umidade ascendente e garantir estabilidade estrutural definitiva.",
-    waterTableNotes: "A proximidade com a Laguna de Araruama exige o uso de cimento de alta resistência a sulfatos e aditivos impermeabilizantes na argamassa para blindar a alvenaria contra o salitre e a umidade do solo.",
+    waterTableNotes: "A proximidade com a laguna em São Pedro da Aldeia exige o uso de cimento de alta resistência a sulfatos e aditivos impermeabilizantes na argamassa para blindar a alvenaria contra o salitre e a umidade do solo.",
     recommendedDepthEstimate: "Fundações profundas ou sapatas corridas conforme laudo de sondagem local",
     neighborhoods: [
       "Centro",
@@ -94,19 +94,23 @@ export const CITIES_DATA: CityData[] = [
       "Galpões industriais e comerciais ao longo da RJ-140"
     ],
     keyLocalBenefits: [
-      "Empresa legalizada de construtor com base operacional própria e mais de 35 anos de tradição comprovada",
+      "Empresa legalizada de construtor com base operacional própria em São Pedro da Aldeia e mais de 35 anos de tradição comprovada",
       "Equipe completa de profissionais: mestres de obra, pedreiros, encanadores e eletricistas",
       "Atendimento prioritário em todos os condomínios fechados e bairros de São Pedro da Aldeia",
       "Contrato transparente com cronograma de etapas e garantia estrutural por escrito"
     ],
     faqs: [
       {
-        question: "Vocês realizam obras completas desde a fundação até o acabamento em São Pedro?",
-        answer: "Sim! Trabalhamos na modalidade 'chave na mão' ou por etapas específicas. Nossa equipe completa executa desde a terraplanagem, fundação e alvenaria até a instalação elétrica, hidráulica, pintura e assentamento de porcelanatos."
+        question: "Vocês realizam obras completas desde a fundação até o acabamento em São Pedro da Aldeia?",
+        answer: "Sim! Trabalhamos na modalidade 'chave na mão' ou por etapas específicas em São Pedro da Aldeia. Nossa equipe completa executa desde a terraplanagem, fundação e alvenaria até a instalação elétrica, hidráulica, pintura e assentamento de porcelanatos."
       },
       {
         question: "Como evitar problemas de umidade e salitre nas construções em São Pedro da Aldeia?",
-        answer: "Com mais de 35 anos construindo na região, aplicamos impermeabilização química dupla nas vigas baldrames com argamassa polimérica e emulsão asfáltica, além de impermeabilizar as primeiras três fiadas de tijolos, evitando que a umidade suba para as paredes."
+        answer: "Com mais de 35 anos construindo na cidade, aplicamos impermeabilização química dupla nas vigas baldrames com argamassa polimérica e emulsão asfáltica, além de impermeabilizar as primeiras três fiadas de tijolos, evitando que a umidade suba para as paredes."
+      },
+      {
+        question: "Vocês constroem em condomínios fechados ao longo da RJ-140 e em Nova São Pedro?",
+        answer: "Sim, executamos obras do zero e reformas em condomínios como Blue Garden, Reviver, Reserva dos Ventos, Quinta da Aldeia, Cisne Branco e Viverde São Pedro, cumprindo todas as normas e horários internos de cada administração."
       },
       {
         question: "A equipe é registrada e a empresa é legalizada?",
@@ -126,9 +130,9 @@ export const CITIES_DATA: CityData[] = [
     seoDescription: "Serviços de construção civil e reformas em condomínios em Cabo Frio e Tamoios RJ. Casas do zero, revitalização de fachadas, reformas de telhados e porcelanato. Mais de 35 anos.",
     tagline: "Atendimento especializado em Cabo Frio e no 2º Distrito (Tamoios)",
     heroText: "Executamos construções residenciais e reformas completas em Cabo Frio e Tamoios. Soluções estruturais e acabamentos reforçados contra a intensa maresia litorânea.",
-    localGeology: "O solo predominantemente arenoso e a presença de lençol freático alto em muitas áreas de Cabo Frio demandam baldrames robustos com concreto usinado vibrado e armaduras de aço com cobrimento reforçado de no mínimo 3,5 cm contra a corrosão marítima.",
-    waterTableNotes: "A maresia contínua exige ferragens com tratamento anticorrosivo, pinturas com tinta emborrachada de alta elasticidade e esquadrias de alumínio com vedação reforçada.",
-    recommendedDepthEstimate: "Sapatas isoladas com vigamento travado ou radier conforme o tipo de carga",
+    localGeology: "O solo predominantemente arenoso da planície costeira e a presença de lençol freático elevado em bairros próximos ao Canal do Itajuru, Praia do Forte, Peró e Tamoios demandam baldrames robustos com concreto usinado vibrado e armaduras de aço com cobrimento reforçado de no mínimo 3,5 cm contra a corrosão marítima.",
+    waterTableNotes: "A maresia contínua em Cabo Frio exige ferragens com tratamento anticorrosivo, pinturas com tinta emborrachada de alta elasticidade e esquadrias de alumínio com vedação reforçada.",
+    recommendedDepthEstimate: "Sapatas isoladas com vigamento travado ou radier conforme o tipo de carga e sondagem em Cabo Frio",
     neighborhoods: [
       "Praia do Forte",
       "Passagem",
@@ -151,34 +155,42 @@ export const CITIES_DATA: CityData[] = [
       "Condomínio Verão Vermelho (Tamoios)",
       "Condomínio Santa Margarida",
       "Condomínio Viva Boa Vista",
-      "Condomínio Marina dos Búzios",
+      "Condomínio Residencial Ogiva",
       "Condomínio Náutico Cabo Frio"
     ],
     highDemandZones: [
-      "Novo Portinho e Passagem (Bairros nobres com residências e clínicas)",
-      "Corredor de Tamoios e Unamar (Intensa expansão imobiliária de casas e condomínios)",
-      "Peró e Ogiva (Casas de veraneio e residências com canal navegável)"
+      "Novo Portinho e Passagem (Bairros nobres com residências, pousadas e clínicas em Cabo Frio)",
+      "Corredor de Tamoios e Unamar (Intensa expansão imobiliária de casas e condomínios no 2º Distrito)",
+      "Peró e Ogiva (Casas de veraneio e residências com canal navegável em Cabo Frio)"
     ],
     propertyTypes: [
-      "Casas de veraneio e residências fixas",
-      "Pousadas, hotéis e restaurantes no polo turístico",
-      "Apartamentos precisando de modernização interna",
-      "Condomínios horizontais em Tamoios e Unamar"
+      "Casas de veraneio e residências fixas em Cabo Frio",
+      "Pousadas, hotéis e restaurantes no polo turístico da Passagem e Praia do Forte",
+      "Apartamentos e coberturas precisando de modernização interna",
+      "Condomínios horizontais em Tamoios, Unamar e Peró"
     ],
     keyLocalBenefits: [
-      "Construção preparada com materiais resistentes ao salitre e maresia",
-      "Reformas rápidas para preparar imóveis para temporada de verão",
-      "Equipe pontual que mantém o local de trabalho limpo e organizado",
-      "Mais de 35 anos executando obras de alto e médio padrão na região"
+      "Construção preparada com materiais resistentes ao salitre e à maresia intensa de Cabo Frio",
+      "Reformas rápidas para preparar imóveis e pousadas para a alta temporada em Cabo Frio",
+      "Equipe pontual que mantém o canteiro de obras limpo e dentro das regras dos condomínios",
+      "Mais de 35 anos executando obras residenciais e comerciais de alto e médio padrão em Cabo Frio e Tamoios"
     ],
     faqs: [
       {
         question: "Vocês atendem o segundo distrito de Cabo Frio (Tamoios / Unamar)?",
-        answer: "Sim! Nossa equipe atende todo o município de Cabo Frio, incluindo o centro urbano e os bairros de Tamoios, Unamar, Aquarius e Santo Antônio com transporte próprio de materiais e equipe."
+        answer: "Sim! Nossa equipe atende todo o município de Cabo Frio, incluindo o 1º Distrito e os bairros de Tamoios, Unamar, Verão Vermelho, Aquarius e Santo Antônio com logística própria de materiais e equipe."
       },
       {
         question: "Qual o melhor acabamento para casas de praia em Cabo Frio?",
-        answer: "Recomendamos porcelanatos retificados acetinados ou rústicos nas áreas externas, tintas emborrachadas hidrorrepelentes nas fachadas e esquadrias de alumínio com pintura eletrostática para máxima longevidade."
+        answer: "Recomendamos porcelanatos retificados acetinados ou rústicos nas áreas externas, tintas emborrachadas hidrorrepelentes nas fachadas da Praia do Forte, Braga e Peró, além de esquadrias de alumínio com pintura eletrostática para máxima longevidade."
+      },
+      {
+        question: "Vocês executam obras em condomínios fechados de Cabo Frio como Terras Alphaville e Bosque do Peró?",
+        answer: "Sim, temos ampla vivência com regulamentos internos, cadastros de equipe, horários de entrega de materiais e padrões construtivos exigidos nos principais condomínios horizontais de Cabo Frio."
+      },
+      {
+        question: "É possível agendar uma reforma de apartamento ou pousada em Cabo Frio com prazo garantido?",
+        answer: "Sim. Elaboramos um cronograma físico fechado em contrato, ideal para proprietários de apartamentos na Praia do Forte e pousadas na Passagem ou Peró que precisam do imóvel pronto antes da temporada."
       }
     ]
   },
@@ -188,15 +200,15 @@ export const CITIES_DATA: CityData[] = [
     state: "Rio de Janeiro",
     stateCode: "RJ",
     isPrimary: false,
-    h1Title: "Construção e Reformas de Casas em Armação dos Búzios RJ",
-    h1Subtext: "Construções do zero, reformas finas de casas e pousadas com a estética buziana rústico-chique. Piscinas de alvenaria, decks, telhados nobres e áreas gourmet em condomínios de alto padrão.",
-    seoTitle: "Construção e Reformas em Condomínios em Armação dos Búzios RJ | Alto Padrão",
-    seoDescription: "Construção de casas e reformas de pousadas em Búzios RJ. Piscinas, decks, áreas gourmet, telhados coloniais e acabamentos refinados com construtor experiente.",
-    tagline: "Obras residenciais e pousadas de alto padrão na península",
-    heroText: "Projetos de construção e reforma com estilo rústico-chique e contemporâneo em Armação dos Búzios. Criamos espaços de lazer integrados, pergolados, piscinas e acabamentos finos.",
-    localGeology: "O relevo acidentado e rochoso da península de Búzios frequentemente requer contenção de encostas, muros de arrimo em alvenaria ciclópica ou concreto armado e fundações ancoradas em rocha sã.",
-    waterTableNotes: "A arquitetura buziana valoriza o uso de madeiramento nobre, telhas coloniais, pedras naturais (como São Tomé) e grandes vãos de vidro que harmonizam com a paisagem.",
-    recommendedDepthEstimate: "Fundações diretas em rocha ou sapatas escalonadas em aclive",
+    h1Title: "Construção e Reformas de Casas e Condomínios em Armação dos Búzios RJ",
+    h1Subtext: "Construção de casas do zero e reformas residenciais em condomínios fechados e áreas nobres de Armação dos Búzios. Obras com estética buziana em madeira tratada, pedra natural e vidro, fundações em encostas rochosas, piscinas de concreto armado, decks e áreas gourmet em Geribá, Ferradura, Manguinhos e toda a península.",
+    seoTitle: "Construção e Reformas de Casas e Condomínios em Armação dos Búzios RJ",
+    seoDescription: "Construção do zero e reformas de casas e condomínios em Armação dos Búzios RJ. Contenção em encostas rochosas, piscinas, decks, áreas gourmet e acabamentos de alto padrão.",
+    tagline: "Construção e reformas de casas e condomínios de alto padrão na península buziana",
+    heroText: "Projetos de construção e reformas de casas e condomínios com estilo rústico-chique e contemporâneo em Armação dos Búzios. Executamos fundações em terrenos rochosos, espaços de lazer integrados, pergolados, piscinas de concreto armado, decks e acabamentos finos.",
+    localGeology: "O relevo acidentado e o maciço rochoso característicos da península de Armação dos Búzios exigem engenharia de precisão para contenção de encostas, muros de arrimo em alvenaria ciclópica ou concreto armado e fundações ancoradas diretamente em rocha sã em bairros como Ferradura, João Fernandes, Brava e Geribá.",
+    waterTableNotes: "A estética arquitetônica de Armação dos Búzios combina telhas coloniais, madeiramento de lei tratado contra cupins e maresia, pedras naturais como São Tomé e grandes esquadrias de vidro com proteção contra ventos costeiros.",
+    recommendedDepthEstimate: "Fundações ancoradas em rocha ou sapatas escalonadas para terrenos em aclive/declive em Armação dos Búzios",
     neighborhoods: [
       "Geribá",
       "Ferradura",
@@ -223,30 +235,39 @@ export const CITIES_DATA: CityData[] = [
       "Condomínio Baía Formosa Resort"
     ],
     highDemandZones: [
-      "Geribá e Ferradura (Mansões e residências em condomínios fechados de luxo)",
-      "Manguinhos e Marina (Expansão de condomínios náuticos e áreas gourmet)",
-      "Rasa e Baía Formosa (Zona de rápida expansão imobiliária e novos loteamentos)"
+      "Geribá e Ferradura (Construção e reforma de casas em condomínios fechados de alto padrão)",
+      "Manguinhos e Marina (Condomínios náuticos, ampliações residenciais e áreas gourmet)",
+      "João Fernandes, Ossos e Brava (Obras em encostas rochosas com vista mar e modernização de imóveis)",
+      "Rasa, Tucuns e Baía Formosa (Novos loteamentos residenciais e condomínios em expansão)"
     ],
     propertyTypes: [
-      "Casas e mansões em condomínios de alto padrão",
-      "Pousadas boutique e hotéis de charme",
-      "Restaurantes e bistrôs na Rua das Pedras e Orla Bardot",
-      "Espaços gourmet com piscinas e decks integrados"
+      "Casas e residências em condomínios fechados de Armação dos Búzios",
+      "Pousadas boutique, residenciais turísticos e imóveis de charme",
+      "Espaços gourmet completos com piscinas de alvenaria e decks de madeira",
+      "Estabelecimentos comerciais e restaurantes no Centro, Rua das Pedras e Orla Bardot"
     ],
     keyLocalBenefits: [
-      "Domínio do estilo arquitetônico buziano com madeira, pedra e vidro",
-      "Reformas de pousadas planejadas fora da alta temporada para não interferir na ocupação",
-      "Mão de obra legalizada e qualificada com 35 anos de rigor técnico",
-      "Construção de piscinas de concreto armado e áreas gourmet completas"
+      "Domínio da estética arquitetônica de Armação dos Búzios com madeira nobre, pedra natural e vidro",
+      "Experiência técnica comprovada em terrenos em aclive/declive, muros de arrimo e ancoragem em rocha",
+      "Construção de piscinas em concreto armado, decks, pergolados e áreas gourmet de alto padrão",
+      "Obras em casas e condomínios planejadas com cumprimento rigoroso dos regulamentos de Armação dos Búzios"
     ],
     faqs: [
       {
-        question: "Vocês constroem e reformam piscinas e áreas gourmet em Búzios?",
-        answer: "Sim! Somos especialistas na construção de piscinas estruturadas em concreto armado com revestimento em pastilhas, decks de madeira tratada, pergolados e churrasqueiras integradas ao paisagismo."
+        question: "Vocês constroem e reformam piscinas, decks e áreas gourmet em Armação dos Búzios?",
+        answer: "Sim! Executamos piscinas estruturadas em concreto armado com impermeabilização reforçada e revestimento em pastilhas ou pedras naturais, além de decks em madeira tratada, pergolados e áreas gourmet completas integradas ao paisagismo buziano."
       },
       {
-        question: "Vocês trabalham com respeito às regras de condomínio e da prefeitura de Búzios?",
-        answer: "Com certeza. Nossas obras seguem rigorosamente os horários permitidos pelos condomínios fechados e respeitam o zoneamento construtivo e taxas de ocupação municipal."
+        question: "Vocês têm experiência em terrenos rochosos e com inclinação acentuada em Búzios?",
+        answer: "Sim. Grande parte dos lotes em bairros como Ferradura, João Fernandes, Brava e Alto de Geribá apresenta solo rochoso e desníveis. Realizamos muros de arrimo, drenagem de encosta e fundações escalonadas com total segurança estrutural."
+      },
+      {
+        question: "As obras respeitam as regras dos condomínios fechados e o código de obras de Armação dos Búzios?",
+        answer: "Com certeza. Seguimos rigorosamente os horários de trabalho, controle de acesso de colaboradores e normas internas de condomínios como Ferradura Hills, Caravelas, Bosque de Geribá e Marina Residence, além das diretrizes urbanísticas municipais."
+      },
+      {
+        question: "É possível programar reformas de casas e pousadas em Búzios fora da alta temporada?",
+        answer: "Sim. Planejamos cronogramas acelerados e organizados nos períodos de menor movimento para entregar sua casa ou pousada em Armação dos Búzios totalmente renovada antes do verão e dos feriados."
       }
     ]
   },
@@ -257,14 +278,14 @@ export const CITIES_DATA: CityData[] = [
     stateCode: "RJ",
     isPrimary: false,
     h1Title: "Construção e Reformas em Condomínios em Arraial do Cabo RJ",
-    h1Subtext: "Construções, reforço estrutural, ampliações e reformas residenciais na Capital do Mergulho. Atendimento ágil e materiais resistentes à maresia na área urbana e nos condomínios da orla.",
+    h1Subtext: "Construção de casas do zero, reforço estrutural, ampliações de pavimentos e reformas residenciais completas em Arraial do Cabo. Atendimento ágil com materiais de alta resistência à maresia na área central, praias urbanas, morros e condomínios de Monte Alto e Figueira.",
     seoTitle: "Construção e Reformas em Condomínios em Arraial do Cabo RJ | Construtor",
-    seoDescription: "Empresa de construção civil e reformas em Arraial do Cabo RJ. Obras residenciais, reformas de telhados, impermeabilização e alvenaria com 35 anos de experiência.",
-    tagline: "Construção civil e reformas seguras na Capital do Mergulho",
-    heroText: "Obras residenciais, ampliações e reformas em Arraial do Cabo. Atendemos com agilidade desde casas em morros e orla até condomínios em Monte Alto e Figueira.",
-    localGeology: "Região com topografia variada entre planícies costeiras e encostas graníticas, exigindo muros de arrimo eficientes, alvenaria reforçada e fundações calculadas para solos arenosos ou rocha.",
-    waterTableNotes: "O vento constante e o ar marítimo demandam tintas acrílicas emborrachadas e impermeabilização reforçada de lajes expostas contra a umidade marinha.",
-    recommendedDepthEstimate: "Sapatas com vigas de amarração ou estacas de concreto armado",
+    seoDescription: "Empresa de construção civil e reformas em Arraial do Cabo RJ. Obras residenciais, reforço estrutural, impermeabilização de lajes, telhados e acabamentos em Monte Alto, Figueira e Centro.",
+    tagline: "Construção civil, reforço estrutural e reformas seguras em Arraial do Cabo",
+    heroText: "Obras residenciais do zero, ampliações de pavimentos e reformas em Arraial do Cabo. Atendemos casas no Centro, Praia Grande, Prainha e Praia dos Anjos, encostas urbanas e condomínios em Monte Alto, Figueira, Parque das Garças e Sabiá.",
+    localGeology: "Arraial do Cabo apresenta contrastes geográficos marcantes entre a restinga arenosa da faixa de Monte Alto e Figueira e os maciços graníticos de encostas no Centro, Prainha e Pontal do Atalaia. Executamos muros de arrimo, estacas ou sapatas travadas e concreto de alta durabilidade adaptado a cada microzona cabista.",
+    waterTableNotes: "Os ventos oceânicos constantes e a elevada salinidade atmosférica em Arraial do Cabo demandam impermeabilização reforçada de lajes expostas com manta asfáltica ou poliuretano, ferragens protegidas e tintas acrílicas elastoméricas contra fissuras e descascamento.",
+    recommendedDepthEstimate: "Sapatas com vigas de amarração impermeabilizadas ou estacas de concreto armado conforme topografia de Arraial do Cabo",
     neighborhoods: [
       "Praia Grande",
       "Prainha",
@@ -286,29 +307,38 @@ export const CITIES_DATA: CityData[] = [
       "Loteamento Novo Arraial"
     ],
     highDemandZones: [
-      "Prainha e Praia Grande (Reformas completas e modernização de residências e pousadas)",
-      "Faixa Litorânea de Figueira e Monte Alto (Crescimento contínuo de loteamentos e casas do zero)"
+      "Prainha, Praia Grande e Praia dos Anjos (Reformas completas, lajes, impermeabilização e modernização de imóveis e pousadas)",
+      "Centro, Macedônia e Canaã (Ampliações de pavimentos superiores, reformas estruturais e comércios)",
+      "Monte Alto, Figueira, Parque das Garças e Sabiá (Construção de casas do zero em condomínios e loteamentos da faixa litorânea)"
     ],
     propertyTypes: [
-      "Casas residenciais para famílias e veranistas",
-      "Pousadas para turismo náutico e de mergulho",
-      "Imóveis com kitnets para locação de temporada",
-      "Reformas de telhados e ampliação de andares superiores"
+      "Casas residenciais para moradia fixa e veraneio em Arraial do Cabo",
+      "Construções novas em condomínios fechados de Monte Alto e Figueira",
+      "Pousadas, suítes e imóveis de locação de temporada na Praia Grande, Prainha e Praia dos Anjos",
+      "Reformas de telhados contra ventos fortes, reforço de pilares e construção de pavimentos superiores"
     ],
     keyLocalBenefits: [
-      "Proteção eficaz de fachadas contra ventos fortes e salitre intenso",
-      "Cálculo estrutural para ampliações e acréscimo de pavimentos com segurança",
-      "Construtor legalizado com mais de 35 anos de bagagem em obras litorâneas",
-      "Preço justo e planejamento sem atrasos na entrega"
+      "Proteção avançada de fachadas, lajes e ferragens contra ventos fortes e salitre intenso de Arraial do Cabo",
+      "Avaliação e reforço estrutural seguro para ampliações e construção de segundo ou terceiro pavimento",
+      "Construtor legalizado com mais de 35 anos de experiência prática em obras costeiras e de encosta",
+      "Orçamento detalhado, contrato formalizado e entrega pontual em todos os bairros e distritos cabistas"
     ],
     faqs: [
       {
-        question: "É seguro construir mais um pavimento em uma casa já existente em Arraial?",
-        answer: "Apenas após vistoria técnica das fundações e colunas existentes. Nossa equipe de mais de 35 anos de experiência avalia a estrutura e, se necessário, realiza o reforço das sapatas e pilares para garantir 100% de segurança."
+        question: "É seguro construir mais um pavimento em uma casa já existente em Arraial do Cabo?",
+        answer: "Somente após vistoria técnica rigorosa das fundações, vigas e colunas existentes. Em Arraial do Cabo, nossa equipe avalia a capacidade da estrutura atual e executa o reforço de sapatas e pilares quando necessário para garantir segurança total na ampliação."
       },
       {
-        question: "Vocês atendem os distritos de Monte Alto e Figueira?",
-        answer: "Sim, atendemos todas as regiões de Arraial do Cabo, incluindo a faixa litorânea de Monte Alto e Figueira."
+        question: "Vocês atendem obras nos distritos de Monte Alto, Figueira, Parque das Garças e Sabiá?",
+        answer: "Sim! Atendemos todo o território de Arraial do Cabo, executando tanto construções do zero em condomínios de Monte Alto e Figueira quanto reformas completas na Praia Grande, Prainha, Centro e Praia dos Anjos."
+      },
+      {
+        question: "Como evitar infiltrações e desgaste rápido da pintura por causa do vento e maresia em Arraial do Cabo?",
+        answer: "Empregamos seladores acrílicos específicos, tintas elastoméricas hidrorrepelentes, argamassas com aditivos impermeabilizantes no reboco externo e impermeabilização com manta asfáltica ou membrana líquida de poliuretano nas lajes e terraços."
+      },
+      {
+        question: "Vocês realizam reformas de telhados e imóveis de temporada em Arraial do Cabo?",
+        answer: "Sim. Executamos troca de madeiramento com tratamento anticupim, amarração reforçada de telhas contra rajadas de vento e modernização rápida de pisos, banheiros e fachadas para casas e pousadas de temporada."
       }
     ]
   },
@@ -319,14 +349,14 @@ export const CITIES_DATA: CityData[] = [
     stateCode: "RJ",
     isPrimary: false,
     h1Title: "Construção e Reformas em Condomínios em Iguaba Grande RJ",
-    h1Subtext: "Construção de residências completas, reformas de casas de praia e ampliações de áreas gourmet em Iguaba Grande. Construtor legalizado e equipe completa perto de você.",
+    h1Subtext: "Construção de residências completas, reformas de casas e ampliações de áreas gourmet em Iguaba Grande. Construtor legalizado e equipe própria para atender condomínios fechados, orla e bairros iguabenses.",
     seoTitle: "Construção e Reformas em Condomínios em Iguaba Grande RJ | Construtor Legalizado",
-    seoDescription: "Serviços de construção civil, reformas de casas, alvenaria, pisos e pintura em Iguaba Grande RJ. Equipe com mais de 35 anos de experiência profissional.",
-    tagline: "Qualidade e confiança em construções e reformas na orla e interior",
-    heroText: "Construção de residências completas, reformas de casas de praia e ampliações em Iguaba Grande. Construtor legalizado e equipe completa para transformar o seu projeto em realidade.",
-    localGeology: "O relevo suave às margens da laguna alterna entre terrenos planos de orla com lençol freático próximo e áreas elevadas com solo de maior capacidade de carga, exigindo fundações adequadas para cada topografia.",
-    waterTableNotes: "A tranquilidade de Iguaba atrai muitas famílias para construir casas de repouso e lazer com amplas varandas, telhados ventilados e áreas gourmet externas.",
-    recommendedDepthEstimate: "Sapatas isoladas interligadas por vigas baldrames impermeabilizadas",
+    seoDescription: "Serviços de construção civil, reformas de casas, alvenaria, pisos e pintura em Iguaba Grande RJ. Equipe com mais de 35 anos de experiência profissional em obras na cidade.",
+    tagline: "Qualidade, segurança e solidez em construções e reformas em Iguaba Grande",
+    heroText: "Construção de residências completas, reformas de casas e ampliações em Iguaba Grande. Construtor legalizado e equipe completa para tirar seu projeto do papel no Centro, Cidade Nova, São Miguel, Estação, Sapeatiba Mirim e condomínios fechados.",
+    localGeology: "O relevo de Iguaba Grande alterna entre terrenos planos na faixa da orla — onde o lençol freático é mais raso — e colinas de solo firme em bairros como Pedreira e Sapeatiba Mirim, exigindo fundações em sapatas travadas ou radier dimensionadas para cada lote.",
+    waterTableNotes: "Os projetos residenciais em Iguaba Grande valorizam casas térreas arejadas com amplas varandas, telhados termoacústicos ventilados, quintais estruturados e áreas gourmet com churrasqueira e piscina.",
+    recommendedDepthEstimate: "Sapatas isoladas interligadas por vigas baldrames impermeabilizadas conforme sondagem em Iguaba Grande",
     neighborhoods: [
       "Centro",
       "Cidade Nova",
@@ -351,30 +381,38 @@ export const CITIES_DATA: CityData[] = [
       "Loteamento Iguaba Residence"
     ],
     highDemandZones: [
-      "Orla da Laguna e Cidade Nova (Residências e reformas de casas de lazer)",
-      "São Miguel e Estação (Bairros consolidados com expansão residencial)",
-      "Sapeatiba Mirim (Chácaras, sítios e novos loteamentos fechados)"
+      "Orla e Cidade Nova (Construção e reformas de residências amplas e áreas de lazer em Iguaba Grande)",
+      "São Miguel, Estação e Vila Nova (Bairros urbanos consolidados com alta procura por ampliações e telhados)",
+      "Sapeatiba Mirim e Pedreira (Chácaras, casas de campo e novos condomínios horizontais em Iguaba Grande)"
     ],
     propertyTypes: [
-      "Casas térreas com grandes quintais e jardins",
-      "Condomínios residenciais horizontais",
-      "Reformas de telhados coloniais e modernização de pisos",
-      "Construção de quiosques, churrasqueiras e piscinas"
+      "Casas térreas com grandes quintais, varandas e jardins em Iguaba Grande",
+      "Residências em condomínios horizontais como Ubá Iguaba, Parque das Rosas e Solar de Iguaba",
+      "Reformas de telhados coloniais, troca de pisos e modernização completa de fachadas",
+      "Construção de áreas gourmet, quiosques, muros de divisa e piscinas"
     ],
     keyLocalBenefits: [
-      "Proximidade imediata da base de São Pedro da Aldeia para visitas técnicas rápidas",
-      "Especialistas em projetos residenciais espaçosos e áreas de lazer completas",
-      "Equipe confiável com mais de 35 anos de tradição na Região dos Lagos",
-      "Orçamento transparente sem custos ocultos durante a obra"
+      "Atendimento dedicado em todos os bairros e condomínios fechados de Iguaba Grande com visitas técnicas ágeis",
+      "Especialistas em projetos residenciais espaçosos, telhados ventilados e áreas de lazer completas",
+      "Equipe própria com mais de 35 anos de experiência prática em obras residenciais e comerciais em Iguaba Grande",
+      "Orçamento transparente, contrato formal e cronograma cumprido sem custos ocultos"
     ],
     faqs: [
       {
         question: "Quanto tempo leva para construir uma casa em Iguaba Grande?",
-        answer: "Uma casa residencial térrea média de 80m² a 120m² leva geralmente entre 4 a 7 meses, dependendo do padrão de acabamento escolhido e das condições climáticas."
+        answer: "Uma casa residencial térrea média de 80m² a 120m² em Iguaba Grande leva geralmente entre 4 e 7 meses do alicerce à entrega das chaves, variando conforme o padrão de acabamento escolhido e o projeto arquitetônico."
+      },
+      {
+        question: "Vocês atendem condomínios fechados de Iguaba Grande como o Ubá Iguaba e Parque das Rosas?",
+        answer: "Sim! Realizamos construções do zero e reformas em condomínios como Ubá Iguaba, Parque das Rosas, Jardim Europa, Solar de Iguaba e Vila do Sol, respeitando integralmente as regras e horários de cada condomínio."
+      },
+      {
+        question: "Quais cuidados são necessários para construir perto da orla em Iguaba Grande?",
+        answer: "Em terrenos próximos à orla e Cidade Nova, aplicamos impermeabilização dupla nas vigas baldrames, drenagem de solo adequada e revestimentos resistentes à umidade para proteger pisos e paredes por décadas."
       },
       {
         question: "Como solicitar uma visita técnica para orçamento em Iguaba Grande?",
-        answer: "Basta entrar em contato pelo nosso WhatsApp. Agendamos uma visita técnica gratuita no seu terreno ou imóvel para avaliar as necessidades e preparar um orçamento detalhado."
+        answer: "Basta entrar em contato pelo nosso WhatsApp ou formulário nesta página. Agendamos uma visita técnica presencial no seu terreno ou imóvel em Iguaba Grande para elaborar o orçamento detalhado."
       }
     ]
   },
@@ -388,11 +426,11 @@ export const CITIES_DATA: CityData[] = [
     h1Subtext: "Construção de casas do zero em condomínios fechados, reformas residenciais e comerciais, piscinas de alvenaria e acabamentos refinados em Araruama, Praia Seca e ao longo da Rodovia Amaral Peixoto.",
     seoTitle: "Construção e Reformas em Condomínios em Araruama RJ | Orçamento de Obras",
     seoDescription: "Construção e reformas de casas em Araruama RJ. Obras do zero em condomínios fechados, Praia Seca, Areal e Centro. Construtor legalizado há mais de 35 anos.",
-    tagline: "Atendimento de ponta a ponta em condomínios fechados, loteamentos e expansão urbana",
+    tagline: "Atendimento de ponta a ponta em condomínios fechados, loteamentos e expansão urbana em Araruama",
     heroText: "Construção do zero e reformas em condomínios fechados e loteamentos em Araruama. Atendemos com equipe própria desde a fundação até o acabamento fino em Praia Seca, Bananeiras, Areal, Coqueiral e todos os condomínios da Rodovia Amaral Peixoto.",
     localGeology: "O município de Araruama combina solos argilo-arenosos próximos à laguna com platôs mais firmes nos loteamentos ao longo da RJ-106. A drenagem periférica e baldrames impermeabilizados com dupla camada polimérica são cruciais para blindar pisos cerâmicos e alvenaria contra intempéries e umidade.",
-    waterTableNotes: "Em áreas costeiras como Praia Seca, Iguabinha e orla da laguna, o lençol freático exige fundações em radier estruturado ou sapatas corridas travadas com aplicação de argamassa polimérica e manta asfáltica nas vigas de fundação.",
-    recommendedDepthEstimate: "Sapatas isoladas com vigamento baldrame impermeabilizado ou radier conforme carga",
+    waterTableNotes: "Em áreas costeiras de Araruama como Praia Seca, Iguabinha e orla lagunar, o lençol freático exige fundações em radier estruturado ou sapatas corridas travadas com aplicação de argamassa polimérica e manta asfáltica nas vigas de fundação.",
+    recommendedDepthEstimate: "Sapatas isoladas com vigamento baldrame impermeabilizado ou radier conforme carga em Araruama",
     neighborhoods: [
       "Centro",
       "Pontinha",
@@ -428,20 +466,20 @@ export const CITIES_DATA: CityData[] = [
       "Condomínio Villaggio di Capri"
     ],
     highDemandZones: [
-      "Eixo Rodovia Amaral Peixoto (RJ-106 - Forte polo de condomínios horizontais fechados)",
-      "Orla de Praia Seca e Faixa da Laguna (Construções de casas de praia e veraneio)",
+      "Eixo Rodovia Amaral Peixoto (RJ-106 - Forte polo de condomínios horizontais fechados em Araruama)",
+      "Orla de Praia Seca e Faixa Lagunar (Construções de casas de praia e veraneio)",
       "Bairros Nobres Pontinha, Parque Hotel e Areal (Reformas residenciais e áreas gourmet)",
       "Vetores de Loteamentos Residenciais em Bananeiras e Iguabinha"
     ],
     propertyTypes: [
-      "Casas térreas e sobrados em condomínios fechados (Sonho de Vida, Alphaville, etc.)",
+      "Casas térreas e sobrados em condomínios fechados de Araruama (Sonho de Vida, Alphaville, etc.)",
       "Residências de praia com piscina e espaço gourmet em Praia Seca e orla",
       "Reformas completas de telhados coloniais, pisos e fachadas",
       "Construção de muros de divisa, garagens e ampliações",
       "Prédios comerciais e galpões ao longo da Rodovia RJ-106"
     ],
     keyLocalBenefits: [
-      "Construtor legalizado com mais de 35 anos de obras bem-sucedidas em toda a Região dos Lagos",
+      "Construtor legalizado com mais de 35 anos de obras residenciais e comerciais executadas em Araruama",
       "Equipe própria e experiente em todas as normas e regras de condomínios fechados de Araruama",
       "Execução de piscinas em concreto armado, telhados térmicos e acabamentos em porcelanato",
       "Contrato detalhado com cronograma físico-financeiro e garantia de entrega no prazo"
@@ -449,7 +487,7 @@ export const CITIES_DATA: CityData[] = [
     faqs: [
       {
         question: "Vocês atendem os condomínios fechados de Araruama como o Sonho de Vida e Alphaville?",
-        answer: "Sim! Construímos e reformamos frequentemente nos condomínios de Araruama, incluindo o complexo Sonho de Vida, Alphaville, Aldeia dos Reis e loteamentos fechados, cumprindo rigorosamente os horários e normas de cada administração."
+        answer: "Sim! Construímos e reformamos frequentemente nos condomínios de Araruama, incluindo o complexo Sonho de Vida, Alphaville Araruama, Aldeia dos Reis e loteamentos fechados, cumprindo rigorosamente os horários e normas de cada administração."
       },
       {
         question: "Vocês realizam obras completas em Praia Seca?",
@@ -471,11 +509,11 @@ export const CITIES_DATA: CityData[] = [
     h1Subtext: "Construção de casas do zero em condomínios fechados e loteamentos, reformas residenciais e comerciais, áreas gourmet com piscina e estruturas reforçadas contra a maresia em Itaúna, Vilatur, Bacaxá, Jaconé e toda Saquarema.",
     seoTitle: "Construção e Reformas em Condomínios em Saquarema RJ | Construtor Legalizado",
     seoDescription: "Empresa de construção civil e reformas de casas em Saquarema RJ. Obras do zero em condomínios fechados, Itaúna, Vilatur, Bacaxá e Boqueirão. Equipe completa há mais de 35 anos.",
-    tagline: "Construção de casas de praia, condomínios fechados e reformas completas na Capital Nacional do Surfe",
+    tagline: "Construção de casas de praia, condomínios fechados e reformas completas em Saquarema",
     heroText: "Construção de casas do zero e reformas completas em condomínios fechados e bairros de Saquarema. Equipe completa para obras residenciais e comerciais em Itaúna, Vilatur, Bacaxá, Boqueirão e Jaconé com proteção reforçada contra maresia.",
     localGeology: "O território de Saquarema apresenta desde restingas arenosas na faixa entre o mar e a lagoa (Itaúna, Vilatur, Barra Nova e Jaconé) até terrenos argilo-arenosos firmes no eixo de Bacaxá e Sampaio Corrêa. Executamos fundações dimensionadas com vigas baldrames impermeabilizadas e concreto estrutural protegido contra a salinidade marinha.",
     waterTableNotes: "Nas regiões próximas à Lagoa de Saquarema e à orla oceânica, o lençol freático superficial e a forte maresia exigem impermeabilização polimérica dupla nos alicerces, recobrimento reforçado nas ferragens e tintas elastoméricas hidrorrepelentes nas fachadas.",
-    recommendedDepthEstimate: "Sapatas corridas ou isoladas com vigamento baldrame impermeabilizado e concreto vibrado",
+    recommendedDepthEstimate: "Sapatas corridas ou isoladas com vigamento baldrame impermeabilizado e concreto vibrado em Saquarema",
     neighborhoods: [
       "Centro",
       "Itaúna",
@@ -511,20 +549,20 @@ export const CITIES_DATA: CityData[] = [
       "Condomínio Recanto de Itaúna"
     ],
     highDemandZones: [
-      "Orla de Itaúna e Boqueirão (Construção de residências de alto padrão, pousadas e áreas gourmet)",
+      "Orla de Itaúna e Boqueirão (Construção de residências de alto padrão, pousadas e áreas gourmet em Saquarema)",
       "Polo Urbano e Comercial de Bacaxá e Porto da Roça (Obras residenciais, lojas, clínicas e galpões)",
       "Vilatur e Jaconé (Forte expansão de casas de veraneio, piscinas e construções do zero)",
-      "Eixo Rodovia Amaral Peixoto RJ-106 (Novos loteamentos e condomínios fechados)"
+      "Eixo Rodovia Amaral Peixoto RJ-106 em Saquarema (Novos loteamentos e condomínios fechados)"
     ],
     propertyTypes: [
-      "Casas de praia e residências de alto padrão em Itaúna e orla",
+      "Casas de praia e residências de alto padrão em Itaúna e orla de Saquarema",
       "Casas térreas e sobrados em condomínios fechados e loteamentos",
       "Pousadas, surf camps e estabelecimentos turísticos",
       "Reformas completas de telhados, fachadas, porcelanatos e áreas gourmet com piscina",
       "Imóveis comerciais, clínicas e lojas em Bacaxá e Centro"
     ],
     keyLocalBenefits: [
-      "Construtor legalizado com mais de 35 anos de experiência prática na Região dos Lagos",
+      "Construtor legalizado com mais de 35 anos de experiência prática em obras de praia, condomínios e reformas em Saquarema",
       "Técnicas construtivas e materiais especificados para resistir à maresia intensa da orla de Saquarema",
       "Equipe completa própria: mestre de obras, pedreiros, eletricistas, encanadores, carpinteiros e pintores",
       "Contrato transparente com cronograma físico-financeiro e 5 anos de garantia estrutural"

@@ -19,7 +19,7 @@ import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
 import { SEO } from "../components/SEO";
 import { getServiceMetadata } from "../seo/metadata";
 import { generateServiceSchema, generateBreadcrumbSchema } from "../seo/schema";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 import { trackEvent } from "../utils/analytics";
 
 interface ServiceDetailPageProps {
@@ -49,7 +49,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
   const handleWhatsApp = () => {
     trackEvent("whatsapp_clicked", { source: `service_${service.slug}` });
     const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage(service.name));
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   const handleScrollToCalculator = () => {
@@ -110,7 +110,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
           <div className="max-w-3xl">
             
             {/* Título Principal H1 Semântico e Focado em SEO Fundo de Funil */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15] text-white mb-5">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15] text-white mb-5">
               {service.h1Title || service.name}
             </h1>
 
@@ -172,17 +172,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
           <div className="lg:col-span-8 space-y-10">
             
             {/* Bloco: Como Funciona */}
-            <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/80 shadow-sm">
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0a2540] tracking-tight mb-4">
+            <div className="bg-white p-5 sm:p-9 rounded-3xl border border-slate-200/80 shadow-sm">
+              <h2 className="text-xl sm:text-3xl font-black text-[#0a2540] tracking-tight mb-4">
                 Como Funciona o Serviço de {service.name}
               </h2>
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              <p className="text-sm sm:text-lg text-slate-700 leading-relaxed">
                 {service.fullDescription}
               </p>
             </div>
 
             {/* Bloco: Etapas Executivas */}
-            <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div className="bg-white p-5 sm:p-9 rounded-3xl border border-slate-200/80 shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-black text-[#0a2540] tracking-tight">
@@ -216,7 +216,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
             </div>
 
             {/* Bloco: Indicado Para */}
-            <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div className="bg-white p-5 sm:p-9 rounded-3xl border border-slate-200/80 shadow-sm">
               <h3 className="text-xl sm:text-2xl font-black text-[#0a2540] tracking-tight mb-4">
                 Para Quem Este Serviço é Indicado
               </h3>
@@ -299,7 +299,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
             {CITIES_DATA.map((city) => (
               <a
                 key={city.slug}

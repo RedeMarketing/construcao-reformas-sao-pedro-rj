@@ -54,6 +54,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       <BenefitsSection
         onNavigateToServices={() => onNavigate("/servicos")}
         onNavigateToCalculator={() => onNavigate("/calculadora-de-construcao-e-reforma")}
+        onSelectService={(slug) => onNavigate(`/servicos/${slug}`)}
       />
 
       {/* 5. Calculadora e Simulador de Obra e Reforma */}

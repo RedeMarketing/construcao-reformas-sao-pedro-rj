@@ -5,7 +5,7 @@ import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
 import { SEO } from "../components/SEO";
 import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 
 interface ContactPageProps {
   onNavigate: (path: string) => void;
@@ -67,7 +67,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             <button
               onClick={() => {
                 const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage("Página de Contato"));
-                window.open(url, "_blank", "noopener,noreferrer");
+                openWhatsAppUrl(url);
               }}
               className="text-xs font-bold text-[#16a34a] hover:underline cursor-pointer"
             >

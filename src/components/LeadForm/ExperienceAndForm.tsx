@@ -1,25 +1,35 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Check, User, Phone, Briefcase, MessageSquare, Lock, Building2 } from "lucide-react";
-import { buildWhatsAppUrl, buildQuickQuoteWhatsAppMessage, QuoteFormData } from "../../utils/whatsapp";
+import { buildWhatsAppUrl, buildQuickQuoteWhatsAppMessage, QuoteFormData, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
 
 interface ExperienceAndFormProps {
   initialService?: string;
   initialCity?: string;
+  cityContext?: string;
 }
 
 export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
   initialService = "Construção Nova do Zero",
   initialCity = "São Pedro da Aldeia",
+  cityContext,
 }) => {
   const [formData, setFormData] = useState<QuoteFormData>({
     name: "",
     phone: "",
-    city: initialCity,
+    city: cityContext || initialCity,
     neighborhood: "",
     serviceType: initialService,
     message: "",
   });
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      city: cityContext || initialCity,
+      serviceType: initialService,
+    }));
+  }, [cityContext, initialCity, initialService]);
 
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -45,11 +55,8 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
 
     const message = buildQuickQuoteWhatsAppMessage(formData);
     const url = buildWhatsAppUrl(message);
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-      window.open(url, "_blank", "noopener,noreferrer");
-    }, 200);
+    openWhatsAppUrl(url);
+    setIsSubmitting(false);
   };
 
   return (
@@ -58,10 +65,14 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* Left Column: Construction project image with professional framing */}
-          <div className="lg:col-span-4 h-full min-h-[380px] sm:min-h-[460px] relative rounded-2xl overflow-hidden shadow-md">
+          <div className="lg:col-span-4 h-full min-h-[260px] sm:min-h-[380px] lg:min-h-[460px] relative rounded-2xl overflow-hidden shadow-md">
             <img
               src="/images/Mais de 35 Anos de Tradição em Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ..jpg"
-              alt="Mais de 35 Anos de Tradição em Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ."
+              alt={
+                cityContext
+                  ? `Mais de 35 Anos de Tradição em Construção Civil e reformas em ${cityContext} RJ.`
+                  : "Mais de 35 Anos de Tradição em Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ."
+              }
               className="w-full h-full object-cover object-center"
               loading="lazy"
             />
@@ -72,12 +83,16 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
             
             {/* Headline */}
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-[#0a2540] tracking-tight leading-snug mb-4">
-              Mais de 35 Anos de Tradição em Construção Civil na Região dos Lagos
+              {cityContext
+                ? `Mais de 35 Anos de Tradição em Construção Civil em ${cityContext}`
+                : "Mais de 35 Anos de Tradição em Construção Civil na Região dos Lagos"}
             </h2>
 
             {/* Paragraph */}
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-6 font-normal">
-              Empresa legalizada atuando como empreiteiro de confiança na construção residencial Região dos Lagos. Especialistas tanto em reformas de Casas em São Pedro da Aldeia quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais.
+              {cityContext
+                ? `Empresa legalizada atuando como empreiteiro de confiança na construção residencial em ${cityContext}. Especialistas tanto em reformas de casas e condomínios em ${cityContext} quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais.`
+                : "Empresa legalizada atuando como empreiteiro de confiança na construção residencial Região dos Lagos. Especialistas tanto em reformas de Casas em São Pedro da Aldeia quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais."}
             </p>
 
             {/* 4 Bullet Points with solid blue circle & white check */}
@@ -196,7 +211,11 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                     id="form-message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Cidade, bairro ou detalhes do imóvel"
+                    placeholder={
+                      cityContext
+                        ? `Bairro ou condomínio em ${cityContext} e detalhes do imóvel`
+                        : "Cidade, bairro ou detalhes do imóvel"
+                    }
                     className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
                   />
                 </div>

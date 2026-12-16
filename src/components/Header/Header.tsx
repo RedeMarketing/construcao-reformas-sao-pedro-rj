@@ -3,7 +3,7 @@ import { Phone, Menu, X, ChevronDown, ChevronRight, Calculator, MapPin, Building
 import { CITIES_DATA } from "../../data/cities";
 import { SERVICES_DATA } from "../../data/services";
 import { BUSINESS_DATA } from "../../data/business";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
 
 interface HeaderProps {
@@ -18,12 +18,30 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
   const [isCalculatorDropdownOpen, setIsCalculatorDropdownOpen] = useState(false);
 
+  const normalizedPath = (() => {
+    const clean = currentPath.split("?")[0].split("#")[0].replace(/^\/+|\/+$/g, "");
+    return clean ? `/${clean}` : "/";
+  })();
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 15);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        setIsCitiesDropdownOpen(false);
+        setIsServicesDropdownOpen(false);
+        setIsCalculatorDropdownOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const handleNavClick = (path: string, e?: React.MouseEvent) => {
@@ -35,25 +53,26 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
 
     if (path.startsWith("/#")) {
       const sectionId = path.replace("/#", "");
-      if (currentPath !== "/") {
+      if (normalizedPath !== "/") {
         onNavigate("/");
         setTimeout(() => {
           document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-        }, 150);
+        }, 200);
       } else {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+        }, 50);
       }
       return;
     }
 
     onNavigate(path);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleWhatsAppClick = () => {
     trackEvent("whatsapp_clicked", { source: "header_cta" });
     const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage("Header"));
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   return (
@@ -63,18 +82,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
         isScrolled ? "shadow-md py-2.5" : "py-3.5 border-b border-slate-100"
       }`}
     >
-      <div className="max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pr-4 sm:pr-6 lg:pr-0">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto pl-3 sm:pl-6 lg:pl-8 pr-3 sm:pr-6 lg:pr-4 xl:pr-0">
+        <div className="flex items-center justify-between gap-2">
           
           {/* Logo */}
           <a
             href="/"
             onClick={(e) => handleNavClick("/", e)}
             id="header-logo-link"
-            className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3 group text-left cursor-pointer focus:outline-none min-w-0"
             aria-label="CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ"
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 flex items-center justify-center rounded-xl overflow-hidden bg-[#222426] shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 xl:w-14 xl:h-14 flex-shrink-0 flex items-center justify-center rounded-xl overflow-hidden bg-[#222426] shadow-md group-hover:scale-105 transition-transform">
               <img
                 src="/images/CONSTRUÇÃO E REFORMAS DE CASAS EM SAO PEDRO DA ALDEIA RJ-favicon.png"
                 alt="CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ"
@@ -82,29 +101,29 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               />
             </div>
 
-            <div className="flex flex-col leading-tight">
-              <span className="text-[15px] sm:text-[17px] font-black tracking-tight text-[#0a2540] uppercase">
+            <div className="flex flex-col leading-tight min-w-0">
+              <span className="text-[13px] min-[400px]:text-[15px] sm:text-[16px] xl:text-[17px] font-black tracking-tight text-[#0a2540] uppercase truncate">
                 CONSTRUÇÃO E REFORMAS
               </span>
-              <span className="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#0284c7] uppercase">
+              <span className="text-[9px] min-[400px]:text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#0284c7] uppercase truncate">
                 EM SÃO PEDRO DA ALDEIA RJ
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation & Action */}
-          <div className="hidden lg:flex items-center">
-            <nav className="flex items-center gap-4 xl:gap-6 text-sm xl:text-[15px] font-semibold text-slate-700">
+          <div className="hidden lg:flex items-center flex-shrink-0">
+            <nav className="flex items-center gap-3 xl:gap-6 text-[13px] xl:text-[15px] font-semibold text-slate-700 whitespace-nowrap">
             <a
               href="/"
               onClick={(e) => handleNavClick("/", e)}
               id="nav-link-inicio"
               className={`relative py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
-                currentPath === "/" ? "text-[#0284c7]" : "text-slate-700"
+                normalizedPath === "/" ? "text-[#0284c7]" : "text-slate-700"
               }`}
             >
               Início
-              {currentPath === "/" && (
+              {normalizedPath === "/" && (
                 <span className="absolute -bottom-3 left-0 w-full h-[3px] bg-[#0284c7] rounded-full" />
               )}
             </a>
@@ -120,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 onClick={(e) => handleNavClick("/servicos/", e)}
                 id="nav-link-servicos"
                 className={`flex items-center gap-1 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
-                  currentPath.startsWith("/servicos") ? "text-[#0284c7]" : "text-slate-700"
+                  normalizedPath.startsWith("/servicos") ? "text-[#0284c7]" : "text-slate-700"
                 }`}
               >
                 <span>Serviços</span>
@@ -163,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 onClick={(e) => handleNavClick("/cidades/", e)}
                 id="nav-link-cidades"
                 className={`flex items-center gap-1 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
-                  currentPath === "/cidades" || CITIES_DATA.some(c => currentPath === `/${c.slug}`)
+                  normalizedPath === "/cidades" || CITIES_DATA.some(c => normalizedPath === `/${c.slug}`)
                     ? "text-[#0284c7]"
                     : "text-slate-700"
                 }`}
@@ -211,7 +230,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 onClick={(e) => handleNavClick("/calculadora-de-construcao-e-reforma/", e)}
                 id="nav-link-calculadora"
                 className={`flex items-center gap-1.5 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
-                  currentPath === "/calculadora-de-construcao-e-reforma" ? "text-[#0284c7]" : "text-slate-700"
+                  normalizedPath === "/calculadora-de-construcao-e-reforma" ? "text-[#0284c7]" : "text-slate-700"
                 }`}
               >
                 <Calculator className="w-4 h-4 text-[#0284c7]" />
@@ -238,7 +257,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               onClick={(e) => handleNavClick("/sobre/", e)}
               id="nav-link-sobre"
               className={`py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
-                currentPath === "/sobre" ? "text-[#0284c7]" : "text-slate-700"
+                normalizedPath === "/sobre" ? "text-[#0284c7]" : "text-slate-700"
               }`}
             >
               Sobre Nós
@@ -249,7 +268,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               onClick={(e) => handleNavClick("/contato/", e)}
               id="nav-link-contato"
               className={`py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
-                currentPath === "/contato" ? "text-[#0284c7]" : "text-slate-700"
+                normalizedPath === "/contato" ? "text-[#0284c7]" : "text-slate-700"
               }`}
             >
               Contato
@@ -260,7 +279,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           <button
             onClick={handleWhatsAppClick}
             id="header-whatsapp-btn"
-            className="ml-6 xl:ml-8 flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white px-4 h-[48px] rounded-none font-bold text-sm tracking-tight whitespace-nowrap transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 cursor-pointer flex-shrink-0"
+            className="ml-3 xl:ml-8 flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white px-3.5 xl:px-4 h-[44px] xl:h-[48px] rounded-none font-bold text-xs xl:text-sm tracking-tight whitespace-nowrap transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 cursor-pointer flex-shrink-0"
           >
             <Phone className="w-4 h-4 flex-shrink-0" />
             <span>Solicitar Orçamento</span>
@@ -268,12 +287,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
         </div>
 
           {/* Mobile Toggle Button */}
-          <div className="flex items-center lg:hidden">
+          <div className="flex items-center lg:hidden flex-shrink-0">
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               id="mobile-menu-toggle-btn"
-              className="p-2.5 text-slate-700 hover:bg-slate-100 active:bg-slate-200 rounded-xl focus:outline-none min-w-[48px] min-h-[48px] flex items-center justify-center cursor-pointer"
+              className="p-2.5 text-slate-700 hover:bg-slate-100 active:bg-slate-200 rounded-xl focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
               aria-label={isMobileMenuOpen ? "Fechar Menu" : "Abrir Menu Principal"}
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -284,12 +305,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div id="mobile-menu-drawer" className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl max-h-[85vh] overflow-y-auto">
+        <div id="mobile-menu-drawer" className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl max-h-[calc(100dvh-70px)] overflow-y-auto overscroll-contain">
           <a
             href="/"
             onClick={(e) => handleNavClick("/", e)}
             className={`w-full text-left px-3.5 py-3 rounded-xl text-base font-semibold min-h-[48px] flex items-center cursor-pointer ${
-              currentPath === "/" ? "bg-sky-50 text-[#0284c7]" : "text-slate-700 hover:bg-slate-50"
+              normalizedPath === "/" ? "bg-sky-50 text-[#0284c7]" : "text-slate-700 hover:bg-slate-50"
             }`}
           >
             Início

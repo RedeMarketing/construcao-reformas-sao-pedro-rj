@@ -3,7 +3,7 @@ import { ShieldCheck, Award, HardHat, Building2, Users, ArrowRight } from "lucid
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
 import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -108,7 +108,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <button
             onClick={() => {
               const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage("Página Sobre Nós"));
-              window.open(url, "_blank", "noopener,noreferrer");
+              openWhatsAppUrl(url);
             }}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-lg transition-all cursor-pointer min-h-[48px]"
           >

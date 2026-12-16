@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import { MapPin, ShieldCheck, ArrowRight, Layers, HelpCircle, Phone, Building2 } from "lucide-react";
-import { CityData, CITIES_DATA } from "../data/cities";
+import { MapPin, ArrowRight, Phone, Building2 } from "lucide-react";
+import { CityData } from "../data/cities";
 import { SERVICES_DATA } from "../data/services";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
@@ -9,7 +9,7 @@ import { FAQSection } from "../components/FAQ/FAQSection";
 import { SEO } from "../components/SEO";
 import { getCityMetadata } from "../seo/metadata";
 import { generateLocalBusinessSchema, generateBreadcrumbSchema, generateFAQSchema } from "../seo/schema";
-import { buildWhatsAppUrl, buildGeneralWhatsAppMessage } from "../utils/whatsapp";
+import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 import { trackEvent } from "../utils/analytics";
 
 interface CityPageProps {
@@ -46,7 +46,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
   const handleCityWhatsApp = () => {
     trackEvent("whatsapp_clicked", { source: `city_page_${city.slug}` });
     const url = buildWhatsAppUrl(buildGeneralWhatsAppMessage(`Página de Construção e Reforma em ${city.name}`));
-    window.open(url, "_blank", "noopener,noreferrer");
+    openWhatsAppUrl(url);
   };
 
   return (
@@ -68,7 +68,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
       {/* City Hero */}
       <section className="bg-gradient-to-b from-[#07172b] to-[#0a2540] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
+          <h1 className="text-2xl sm:text-4xl lg:text-6xl font-black tracking-tight text-white mb-6 leading-[1.15]">
             {city.h1Title ? (
               city.h1Title
             ) : (
@@ -113,15 +113,23 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
             <p className="text-sm text-slate-700 leading-relaxed mb-4">
               {city.localGeology}
             </p>
-            <div className="p-4 bg-white rounded-xl border border-sky-200/60 text-xs text-slate-600">
-              <strong className="text-[#0a2540] block mb-1">Fundação e Estrutura Recomendada:</strong>
-              {city.recommendedDepthEstimate}
+            <div className="p-4 bg-white rounded-xl border border-sky-200/60 text-xs text-slate-600 space-y-2.5">
+              <div>
+                <strong className="text-[#0a2540] block mb-1">Fundação e Estrutura Recomendada:</strong>
+                {city.recommendedDepthEstimate}
+              </div>
+              {city.waterTableNotes && (
+                <div className="pt-2.5 border-t border-slate-100">
+                  <strong className="text-[#0a2540] block mb-1">Impermeabilização e Proteção em {city.name}:</strong>
+                  {city.waterTableNotes}
+                </div>
+              )}
             </div>
           </div>
 
           <div className="p-6 sm:p-8 bg-slate-50 rounded-3xl border border-slate-200">
             <h3 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3">
-              Por que Escolher uma Empresa Experiente na Região dos Lagos?
+              Por que Escolher Nosso Construtor em {city.name}?
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-700">
               {city.keyLocalBenefits.map((benefit, i) => (
@@ -140,7 +148,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
       <section className="py-10 bg-slate-50 border-y border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-6">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0a2540]">
+            <h2 className="text-xl sm:text-3xl font-black text-[#0a2540]">
               ATENDEMOS DIVERSOS BAIRROS E CONDOMÍNIOS DE {city.name.toUpperCase()}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
@@ -152,7 +160,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
             {city.neighborhoods.map((bairro, idx) => (
               <div
                 key={idx}
-                className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center text-xs font-bold text-slate-700 hover:border-sky-400 hover:text-[#0284c7] transition-all"
+                className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center text-xs font-bold text-slate-700 hover:border-sky-400 hover:text-[#0284c7] transition-all flex items-center justify-center min-h-[44px] break-words"
               >
                 {bairro}
               </div>
@@ -174,6 +182,44 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
                   </span>
                 ))}
               </div>
+            </div>
+          )}
+
+          {(city.highDemandZones?.length > 0 || city.propertyTypes?.length > 0) && (
+            <div className="mt-8 pt-8 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {city.highDemandZones?.length > 0 && (
+                <div className="bg-white p-5 rounded-2xl border border-slate-200">
+                  <h3 className="text-sm font-bold text-[#0a2540] uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-[#0284c7]" />
+                    Zonas de Maior Demanda em {city.name}
+                  </h3>
+                  <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                    {city.highDemandZones.map((zone, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] mt-1.5 flex-shrink-0" />
+                        <span>{zone}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {city.propertyTypes?.length > 0 && (
+                <div className="bg-white p-5 rounded-2xl border border-slate-200">
+                  <h3 className="text-sm font-bold text-[#0a2540] uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-[#0284c7]" />
+                    Perfis de Imóveis e Obras em {city.name}
+                  </h3>
+                  <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                    {city.propertyTypes.map((type, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] mt-1.5 flex-shrink-0" />
+                        <span>{type}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -206,45 +252,22 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
                   <h3 className="text-sm font-bold text-[#0a2540] group-hover:text-[#0284c7] transition-colors">
                     {srv.name}
                   </h3>
-                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
-                    {srv.shortDescription}
+                  <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">
+                    {srv.shortDescription.replace(/na Região dos Lagos/gi, `em ${city.name}`)}
                   </p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284c7] flex-shrink-0 ml-2" />
               </a>
             ))}
           </div>
-
-          {/* Outras Cidades Atendidas */}
-          <div className="pt-8 border-t border-slate-200 text-center">
-            <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">
-              Outras Cidades Atendidas na Região dos Lagos:
-            </h3>
-            <div className="flex flex-wrap justify-center gap-2">
-              {CITIES_DATA.filter((c) => c.slug !== city.slug).map((c) => (
-                <a
-                  key={c.slug}
-                  href={`/${c.slug}/`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/${c.slug}/`);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#0a2540] hover:text-white text-slate-700 transition-all cursor-pointer"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#0284c7]" />
-                  <span>{c.name} - RJ</span>
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Interactive Calculator configured for this city */}
-      <CalculatorSection defaultCity={city.name} />
+      {/* Interactive Calculator configured exclusively for this city */}
+      <CalculatorSection defaultCity={city.name} cityContext={city} />
 
-      {/* Lead Form for this city */}
-      <ExperienceAndForm initialCity={city.name} />
+      {/* Lead Form configured exclusively for this city */}
+      <ExperienceAndForm initialCity={city.name} cityContext={city.name} />
 
       {/* City Specific FAQs */}
       {city.faqs.length > 0 && (
