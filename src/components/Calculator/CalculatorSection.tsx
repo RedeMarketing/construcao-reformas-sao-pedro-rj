@@ -163,10 +163,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label htmlFor="calc-city" className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                       Cidade
                     </label>
                     <select
+                      id="calc-city"
                       value={inputs.city}
                       onChange={(e) => setInputs({ ...inputs, city: e.target.value })}
                       className="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-300 text-slate-800 text-base sm:text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none min-h-[48px]"
@@ -189,10 +190,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label htmlFor="calc-neighborhood" className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                       Bairro ou Condomínio
                     </label>
                     <input
+                      id="calc-neighborhood"
                       type="text"
                       list={cityContext ? `bairros-${cityContext.slug}` : undefined}
                       placeholder={neighborhoodPlaceholder}
@@ -243,10 +245,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label htmlFor="calc-project-type" className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                       Tipo de Serviço / Projeto
                     </label>
                     <select
+                      id="calc-project-type"
                       value={inputs.projectType}
                       onChange={(e) => setInputs({ ...inputs, projectType: e.target.value })}
                       className="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-300 text-slate-800 text-base sm:text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none min-h-[48px]"
@@ -260,12 +263,13 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
+                    <label htmlFor="calc-area" className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
                       <span>Área Estimada Construída ou Reformada</span>
                       <span className="text-[#0284c7] font-bold text-sm">{inputs.approximateAreaM2} m²</span>
                     </label>
                     <div className="flex items-center gap-2 pt-2">
                       <input
+                        id="calc-area"
                         type="range"
                         min="20"
                         max="500"
@@ -280,13 +284,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
+                    <label htmlFor="calc-rooms" className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
                       <span>Quantidade de Cômodos / Ambientes</span>
                       <span className="text-[#0284c7] font-bold text-sm">{inputs.roomsCount}</span>
                     </label>
                     <div className="flex items-center gap-2">
-                      <Users className="w-5 h-5 text-slate-400" />
+                      <Users className="w-5 h-5 text-slate-500" aria-hidden="true" />
                       <input
+                        id="calc-rooms"
                         type="range"
                         min="1"
                         max="12"
@@ -298,13 +303,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
+                    <label htmlFor="calc-bathrooms" className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
                       <span>Quantidade de Banheiros</span>
                       <span className="text-[#0284c7] font-bold text-sm">{inputs.bathroomsCount}</span>
                     </label>
                     <div className="flex items-center gap-2">
-                      <Bath className="w-5 h-5 text-slate-400" />
+                      <Bath className="w-5 h-5 text-slate-500" aria-hidden="true" />
                       <input
+                        id="calc-bathrooms"
                         type="range"
                         min="1"
                         max="8"
@@ -325,15 +331,16 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </h3>
 
                 {/* Nível de Acabamento */}
-                <div className="mb-4">
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
+                <div className="mb-4" role="group" aria-labelledby="calc-finish-label">
+                  <span id="calc-finish-label" className="block text-xs font-bold text-slate-700 uppercase mb-2">
                     Padrão de Acabamento
-                  </label>
+                  </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {FINISH_LEVELS.map((lvl) => (
                       <button
                         key={lvl}
                         type="button"
+                        aria-pressed={inputs.finishLevel === lvl}
                         onClick={() => setInputs({ ...inputs, finishLevel: lvl })}
                         className={`py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl border transition-all cursor-pointer ${
                           inputs.finishLevel === lvl
@@ -348,10 +355,10 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </div>
 
                 {/* Serviços a incluir */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
+                <div role="group" aria-labelledby="calc-services-label">
+                  <span id="calc-services-label" className="block text-xs font-bold text-slate-700 uppercase mb-2">
                     Selecione os serviços que farão parte da sua obra:
-                  </label>
+                  </span>
                   <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     {SERVICE_OPTIONS.map((srv) => {
                       const active = inputs.servicesIncluded.includes(srv);
@@ -359,6 +366,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                         <button
                           key={srv}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => toggleService(srv)}
                           className={`p-2.5 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
                             active
@@ -383,11 +391,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                    <label htmlFor="calc-timeline" className="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                       Previsão de Início
                     </label>
                     <select
+                      id="calc-timeline"
                       value={inputs.timelineExpectation}
                       onChange={(e) => setInputs({ ...inputs, timelineExpectation: e.target.value as any })}
                       className="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-300 text-slate-800 text-base sm:text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none min-h-[48px]"
@@ -401,10 +410,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label htmlFor="calc-infra" className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                       Infraestrutura no Local
                     </label>
                     <select
+                      id="calc-infra"
                       value={inputs.powerWaterStatus}
                       onChange={(e) => setInputs({ ...inputs, powerWaterStatus: e.target.value as any })}
                       className="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-300 text-slate-800 text-base sm:text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none min-h-[48px]"
@@ -418,10 +428,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label htmlFor="calc-goal" className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                       Objetivo Principal
                     </label>
                     <select
+                      id="calc-goal"
                       value={inputs.goal}
                       onChange={(e) => setInputs({ ...inputs, goal: e.target.value })}
                       className="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-300 text-slate-800 text-base sm:text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none min-h-[48px]"

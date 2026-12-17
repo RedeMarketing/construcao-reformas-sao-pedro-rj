@@ -75,6 +75,9 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
               }
               className="w-full h-full object-cover object-center"
               loading="lazy"
+              decoding="async"
+              width={600}
+              height={700}
             />
           </div>
 
@@ -144,8 +147,9 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
 
                 {/* 1. Nome completo */}
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <User className="w-4 h-4" />
+                  <label htmlFor="form-name" className="sr-only">Nome completo</label>
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <User className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
                     type="text"
@@ -154,14 +158,15 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Nome completo"
-                    className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
+                    className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-500 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
                   />
                 </div>
 
                 {/* 2. Telefone / WhatsApp */}
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Phone className="w-4 h-4" />
+                  <label htmlFor="form-phone" className="sr-only">Telefone ou WhatsApp com DDD</label>
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
                     type="tel"
@@ -170,14 +175,15 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="Telefone / WhatsApp com DDD"
-                    className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
+                    className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-500 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
                   />
                 </div>
 
                 {/* 3. Tipo de serviço */}
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Briefcase className="w-4 h-4" />
+                  <label htmlFor="form-service" className="sr-only">Tipo de serviço</label>
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <Briefcase className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <select
                     id="form-service"
@@ -195,7 +201,7 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                     <option value="Muros de Fechamento e Alvenaria">Muros de Fechamento e Alvenaria</option>
                   </select>
                   <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-500">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                     </svg>
                   </div>
@@ -203,8 +209,9 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
 
                 {/* 4. Mensagem (opcional) */}
                 <div className="relative">
-                  <div className="absolute top-3 left-0 pl-3.5 flex items-start pointer-events-none text-slate-400">
-                    <MessageSquare className="w-4 h-4" />
+                  <label htmlFor="form-message" className="sr-only">Cidade, bairro ou detalhes do imóvel</label>
+                  <div className="absolute top-3 left-0 pl-3.5 flex items-start pointer-events-none text-slate-500">
+                    <MessageSquare className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
                     type="text"
@@ -216,7 +223,7 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                         ? `Bairro ou condomínio em ${cityContext} e detalhes do imóvel`
                         : "Cidade, bairro ou detalhes do imóvel"
                     }
-                    className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
+                    className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-500 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
                   />
                 </div>
 

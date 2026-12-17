@@ -67,10 +67,10 @@ export function buildCanonicalUrl(path?: string, baseUrl: string = SITE_URL): st
 
 export function getHomeMetadata(): PageMetadata {
   return {
-    title: "CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ | Construtor Legalizado",
+    title: "Construção e Reformas em São Pedro da Aldeia | Construtor",
     description: "Construção civil, obras do zero, reformas em geral e acabamentos com construtor legalizado e equipe completa com mais de 35 anos de experiência em São Pedro da Aldeia RJ.",
     canonical: buildCanonicalUrl("/"),
-    ogTitle: "CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ | Construtor Legalizado",
+    ogTitle: "Construção e Reformas em São Pedro da Aldeia | Construtor",
     ogDescription: "Soluções completas em construção e reformas com equipe completa, construtor legalizado e mais de 35 anos de experiência em São Pedro da Aldeia e Região dos Lagos.",
     ogImage: APP_CONFIG.defaultOgImage,
   };
@@ -213,21 +213,24 @@ export function updateDocumentMeta(meta: PageMetadata) {
   // 3. Meta Description
   setMeta("name", "description", meta.description);
 
-  // 4. Tag Canonical - Busca por tag existente ou cria nova (garantindo apenas 1 canonical)
+  // 4. Tag Canonical - Remove canonical em páginas noindex (ex: 404); caso contrário garante exatamente 1 canonical
   const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
-  let linkCanonical: HTMLLinkElement;
-  if (existingCanonicals.length > 0) {
-    linkCanonical = existingCanonicals[0] as HTMLLinkElement;
-    for (let i = 1; i < existingCanonicals.length; i++) {
-      existingCanonicals[i].remove();
-    }
+  if (meta.noindex) {
+    existingCanonicals.forEach((el) => el.remove());
   } else {
-    linkCanonical = document.createElement("link");
-    linkCanonical.setAttribute("rel", "canonical");
-    document.head.appendChild(linkCanonical);
+    let linkCanonical: HTMLLinkElement;
+    if (existingCanonicals.length > 0) {
+      linkCanonical = existingCanonicals[0] as HTMLLinkElement;
+      for (let i = 1; i < existingCanonicals.length; i++) {
+        existingCanonicals[i].remove();
+      }
+    } else {
+      linkCanonical = document.createElement("link");
+      linkCanonical.setAttribute("rel", "canonical");
+      document.head.appendChild(linkCanonical);
+    }
+    linkCanonical.setAttribute("href", meta.canonical);
   }
-  // Atribui a URL canônica dinâmica da página ativa
-  linkCanonical.setAttribute("href", meta.canonical);
 
   // 5. Meta Robots (controle de indexação)
   let robotsTag = document.querySelector('meta[name="robots"]');

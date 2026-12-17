@@ -8,8 +8,9 @@ import { CitiesSection } from "../components/Cities/CitiesSection";
 import { GallerySection } from "../components/Gallery/GallerySection";
 import { FAQSection } from "../components/FAQ/FAQSection";
 import { SEO } from "../components/SEO";
+import { MAIN_FAQS } from "../data/faq";
 import { getHomeMetadata } from "../seo/metadata";
-import { generateLocalBusinessSchema, generateWebSiteSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateWebSiteSchema, generateFAQSchema } from "../seo/schema";
 
 interface HomeProps {
   onNavigate: (path: string) => void;
@@ -19,6 +20,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   const meta = getHomeMetadata();
   const businessSchema = generateLocalBusinessSchema();
   const websiteSchema = generateWebSiteSchema();
+  const faqSchema = generateFAQSchema(MAIN_FAQS);
 
   return (
     <main id="home-page" className="w-full">
@@ -28,7 +30,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         description={meta.description}
         path="/"
         ogImage={meta.ogImage}
-        jsonLd={[businessSchema, websiteSchema]}
+        jsonLd={[businessSchema, websiteSchema, faqSchema]}
       />
 
       {/* 1. Hero Principal */}

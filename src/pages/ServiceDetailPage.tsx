@@ -18,7 +18,7 @@ import { CalculatorSection } from "../components/Calculator/CalculatorSection";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
 import { SEO } from "../components/SEO";
 import { getServiceMetadata } from "../seo/metadata";
-import { generateServiceSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateServiceSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 import { trackEvent } from "../utils/analytics";
 
@@ -39,6 +39,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
     { label: service.name },
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const serviceSchema = generateServiceSchema(service);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Início", url: "/" },
@@ -72,7 +73,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
         description={meta.description}
         path={`/servicos/${service.slug}`}
         ogImage={service.heroImage || meta.ogImage}
-        jsonLd={[serviceSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, serviceSchema, breadcrumbSchema]}
       />
 
       {/* Navegação em Breadcrumbs */}
@@ -97,7 +98,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
             width={1920}
             height={1080}
             loading="eager"
-            decoding="async"
+            fetchPriority="high"
+            decoding="sync"
             className={`w-full h-full object-cover object-right sm:object-[75%_center] lg:object-center ${service.heroImageClass || ""}`}
             referrerPolicy="no-referrer"
           />

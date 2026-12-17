@@ -1,7 +1,7 @@
 import React from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
-import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
 
 interface PrivacyPolicyPageProps {
@@ -13,6 +13,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
     { label: "Política de Privacidade" }
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const pageSchema = generateWebPageSchema(
     `Política de Privacidade | ${BUSINESS_DATA.name}`,
     "Política de privacidade e proteção de dados pessoais (LGPD) para solicitações de orçamento e serviços de construção civil em São Pedro da Aldeia RJ.",
@@ -31,7 +32,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
         title={`Política de Privacidade | ${BUSINESS_DATA.name}`}
         description="Política de privacidade e proteção de dados pessoais (LGPD) para solicitações de orçamento e serviços de construção civil em São Pedro da Aldeia RJ."
         path="/politica-de-privacidade"
-        jsonLd={[pageSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">
@@ -83,7 +84,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           <section>
             <h2 className="text-xl font-bold text-[#0a2540] mb-2">5. Contato e Encarregado de Dados</h2>
             <p>
-              Para solicitar a exclusão de seus dados de nossa base de contatos comerciais ou esclarecer dúvidas sobre esta política, entre em contato pelo e-mail <a href={`mailto:${BUSINESS_DATA.email}`} className="text-[#0284c7] font-semibold hover:underline">{BUSINESS_DATA.email}</a> ou pelo WhatsApp informado no site.
+              Para solicitar a exclusão de seus dados de nossa base de contatos comerciais ou esclarecer dúvidas sobre esta política, entre em contato pelo telefone ou WhatsApp oficial <strong>{BUSINESS_DATA.whatsappFormatted}</strong>.
             </p>
           </section>
         </div>

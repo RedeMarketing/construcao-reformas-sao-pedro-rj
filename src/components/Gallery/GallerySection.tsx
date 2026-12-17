@@ -57,7 +57,16 @@ export const GallerySection: React.FC = () => {
           {filteredPhotos.map((item) => (
             <div
               key={item.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Ampliar foto: ${item.title}`}
               onClick={() => setSelectedPhoto(item)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedPhoto(item);
+                }
+              }}
               className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-100 border border-slate-200/80 cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">

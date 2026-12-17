@@ -14,7 +14,7 @@ import {
 import { SERVICES_DATA } from "../data/services";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
-import { generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 
 interface ServicesPageProps {
   onNavigate: (path: string) => void;
@@ -25,6 +25,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
     { label: "Serviços" }
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const collectionSchema = generateCollectionPageSchema(
     "Serviços de Construção Civil e Reformas em São Pedro da Aldeia RJ",
     "Soluções completas para construção residencial Região dos Lagos e reforma de casas com construtor legalizado.",
@@ -61,7 +62,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         title="Serviços de Construção e Reforma | São Pedro da Aldeia RJ"
         description="Conheça nossas soluções completas: construção nova do zero, reformas residenciais e comerciais, telhados, pisos, áreas gourmet e instalações com construtor legalizado."
         path="/servicos"
-        jsonLd={[collectionSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, collectionSchema, breadcrumbSchema]}
       />
 
       <div className="bg-white/80 backdrop-blur-sm border-b border-slate-200/80">

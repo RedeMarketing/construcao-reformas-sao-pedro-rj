@@ -36,7 +36,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           className="w-full h-full object-cover object-right sm:object-[80%_center] lg:object-center"
           referrerPolicy="no-referrer"
           loading="eager"
-          decoding="async"
+          fetchPriority="high"
+          decoding="sync"
           width={1920}
           height={1080}
         />

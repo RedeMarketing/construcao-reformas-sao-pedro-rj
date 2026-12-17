@@ -8,7 +8,13 @@ import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
 import { FAQSection } from "../components/FAQ/FAQSection";
 import { SEO } from "../components/SEO";
 import { getCityMetadata } from "../seo/metadata";
-import { generateLocalBusinessSchema, generateBreadcrumbSchema, generateFAQSchema } from "../seo/schema";
+import {
+  generateLocalBusinessSchema,
+  generateCityServiceSchema,
+  generateCityWebPageSchema,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+} from "../seo/schema";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 import { trackEvent } from "../utils/analytics";
 
@@ -29,7 +35,9 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
     { label: `${city.name} - RJ` },
   ];
 
-  const businessSchema = generateLocalBusinessSchema(city);
+  const businessSchema = generateLocalBusinessSchema();
+  const cityServiceSchema = generateCityServiceSchema(city);
+  const cityWebPageSchema = generateCityWebPageSchema(city);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Início", url: "/" },
     { name: "Cidades Atendidas", url: "/cidades" },
@@ -39,6 +47,8 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
 
   const schemas = [
     businessSchema,
+    cityServiceSchema,
+    cityWebPageSchema,
     breadcrumbSchema,
     ...(city.faqs.length > 0 ? [faqSchema] : []),
   ];
@@ -128,9 +138,9 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
           </div>
 
           <div className="p-6 sm:p-8 bg-slate-50 rounded-3xl border border-slate-200">
-            <h3 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3">
+            <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3">
               Por que Escolher Nosso Construtor em {city.name}?
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-slate-700">
               {city.keyLocalBenefits.map((benefit, i) => (
                 <li key={i} className="flex items-start gap-2.5">

@@ -192,6 +192,10 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
           <img
             src="https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=1600&q=80"
             alt="Obra de construção e reformas em São Pedro da Aldeia RJ"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-right lg:object-right-center"
             referrerPolicy="no-referrer"
           />
@@ -347,7 +351,16 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                 {WORK_PHOTOS.map((photo) => (
                   <div
                     key={photo.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Ver detalhes de ${photo.title}`}
                     onClick={() => handleOpenPhotoContext(photo)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleOpenPhotoContext(photo);
+                      }
+                    }}
                     className="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 bg-slate-100 cursor-pointer"
                     title={`Clique para abrir os detalhes de: ${photo.title}`}
                   >
@@ -380,7 +393,16 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
               <div className="md:hidden relative">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-md">
                   <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Ver detalhes de ${WORK_PHOTOS[carouselIndex].title}`}
                     onClick={() => handleOpenPhotoContext(WORK_PHOTOS[carouselIndex])}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleOpenPhotoContext(WORK_PHOTOS[carouselIndex]);
+                      }
+                    }}
                     className="relative aspect-[4/3] w-full bg-slate-100 cursor-pointer"
                   >
                     <img

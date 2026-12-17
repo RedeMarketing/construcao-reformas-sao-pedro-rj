@@ -1,20 +1,21 @@
 /**
- * Script de Pré-Renderização Estática (SSG) para todas as 27 rotas do Sitemap
+ * Script de Pré-Renderização Estática (SSG) para todas as rotas válidas + página 404 real
  * 
- * Gera arquivos index.html dedicados e pré-renderizados para cada uma das 27 URLs:
+ * Gera arquivos index.html dedicados e pré-renderizados para cada rota:
  * - Metadados 100% exclusivos (<title>, <meta description>, <link rel="canonical">)
  * - Tags OpenGraph e Twitter Cards específicas
- * - Dados Estruturados Schema.org (JSON-LD) específicos (GeneralContractor, Service, BreadcrumbList, FAQPage, etc.)
- * - Conteúdo HTML semântico no <div id="root"> para indexação imediata no Googlebot (HTML-first crawl)
- * - Total compatibilidade com Apache (.htaccess) na Hostinger e sincronização com GitHub
+ * - Dados Estruturados Schema.org (@graph único com @id consistente, sem duplicidade)
+ * - Conteúdo HTML semântico no <div id="root"> para indexação imediata no Googlebot
+ * - Página /404.html com meta robots noindex, nofollow e sem canonical para resposta HTTP 404 real
+ * - Preload da imagem LCP para otimização de velocidade no mobile
  */
 
 import fs from "node:fs";
 import path from "node:path";
-import { SERVICES_DATA, ServiceItem } from "../src/data/services";
-import { CITIES_DATA, CityData } from "../src/data/cities";
+import { SERVICES_DATA } from "../src/data/services";
+import { CITIES_DATA } from "../src/data/cities";
 import { BUSINESS_DATA } from "../src/data/business";
-import { APP_CONFIG, SITE_URL } from "../src/constants/config";
+import { MAIN_FAQS } from "../src/data/faq";
 import {
   getHomeMetadata,
   getCityMetadata,
@@ -26,36 +27,55 @@ import {
   getContactMetadata,
   getPrivacyPolicyMetadata,
   getTermsOfUseMetadata,
+  getNotFoundMetadata,
   PageMetadata
 } from "../src/seo/metadata";
 import {
   generateLocalBusinessSchema,
+  generateCityServiceSchema,
+  generateCityWebPageSchema,
   generateServiceSchema,
   generateBreadcrumbSchema,
   generateFAQSchema,
   generateWebApplicationSchema,
   generateWebPageSchema,
   generateCollectionPageSchema,
-  generateWebSiteSchema
+  generateWebSiteSchema,
+  toJsonLdGraph
 } from "../src/seo/schema";
 
 interface RouteConfig {
-  path: string; // ex: "/", "/cabo-frio/", "/servicos/gesso-e-drywall/"
+  path: string;
   getMeta: () => PageMetadata;
-  getSchemas: () => any[];
+  getSchemas: () => Record<string, unknown>[];
   renderHtmlBody: () => string;
+  preloadImageUrl?: string;
 }
 
 const DIST_DIR = path.resolve(process.cwd(), "dist");
 
-function getRoutes(): RouteConfig[] {
-  const routes: RouteConfig[] = [];
+function findBuiltHeroAsset(): string | undefined {
+  const assetsDir = path.join(DIST_DIR, "assets");
+  if (!fs.existsSync(assetsDir)) return undefined;
+  const files = fs.readdirSync(assetsDir);
+  const heroFile = files.find((f) => f.startsWith("hero_silverado_trailer") && /\.(jpg|jpeg|webp|png)$/i.test(f));
+  return heroFile ? `/assets/${heroFile}` : undefined;
+}
 
-  // 1. Home
+function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
+  const routes: RouteConfig[] = [];
+  const businessSchema = generateLocalBusinessSchema();
+
+  // 1. Home (com FAQPage das 9 perguntas visíveis)
   routes.push({
     path: "/",
+    preloadImageUrl: heroPreloadUrl,
     getMeta: () => getHomeMetadata(),
-    getSchemas: () => [generateLocalBusinessSchema(), generateWebSiteSchema()],
+    getSchemas: () => [
+      businessSchema,
+      generateWebSiteSchema(),
+      generateFAQSchema(MAIN_FAQS),
+    ],
     renderHtmlBody: () => `
       <header class="py-4 border-b border-slate-100 bg-white">
         <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
@@ -97,6 +117,18 @@ function getRoutes(): RouteConfig[] {
             `).join("")}
           </div>
         </section>
+
+        <section class="my-10">
+          <h2 class="text-2xl font-bold text-[#0a2540] mb-4">Perguntas Frequentes sobre Construção e Reformas</h2>
+          <div class="space-y-3">
+            ${MAIN_FAQS.map(f => `
+              <div class="p-4 border border-slate-200 rounded-xl">
+                <h3 class="font-bold text-[#0a2540]">${f.question}</h3>
+                <p class="text-sm text-slate-600 mt-1">${f.answer}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
       </main>
     `
   });
@@ -106,6 +138,7 @@ function getRoutes(): RouteConfig[] {
     path: "/calculadora-de-construcao-e-reforma/",
     getMeta: () => getCalculatorMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateWebApplicationSchema(),
       generateBreadcrumbSchema([
         { name: "Início", url: "/" },
@@ -128,6 +161,7 @@ function getRoutes(): RouteConfig[] {
     path: "/servicos/",
     getMeta: () => getServicesIndexMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateCollectionPageSchema(
         "Serviços de Construção Civil e Reformas em São Pedro da Aldeia RJ",
         "Soluções completas para construção residencial Região dos Lagos e reforma de casas com construtor legalizado.",
@@ -167,8 +201,10 @@ function getRoutes(): RouteConfig[] {
   for (const service of SERVICES_DATA) {
     routes.push({
       path: `/servicos/${service.slug}/`,
+      preloadImageUrl: service.heroImage,
       getMeta: () => getServiceMetadata(service),
       getSchemas: () => [
+        businessSchema,
         generateServiceSchema(service),
         generateBreadcrumbSchema([
           { name: "Início", url: "/" },
@@ -232,6 +268,7 @@ function getRoutes(): RouteConfig[] {
     path: "/cidades/",
     getMeta: () => getCitiesIndexMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateCollectionPageSchema(
         "Cidades Atendidas na Região dos Lagos RJ | Construtor Legalizado",
         "Cidades atendidas com construtor legalizado e equipe completa: São Pedro da Aldeia, Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama e Saquarema RJ.",
@@ -267,13 +304,15 @@ function getRoutes(): RouteConfig[] {
     `
   });
 
-  // 6. 7 Páginas Individuais de Cidades
+  // 6. 7 Páginas Individuais de Cidades (vinculadas via @id à entidade única da empresa)
   for (const city of CITIES_DATA) {
     routes.push({
       path: `/${city.slug}/`,
       getMeta: () => getCityMetadata(city),
       getSchemas: () => [
-        generateLocalBusinessSchema(city),
+        businessSchema,
+        generateCityServiceSchema(city),
+        generateCityWebPageSchema(city),
         generateBreadcrumbSchema([
           { name: "Início", url: "/" },
           { name: "Cidades Atendidas", url: "/cidades/" },
@@ -335,6 +374,7 @@ function getRoutes(): RouteConfig[] {
     path: "/sobre/",
     getMeta: () => getAboutMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateWebPageSchema(
         "Sobre Nós | Construtor Legalizado em São Pedro da Aldeia RJ",
         "Conheça nossa trajetória de mais de 35 anos em construção civil, obras residenciais, reformas em geral e equipe completa em São Pedro da Aldeia e Região dos Lagos.",
@@ -361,6 +401,7 @@ function getRoutes(): RouteConfig[] {
     path: "/contato/",
     getMeta: () => getContactMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateWebPageSchema(
         "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
         "Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região.",
@@ -391,6 +432,7 @@ function getRoutes(): RouteConfig[] {
     path: "/politica-de-privacidade/",
     getMeta: () => getPrivacyPolicyMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateWebPageSchema(
         `Política de Privacidade | ${BUSINESS_DATA.name}`,
         "Política de privacidade e proteção de dados pessoais (LGPD) para solicitações de orçamento e serviços de construção civil em São Pedro da Aldeia RJ.",
@@ -417,6 +459,7 @@ function getRoutes(): RouteConfig[] {
     path: "/termos-de-uso/",
     getMeta: () => getTermsOfUseMetadata(),
     getSchemas: () => [
+      businessSchema,
       generateWebPageSchema(
         `Termos de Uso | ${BUSINESS_DATA.name}`,
         "Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas em São Pedro da Aldeia e Região dos Lagos.",
@@ -441,35 +484,23 @@ function getRoutes(): RouteConfig[] {
   return routes;
 }
 
-export async function prerender() {
-  console.log("🚀 Iniciando Pré-Renderização Estática das 27 Rotas para SEO Técnico...");
+function applyHeadMeta(rawTemplate: string, meta: PageMetadata, schemaGraph: Record<string, unknown> | null, preloadImageUrl?: string): string {
+  let html = rawTemplate;
 
-  const templatePath = path.join(DIST_DIR, "index.html");
-  if (!fs.existsSync(templatePath)) {
-    throw new Error(`Arquivo template não encontrado em ${templatePath}. Execute 'vite build' primeiro.`);
-  }
+  // 1. Atualiza <title>
+  html = html.replace(/<title>.*?<\/title>/is, `<title>${meta.title}</title>`);
 
-  const rawTemplate = fs.readFileSync(templatePath, "utf-8");
-  const routes = getRoutes();
-  console.log(`📋 Total de rotas mapeadas: ${routes.length} rotas.`);
+  // 2. Atualiza <meta name="description" ...>
+  html = html.replace(
+    /<meta\s+name="description"\s+content=".*?"\s*\/?>/is,
+    `<meta name="description" content="${meta.description}" />`
+  );
 
-  for (const route of routes) {
-    const meta = route.getMeta();
-    const schemas = route.getSchemas();
-    const bodyContent = route.renderHtmlBody();
-
-    let html = rawTemplate;
-
-    // 1. Atualiza <title>
-    html = html.replace(/<title>.*?<\/title>/is, `<title>${meta.title}</title>`);
-
-    // 2. Atualiza <meta name="description" ...>
-    html = html.replace(
-      /<meta\s+name="description"\s+content=".*?"\s*\/?>/is,
-      `<meta name="description" content="${meta.description}" />`
-    );
-
-    // 3. Atualiza ou injeta <link rel="canonical" ...>
+  // 3. Canonical ou noindex para 404 real
+  if (meta.noindex) {
+    html = html.replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>\s*/is, "");
+    html = html.replace("</head>", `    <meta name="robots" content="noindex, nofollow" />\n  </head>`);
+  } else {
     if (/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i.test(html)) {
       html = html.replace(
         /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/is,
@@ -478,61 +509,82 @@ export async function prerender() {
     } else {
       html = html.replace("</head>", `    <link rel="canonical" href="${meta.canonical}" />\n  </head>`);
     }
+  }
 
-    // 4. Atualiza OpenGraph tags
-    html = html.replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/is,
-      `<meta property="og:title" content="${meta.ogTitle || meta.title}" />`
-    );
-    html = html.replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/is,
-      `<meta property="og:description" content="${meta.ogDescription || meta.description}" />`
-    );
-    html = html.replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/is,
-      `<meta property="og:url" content="${meta.canonical}" />`
-    );
-    if (meta.ogImage) {
-      html = html.replace(
-        /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/is,
-        `<meta property="og:image" content="${meta.ogImage}" />`
-      );
-    }
+  // 4. Preload da imagem LCP (quando aplicável)
+  if (preloadImageUrl) {
+    html = html.replace("</head>", `    <link rel="preload" as="image" href="${preloadImageUrl}" fetchpriority="high" />\n  </head>`);
+  }
 
-    // 5. Atualiza Twitter tags
+  // 5. Atualiza OpenGraph tags
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/is,
+    `<meta property="og:title" content="${meta.ogTitle || meta.title}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/is,
+    `<meta property="og:description" content="${meta.ogDescription || meta.description}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/is,
+    `<meta property="og:url" content="${meta.canonical}" />`
+  );
+  if (meta.ogImage) {
     html = html.replace(
-      /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/is,
-      `<meta name="twitter:title" content="${meta.twitterTitle || meta.title}" />`
+      /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/is,
+      `<meta property="og:image" content="${meta.ogImage}" />`
     );
+  }
+
+  // 6. Atualiza Twitter tags
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/is,
+    `<meta name="twitter:title" content="${meta.twitterTitle || meta.title}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/is,
+    `<meta name="twitter:description" content="${meta.twitterDescription || meta.description}" />`
+  );
+  if (meta.ogImage) {
     html = html.replace(
-      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/is,
-      `<meta name="twitter:description" content="${meta.twitterDescription || meta.description}" />`
+      /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/is,
+      `<meta name="twitter:image" content="${meta.twitterImage || meta.ogImage}" />`
     );
-    if (meta.ogImage) {
-      html = html.replace(
-        /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/is,
-        `<meta name="twitter:image" content="${meta.twitterImage || meta.ogImage}" />`
-      );
-    }
+  }
 
-    // 6. Injeta Schemas JSON-LD dedicados da rota
-    const schemaScripts = schemas
-      .map(s => `    <script type="application/ld+json">\n${JSON.stringify(s, null, 2)}\n    </script>`)
-      .join("\n");
+  // 7. Injeta UM ÚNICO Schema JSON-LD (@graph) no template
+  const schemaReplacement = schemaGraph
+    ? `<script type="application/ld+json" id="seo-jsonld">${JSON.stringify(schemaGraph)}</script>`
+    : "";
+  html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>.*?<\/script>/is, schemaReplacement);
 
-    // Remove o schema default do template e substitui pelos schemas da rota
-    html = html.replace(/<script\s+type="application\/ld\+json">.*?<\/script>/is, schemaScripts);
+  return html;
+}
 
-    // 7. Injeta o HTML Semântico dentro de <div id="root">
-    html = html.replace(
-      /<div\s+id="root"><\/div>/is,
-      `<div id="root">${bodyContent}</div>`
-    );
+export async function prerender() {
+  console.log("🚀 Iniciando Pré-Renderização Estática das Rotas + Página 404 para SEO Técnico...");
 
-    // 8. Salva o arquivo no diretório correspondente
+  const templatePath = path.join(DIST_DIR, "index.html");
+  if (!fs.existsSync(templatePath)) {
+    throw new Error(`Arquivo template não encontrado em ${templatePath}. Execute 'vite build' primeiro.`);
+  }
+
+  const rawTemplate = fs.readFileSync(templatePath, "utf-8");
+  const heroPreloadUrl = findBuiltHeroAsset();
+  const routes = getRoutes(heroPreloadUrl);
+  console.log(`📋 Total de rotas mapeadas: ${routes.length} rotas + 404.html.`);
+
+  for (const route of routes) {
+    const meta = route.getMeta();
+    const schemaGraph = toJsonLdGraph(route.getSchemas());
+    const bodyContent = route.renderHtmlBody();
+
+    let html = applyHeadMeta(rawTemplate, meta, schemaGraph, route.preloadImageUrl);
+    html = html.replace(/<div\s+id="root"><\/div>/is, `<div id="root">${bodyContent}</div>`);
+
     if (route.path === "/") {
       fs.writeFileSync(templatePath, html, "utf-8");
-      console.log(`  ✓ [1/27] Home "/" pré-renderizada com sucesso em dist/index.html`);
+      console.log(`  ✓ [1/${routes.length}] Home "/" pré-renderizada com sucesso em dist/index.html`);
     } else {
       const cleanSubPath = route.path.replace(/^\/+|\/+$/g, "");
       const targetDir = path.join(DIST_DIR, cleanSubPath);
@@ -541,14 +593,23 @@ export async function prerender() {
       }
       const targetFile = path.join(targetDir, "index.html");
       fs.writeFileSync(targetFile, html, "utf-8");
-      console.log(`  ✓ [${routes.indexOf(route) + 1}/27] Rota "${route.path}" salva em ${cleanSubPath}/index.html`);
+      console.log(`  ✓ [${routes.indexOf(route) + 1}/${routes.length}] Rota "${route.path}" salva em ${cleanSubPath}/index.html`);
     }
   }
 
-  console.log("✨ Sucesso! Todas as 27 páginas foram pré-renderizadas com metadados únicos e links semânticos.");
+  // Gera dist/404.html dedicado para resposta HTTP 404 real (noindex, nofollow e sem canonical)
+  const notFoundMeta = getNotFoundMetadata();
+  let notFoundHtml = applyHeadMeta(rawTemplate, notFoundMeta, null);
+  notFoundHtml = notFoundHtml.replace(
+    /<div\s+id="root"><\/div>/is,
+    `<div id="root"><main class="max-w-lg mx-auto px-4 py-16 text-center"><h1 class="text-3xl font-black text-[#0a2540] mb-3">Página não encontrada (404)</h1><p class="text-slate-600 mb-6">A página solicitada não existe ou foi movida.</p><a href="/" class="text-[#0284c7] font-bold hover:underline">Voltar para o início</a></main></div>`
+  );
+  fs.writeFileSync(path.join(DIST_DIR, "404.html"), notFoundHtml, "utf-8");
+  console.log(`  ✓ Página 404 real salva em dist/404.html (noindex, nofollow)`);
+
+  console.log("✨ Sucesso! Pré-renderização concluída com Schema.org unificado, LCP preload e 404 real.");
 }
 
-// Execução direta via CLI
 if (require.main === module || process.argv[1]?.endsWith("prerender.ts")) {
   prerender().catch((err) => {
     console.error("❌ Erro ao pré-renderizar rotas:", err);

@@ -2,7 +2,7 @@ import React from "react";
 import { ShieldCheck, Award, HardHat, Building2, Users, ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
-import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 
 interface AboutPageProps {
@@ -14,6 +14,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     { label: "Sobre Nós" }
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const pageSchema = generateWebPageSchema(
     "Sobre Nós | Construtor Legalizado em São Pedro da Aldeia RJ",
     "Conheça nossa trajetória de mais de 35 anos em construção civil, obras residenciais, reformas em geral e equipe completa em São Pedro da Aldeia e Região dos Lagos.",
@@ -32,7 +33,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         title="Sobre Nós | Construtor Legalizado em São Pedro da Aldeia RJ"
         description="Conheça nossa trajetória de mais de 35 anos em construção civil, obras residenciais, reformas em geral e equipe completa em São Pedro da Aldeia e Região dos Lagos."
         path="/sobre"
-        jsonLd={[pageSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">

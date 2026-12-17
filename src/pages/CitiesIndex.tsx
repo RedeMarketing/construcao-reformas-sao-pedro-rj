@@ -3,7 +3,7 @@ import { MapPin, ArrowRight } from "lucide-react";
 import { CITIES_DATA } from "../data/cities";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
-import { generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 
 interface CitiesIndexProps {
   onNavigate: (path: string) => void;
@@ -14,6 +14,7 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
     { label: "Cidades Atendidas" }
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const collectionSchema = generateCollectionPageSchema(
     "Cidades Atendidas na Região dos Lagos RJ | Construtor Legalizado",
     "Cidades atendidas com construtor legalizado e equipe completa: São Pedro da Aldeia, Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama e Saquarema RJ.",
@@ -37,7 +38,7 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
         title="Cidades Atendidas | Construção e Reformas em São Pedro da Aldeia RJ"
         description="Cidades atendidas com construtor legalizado e equipe completa: São Pedro da Aldeia, Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama e Saquarema RJ."
         path="/cidades"
-        jsonLd={[collectionSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, collectionSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">

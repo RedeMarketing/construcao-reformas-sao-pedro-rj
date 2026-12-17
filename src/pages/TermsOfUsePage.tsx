@@ -1,7 +1,7 @@
 import React from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
-import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
 
 interface TermsOfUsePageProps {
@@ -13,6 +13,7 @@ export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({ onNavigate }) =>
     { label: "Termos de Uso" }
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const pageSchema = generateWebPageSchema(
     `Termos de Uso | ${BUSINESS_DATA.name}`,
     "Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas em São Pedro da Aldeia e Região dos Lagos.",
@@ -31,7 +32,7 @@ export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({ onNavigate }) =>
         title={`Termos de Uso | ${BUSINESS_DATA.name}`}
         description="Termos e condições de uso do site, da calculadora de obra e das simulações de construção e reformas em São Pedro da Aldeia e Região dos Lagos."
         path="/termos-de-uso"
-        jsonLd={[pageSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">
@@ -74,7 +75,7 @@ export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({ onNavigate }) =>
           <section>
             <h2 className="text-xl font-bold text-[#0a2540] mb-2">4. Atendimento e Contato</h2>
             <p>
-              Para esclarecimentos sobre estes Termos de Uso, solicitações contratuais ou atendimento direto com nossa equipe, entre em contato através do e-mail oficial <a href={`mailto:${BUSINESS_DATA.email}`} className="text-[#0284c7] font-semibold hover:underline">{BUSINESS_DATA.email}</a> ou via WhatsApp pelo número <strong>{BUSINESS_DATA.whatsappFormatted}</strong>.
+              Para esclarecimentos sobre estes Termos de Uso, solicitações contratuais ou atendimento direto com nossa equipe, entre em contato via telefone ou WhatsApp pelo número <strong>{BUSINESS_DATA.whatsappFormatted}</strong>.
             </p>
           </section>
         </div>

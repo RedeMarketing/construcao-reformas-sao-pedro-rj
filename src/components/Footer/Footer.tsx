@@ -1,5 +1,5 @@
 import React from "react";
-import { Phone, Mail, MapPin, Clock, ArrowRight, Building2, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, Clock, ArrowRight, Building2, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { BUSINESS_DATA } from "../../data/business";
 import { CITIES_DATA } from "../../data/cities";
 import { SERVICES_DATA } from "../../data/services";
@@ -100,13 +100,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 >
                   {BUSINESS_DATA.phoneFormatted}
                 </button>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#38bdf8] flex-shrink-0" />
-                <a href={`mailto:${BUSINESS_DATA.email}`} className="hover:text-white transition-colors">
-                  {BUSINESS_DATA.email}
-                </a>
               </div>
 
               <div className="flex items-start gap-2.5">

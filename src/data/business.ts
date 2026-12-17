@@ -16,7 +16,6 @@ export interface BusinessConfig {
   phoneFormatted: string;
   whatsappNumber: string;
   whatsappFormatted: string;
-  email: string;
   address: {
     street: string;
     neighborhood: string;
@@ -35,19 +34,18 @@ export interface BusinessConfig {
 }
 
 export const BUSINESS_DATA: BusinessConfig = {
-  name: "CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ",
-  legalName: "CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ — Construtor e Reformas em Geral",
-  brandTitle: "CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ",
+  name: "Construção e Reformas em São Pedro da Aldeia RJ",
+  legalName: "Construção e Reformas em São Pedro da Aldeia RJ — Construtor e Reformas em Geral",
+  brandTitle: "Construção e Reformas em São Pedro da Aldeia RJ",
   tagline: "Empresa legalizada de construtor com equipe completa e mais de 35 anos de experiência profissional.",
   domain: SITE_DOMAIN,
   baseUrl: SITE_URL,
   
   // Contato padronizado oficial definitivo
-  phone: "5522920127037",
+  phone: "+5522920127037",
   phoneFormatted: "(22) 92012-7037",
   whatsappNumber: "5522920127037",
   whatsappFormatted: "(22) 92012-7037",
-  email: "redemarketingblog@gmail.com",
   
   address: {
     street: "Base Operacional e Atendimento Regional",
@@ -64,6 +62,6 @@ export const BUSINESS_DATA: BusinessConfig = {
     longitude: -42.1028,
   },
 
-  openingHours: "Segunda a Sexta das 07h às 18h | Sábado das 07h30 às 13h",
+  openingHours: "Segunda a Sexta das 07h às 18h | Sábado das 08h às 13h",
   serviceRadiusKm: 60,
 };

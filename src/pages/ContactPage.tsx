@@ -1,9 +1,9 @@
 import React from "react";
-import { Phone, Clock, MapPin, Mail, MessageSquare } from "lucide-react";
+import { Phone, Clock, MapPin } from "lucide-react";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
 import { SEO } from "../components/SEO";
-import { generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
+import { generateLocalBusinessSchema, generateWebPageSchema, generateBreadcrumbSchema } from "../seo/schema";
 import { BUSINESS_DATA } from "../data/business";
 import { buildWhatsAppUrl, buildGeneralWhatsAppMessage, openWhatsAppUrl } from "../utils/whatsapp";
 
@@ -16,6 +16,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     { label: "Contato" }
   ];
 
+  const businessSchema = generateLocalBusinessSchema();
   const pageSchema = generateWebPageSchema(
     "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
     "Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região.",
@@ -34,7 +35,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         title="Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ"
         description="Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região."
         path="/contato"
-        jsonLd={[pageSchema, breadcrumbSchema]}
+        jsonLd={[businessSchema, pageSchema, breadcrumbSchema]}
       />
 
       <div className="bg-slate-50 border-b border-slate-100">
@@ -54,7 +55,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           
           <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 text-center flex flex-col justify-between">
             <div>
@@ -73,22 +74,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             >
               Iniciar conversa agora →
             </button>
-          </div>
-
-          <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 text-center flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
-                <Mail className="w-6 h-6" />
-              </div>
-              <h2 className="text-sm font-bold text-[#0a2540] mb-1">E-mail Oficial</h2>
-              <p className="text-xs sm:text-sm text-slate-700 font-semibold mb-3 break-all">{BUSINESS_DATA.email}</p>
-            </div>
-            <a
-              href={`mailto:${BUSINESS_DATA.email}`}
-              className="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
-            >
-              Enviar e-mail direto →
-            </a>
           </div>
 
           <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 text-center">

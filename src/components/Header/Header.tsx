@@ -96,7 +96,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
             <div className="w-10 h-10 sm:w-12 sm:h-12 xl:w-14 xl:h-14 flex-shrink-0 flex items-center justify-center rounded-xl overflow-hidden bg-[#222426] shadow-md group-hover:scale-105 transition-transform">
               <img
                 src="/images/CONSTRUÇÃO E REFORMAS DE CASAS EM SAO PEDRO DA ALDEIA RJ-favicon.png"
-                alt="CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ"
+                alt="Construção e Reformas em São Pedro da Aldeia RJ"
+                width={56}
+                height={56}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -138,6 +141,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 href="/servicos/"
                 onClick={(e) => handleNavClick("/servicos/", e)}
                 id="nav-link-servicos"
+                aria-haspopup="true"
+                aria-expanded={isServicesDropdownOpen}
                 className={`flex items-center gap-1 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                   normalizedPath.startsWith("/servicos") ? "text-[#0284c7]" : "text-slate-700"
                 }`}
@@ -181,6 +186,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 href="/cidades/"
                 onClick={(e) => handleNavClick("/cidades/", e)}
                 id="nav-link-cidades"
+                aria-haspopup="true"
+                aria-expanded={isCitiesDropdownOpen}
                 className={`flex items-center gap-1 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                   normalizedPath === "/cidades" || CITIES_DATA.some(c => normalizedPath === `/${c.slug}`)
                     ? "text-[#0284c7]"
@@ -229,6 +236,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                 href="/calculadora-de-construcao-e-reforma/"
                 onClick={(e) => handleNavClick("/calculadora-de-construcao-e-reforma/", e)}
                 id="nav-link-calculadora"
+                aria-haspopup="true"
+                aria-expanded={isCalculatorDropdownOpen}
                 className={`flex items-center gap-1.5 py-1 cursor-pointer transition-colors hover:text-[#0284c7] focus:outline-none ${
                   normalizedPath === "/calculadora-de-construcao-e-reforma" ? "text-[#0284c7]" : "text-slate-700"
                 }`}

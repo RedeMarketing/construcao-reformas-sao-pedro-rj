@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { buildCanonicalUrl, updateDocumentMeta, PageMetadata } from "../../seo/metadata";
+import { toJsonLdGraph } from "../../seo/schema";
 import { APP_CONFIG } from "../../constants/config";
-import { BUSINESS_DATA } from "../../data/business";
 
 export interface SEOProps {
   /** Título da página (exibido na aba do navegador e no Google SERP) */
@@ -9,7 +9,7 @@ export interface SEOProps {
   /** Descrição atrativa para motores de busca (120 a 160 caracteres) */
   description: string;
   /** 
-   * Caminho relativo da página atual (ex: "/cabo-frio", "/servicos/construcao-de-casas-e-obras-do-zero/").
+   * Caminho relativo da página atual (ex: "/cabo-frio", "/servicos/gesso-e-drywall/").
    * Se omitido, usará o pathname atual do navegador.
    */
   path?: string;
@@ -25,14 +25,15 @@ export interface SEOProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
+const JSONLD_SCRIPT_ID = "seo-jsonld";
+
 /**
  * Componente Reutilizável de SEO Técnico
  * 
  * Responsabilidades:
  * 1. Constrói e injeta a tag <link rel="canonical" href="..." /> dinâmica e padronizada.
  * 2. Atualiza <title>, <meta name="description">, tags OpenGraph e Twitter Cards.
- * 3. Suporta injeção de dados estruturados Schema.org (JSON-LD).
- * 4. Evita conflitos de canonical para a Home em páginas secundárias ou variações com/sem barra final.
+ * 3. Mantém um único bloco Schema.org (@graph) no <head>, eliminando duplicidades.
  */
 export const SEO: React.FC<SEOProps> = ({
   title,
@@ -44,8 +45,8 @@ export const SEO: React.FC<SEOProps> = ({
   noindex = false,
   jsonLd,
 }) => {
-  // Constrói a URL canônica dinâmica garantindo a padronização oficial do domínio
   const canonicalUrl = canonical || buildCanonicalUrl(path);
+  const serializedGraph = !noindex && jsonLd ? JSON.stringify(toJsonLdGraph(jsonLd)) : "";
 
   useEffect(() => {
     const metaPayload: PageMetadata = {
@@ -62,31 +63,40 @@ export const SEO: React.FC<SEOProps> = ({
       noindex,
     };
 
-    // Atualiza sincronicamente o head do documento no cliente sem conflito de DOM
     updateDocumentMeta(metaPayload);
   }, [title, description, canonicalUrl, ogImage, ogType, noindex]);
 
-  return (
-    <>
-      {/* Dados Estruturados Schema.org (JSON-LD) */}
-      {jsonLd && (
-        Array.isArray(jsonLd) ? (
-          jsonLd.map((schemaItem, index) => (
-            <script
-              key={`${canonicalUrl}-jsonld-${index}`}
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaItem) }}
-            />
-          ))
-        ) : (
-          <script
-            key={`${canonicalUrl}-jsonld`}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-          />
-        )
-      )}
-    </>
-  );
-};
+  useEffect(() => {
+    if (typeof document === "undefined") return;
 
+    // Remove quaisquer scripts JSON-LD duplicados ou residuais no head/body
+    const allJsonLd = document.querySelectorAll('script[type="application/ld+json"]');
+    let primaryScript = document.getElementById(JSONLD_SCRIPT_ID) as HTMLScriptElement | null;
+
+    allJsonLd.forEach((el) => {
+      if (el !== primaryScript) {
+        el.remove();
+      }
+    });
+
+    if (!serializedGraph) {
+      if (primaryScript) {
+        primaryScript.remove();
+      }
+      return;
+    }
+
+    if (!primaryScript) {
+      primaryScript = document.createElement("script");
+      primaryScript.id = JSONLD_SCRIPT_ID;
+      primaryScript.type = "application/ld+json";
+      document.head.appendChild(primaryScript);
+    }
+
+    if (primaryScript.textContent !== serializedGraph) {
+      primaryScript.textContent = serializedGraph;
+    }
+  }, [serializedGraph]);
+
+  return null;
+};

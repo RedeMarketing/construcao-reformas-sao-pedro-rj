@@ -11,9 +11,8 @@ export const SITE_URL = (typeof import.meta !== "undefined" && import.meta.env?.
 export const APP_CONFIG = {
   domain: SITE_DOMAIN,
   siteUrl: SITE_URL,
-  name: "CONSTRUÇÃO E REFORMAS em São Pedro da Aldeia RJ",
-  contactEmail: "redemarketingblog@gmail.com",
-  phone: "5522920127037",
+  name: "Construção e Reformas em São Pedro da Aldeia RJ",
+  phone: "+5522920127037",
   phoneFormatted: "(22) 92012-7037",
   whatsappNumber: "5522920127037",
   whatsappFormatted: "(22) 92012-7037",
