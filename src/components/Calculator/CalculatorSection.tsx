@@ -29,15 +29,23 @@ import {
 import { CITIES_DATA, CityData } from "../../data/cities";
 import { buildWhatsAppUrl, buildCalculatorWhatsAppMessage, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
+import {
+  normalizarCidadePlanilha,
+  normalizarTipoServicoCalculadora,
+  obterOuCriarIdentificadorClique,
+  registrarLead,
+} from "../../utils/leads";
 
 interface CalculatorSectionProps {
   defaultCity?: string;
   cityContext?: CityData;
+  onNavigate?: (path: string) => void;
 }
 
 export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   defaultCity = "São Pedro da Aldeia",
   cityContext,
+  onNavigate,
 }) => {
   const activeCityName = cityContext?.name || defaultCity;
 
@@ -57,6 +65,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
   const [hasCalculated, setHasCalculated] = useState(false);
   const [result, setResult] = useState<CalculatorResult | null>(null);
+  const [leadName, setLeadName] = useState("");
+  const [leadWhatsapp, setLeadWhatsapp] = useState("");
+  const [empresaSite, setEmpresaSite] = useState("");
+  const [lgpdAccepted, setLgpdAccepted] = useState(false);
+  const [lgpdError, setLgpdError] = useState("");
 
   useEffect(() => {
     setInputs((prev) => ({
@@ -66,6 +79,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
     }));
     setHasCalculated(false);
     setResult(null);
+    setLgpdError("");
   }, [cityContext?.slug, cityContext?.name, defaultCity]);
 
   const neighborhoodSuggestions = cityContext
@@ -117,8 +131,55 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
   const handleWhatsAppRedirect = () => {
     if (!result) return;
+    setLgpdError("");
+
+    const temContatoPreenchido =
+      leadName.trim().length > 0 || leadWhatsapp.trim().length > 0;
+
+    if (temContatoPreenchido && !lgpdAccepted) {
+      setLgpdError(
+        "Como você informou seus dados de contato, marque a autorização LGPD para enviar pelo WhatsApp."
+      );
+      return;
+    }
+
+    const { eventId, codigoAtendimento, isDuplicate } =
+      obterOuCriarIdentificadorClique("calculadora");
+    if (isDuplicate) {
+      return;
+    }
+
     trackEvent("whatsapp_clicked", { source: "calculator_result_btn" });
-    const message = buildCalculatorWhatsAppMessage(inputs, result);
+
+    const servicesList =
+      inputs.servicesIncluded.length > 0
+        ? inputs.servicesIncluded.join(", ")
+        : "Geral da obra";
+    const resumo =
+      `Projeto: ${inputs.projectType} | Área: ${inputs.approximateAreaM2} m² | ` +
+      `Cômodos: ${inputs.roomsCount} | Banheiros: ${inputs.bathroomsCount} | ` +
+      `Padrão: ${inputs.finishLevel} | Serviços: ${servicesList} | ` +
+      `Início: ${inputs.timelineExpectation} | Infraestrutura: ${inputs.powerWaterStatus} | ` +
+      `Objetivo: ${inputs.goal} | Resultado estimado: ${result.estimatedDurationMonths.min} a ${result.estimatedDurationMonths.max} meses, ` +
+      `${result.estimatedTeamSize.min} a ${result.estimatedTeamSize.max} profissionais, ${result.warrantyInfo}`;
+
+    if (!empresaSite.trim()) {
+      registrarLead({
+        event_id: eventId,
+        codigo_atendimento: codigoAtendimento,
+        origem: "calculadora",
+        nome: leadName.trim(),
+        whatsapp: leadWhatsapp.trim(),
+        cidade: normalizarCidadePlanilha(inputs.city),
+        bairro_detalhes: inputs.neighborhood.trim(),
+        tipo_servico: normalizarTipoServicoCalculadora(inputs.projectType),
+        resumo,
+        consentimento_lgpd: Boolean(lgpdAccepted),
+        empresa_site: empresaSite,
+      });
+    }
+
+    const message = buildCalculatorWhatsAppMessage(inputs, result, codigoAtendimento);
     const url = buildWhatsAppUrl(message);
     openWhatsAppUrl(url);
   };
@@ -126,6 +187,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   const handleReset = () => {
     setHasCalculated(false);
     setResult(null);
+    setLgpdError("");
   };
 
   return (
@@ -581,6 +643,89 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-6">
                   Nossa equipe de construtor legalizado com mais de 35 anos de experiência analisa sua simulação e agenda uma visita presencial para elaborar o orçamento executivo detalhado.
                 </p>
+
+                <div className="max-w-xl mx-auto text-left mb-6 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="calc-lead-name" className="sr-only">Seu nome (opcional)</label>
+                      <input
+                        id="calc-lead-name"
+                        type="text"
+                        value={leadName}
+                        onChange={(e) => {
+                          setLeadName(e.target.value);
+                          if (!e.target.value.trim() && !leadWhatsapp.trim()) setLgpdError("");
+                        }}
+                        placeholder="Seu nome (opcional)"
+                        className="w-full px-3.5 py-3 bg-white text-slate-900 placeholder-slate-500 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] min-h-[48px]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="calc-lead-whatsapp" className="sr-only">Seu WhatsApp com DDD (opcional)</label>
+                      <input
+                        id="calc-lead-whatsapp"
+                        type="tel"
+                        value={leadWhatsapp}
+                        onChange={(e) => {
+                          setLeadWhatsapp(e.target.value);
+                          if (!e.target.value.trim() && !leadName.trim()) setLgpdError("");
+                        }}
+                        placeholder="Seu WhatsApp com DDD (opcional)"
+                        className="w-full px-3.5 py-3 bg-white text-slate-900 placeholder-slate-500 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] min-h-[48px]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Campo honeypot oculto */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="calc-empresa-site">Empresa ou site</label>
+                    <input
+                      id="calc-empresa-site"
+                      type="text"
+                      name="empresa_site"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={empresaSite}
+                      onChange={(e) => setEmpresaSite(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="calc-lgpd" className="flex items-start gap-2.5 text-[11px] sm:text-xs text-slate-200 leading-snug cursor-pointer">
+                      <input
+                        id="calc-lgpd"
+                        type="checkbox"
+                        checked={lgpdAccepted}
+                        onChange={(e) => {
+                          setLgpdAccepted(e.target.checked);
+                          if (e.target.checked) setLgpdError("");
+                        }}
+                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0284c7] focus:ring-[#38bdf8] flex-shrink-0 cursor-pointer"
+                      />
+                      <span>
+                        Autorizo o uso dos meus dados para receber o orçamento e o contato pelo WhatsApp, conforme a{" "}
+                        <a
+                          href="/politica-de-privacidade/"
+                          onClick={(e) => {
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate("/politica-de-privacidade/");
+                            }
+                          }}
+                          className="text-[#38bdf8] underline hover:text-white"
+                        >
+                          Política de Privacidade
+                        </a>
+                        .
+                      </span>
+                    </label>
+                    {lgpdError && (
+                      <p role="alert" className="mt-1.5 text-xs text-red-200 bg-red-500/20 border border-red-500/50 rounded-md px-2.5 py-1.5">
+                        {lgpdError}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
                 <button
                   type="button"

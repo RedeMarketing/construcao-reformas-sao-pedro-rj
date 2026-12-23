@@ -100,7 +100,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Construir ou reformar na Região dos Lagos exige cuidados especiais que profissionais sem experiência ignoram: fundações dimensionadas para o solo arenoso ou argiloso, proteção rigorosa contra maresia em ferragens e tubulações, e telhados com amarração segura para ventos fortes característicos da laguna de Araruama.
           </p>
           <p>
-            Com mais de 35 anos de atuação ininterrupta, dominamos cada etapa do processo de construção, desde o orçamento rápido inicial até a entrega das chaves, garantindo compra transparente de insumos diretamente com fornecedores parceiros locais e entrega com acabamento impecável.
+            Com mais de 35 anos de atuação ininterrupta, dominamos cada etapa do processo de construção, desde o orçamento rápido inicial até a entrega das chaves, garantindo compra transparente de insumos diretamente com fornecedores parceiros locais e entrega com acabamento impecável. Para agendar uma visita técnica, acesse nossa{" "}
+            <a
+              href="/contato/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contato/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              página de contato
+            </a>
+            .
           </p>
         </div>
 

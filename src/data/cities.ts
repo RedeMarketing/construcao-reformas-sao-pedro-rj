@@ -28,6 +28,18 @@ export interface CityData {
     question: string;
     answer: string;
   }[];
+  introHeading?: string;
+  introParagraph?: string;
+  geologyHeading?: string;
+  benefitsHeading?: string;
+  neighborhoodsHeading?: string;
+  neighborhoodsSubtitle?: string;
+  servicesHeading?: string;
+  servicesIntro?: string;
+  experienceHeading?: string;
+  experienceParagraph?: string;
+  faqTitle?: string;
+  faqSubtitle?: string;
 }
 
 export const CITIES_DATA: CityData[] = [
@@ -252,22 +264,34 @@ export const CITIES_DATA: CityData[] = [
       "Construção de piscinas em concreto armado, decks, pergolados e áreas gourmet de alto padrão",
       "Obras em casas e condomínios planejadas com cumprimento rigoroso dos regulamentos de Armação dos Búzios"
     ],
+    introHeading: "Engenharia de encosta e estética buziana do alicerce ao lazer",
+    introParagraph: "Construir ou reformar na península de Armação dos Búzios envolve decisões técnicas diferentes de terrenos planos urbanos. O relevo acidentado de áreas como Ferradura, João Fernandes, Brava e Geribá pede ancoragem em rocha, drenagem de encosta e muros de arrimo bem dimensionados antes mesmo da etapa de acabamento. Ao mesmo tempo, o padrão arquitetônico local valoriza madeira de lei tratada contra cupins e maresia, pedra São Tomé, telhas coloniais e grandes esquadrias de vidro — soluções que executamos tanto em casas de condomínios fechados quanto em pousadas boutique e estabelecimentos da Rua das Pedras e Orla Bardot.",
+    geologyHeading: "Maciço rochoso, encostas e arquitetura costeira na península",
+    benefitsHeading: "Diferenciais práticos para obras em Armação dos Búzios",
+    neighborhoodsHeading: "Bairros e condomínios atendidos em Armação dos Búzios",
+    neighborhoodsSubtitle: "Atuação organizada em áreas de encosta, condomínios náuticos, orla turística e novos loteamentos da península.",
+    servicesHeading: "Frentes de obra mais procuradas em Armação dos Búzios",
+    servicesIntro: "Do reforço em lotes inclinados à entrega de piscinas em concreto armado, decks e áreas gourmet integradas, nossa equipe conduz cada frente de serviço com cronograma alinhado às regras internas dos condomínios buzianos.",
+    experienceHeading: "Obras planejadas para o ritmo de Armação dos Búzios",
+    experienceParagraph: "Em imóveis residenciais e pousadas boutique da península, o planejamento fora da alta temporada evita atrasos e preserva o funcionamento da casa ou da hospedagem. Executamos construções do zero e reformas completas com contrato formal e controle de acesso de equipe nos condomínios fechados.",
+    faqTitle: "Dúvidas frequentes sobre construção e reformas em Búzios",
+    faqSubtitle: "Respostas sobre lotes rochosos, áreas de lazer, normas de condomínios e cronograma fora da temporada na península.",
     faqs: [
       {
         question: "Vocês constroem e reformam piscinas, decks e áreas gourmet em Armação dos Búzios?",
-        answer: "Sim! Executamos piscinas estruturadas em concreto armado com impermeabilização reforçada e revestimento em pastilhas ou pedras naturais, além de decks em madeira tratada, pergolados e áreas gourmet completas integradas ao paisagismo buziano."
+        answer: "Sim. Executamos piscinas estruturadas em concreto armado com impermeabilização reforçada e revestimento em pastilhas ou pedras naturais, além de decks em madeira tratada, pergolados e áreas gourmet completas integradas ao imóvel buziano."
       },
       {
-        question: "Vocês têm experiência em terrenos rochosos e com inclinação acentuada em Búzios?",
-        answer: "Sim. Grande parte dos lotes em bairros como Ferradura, João Fernandes, Brava e Alto de Geribá apresenta solo rochoso e desníveis. Realizamos muros de arrimo, drenagem de encosta e fundações escalonadas com total segurança estrutural."
+        question: "Como são tratadas as fundações em terrenos rochosos e inclinados de Ferradura, João Fernandes e Brava?",
+        answer: "Lotes em aclive ou declive na península exigem avaliação do maciço rochoso antes da escavação. Trabalhamos com muros de arrimo em alvenaria ciclópica ou concreto armado, drenagem de encosta e sapatas escalonadas ou ancoradas diretamente em rocha sã."
       },
       {
-        question: "As obras respeitam as regras dos condomínios fechados e o código de obras de Armação dos Búzios?",
-        answer: "Com certeza. Seguimos rigorosamente os horários de trabalho, controle de acesso de colaboradores e normas internas de condomínios como Ferradura Hills, Caravelas, Bosque de Geribá e Marina Residence, além das diretrizes urbanísticas municipais."
+        question: "A equipe segue as normas dos condomínios fechados e do código de obras buziano?",
+        answer: "Sim. Respeitamos os horários de trabalho, cadastros de acesso e padrões internos de condomínios como Ferradura Hills, Caravelas, Bosque de Geribá, Marina Residence, Búzios Country Club, Pedra da Brava, Enseada da Ferradura, Altos de Manguinhos e Baía Formosa Resort, além das diretrizes urbanísticas municipais."
       },
       {
-        question: "É possível programar reformas de casas e pousadas em Búzios fora da alta temporada?",
-        answer: "Sim. Planejamos cronogramas acelerados e organizados nos períodos de menor movimento para entregar sua casa ou pousada em Armação dos Búzios totalmente renovada antes do verão e dos feriados."
+        question: "Dá para reformar casa ou pousada em Armação dos Búzios fora da alta temporada?",
+        answer: "Sim. Organizamos o cronograma nos períodos de menor movimento para concluir reformas em casas, pousadas boutique e restaurantes no Centro, Rua das Pedras e Orla Bardot antes do verão e dos feriados."
       }
     ]
   },
@@ -323,22 +347,34 @@ export const CITIES_DATA: CityData[] = [
       "Construtor legalizado com mais de 35 anos de experiência prática em obras costeiras e de encosta",
       "Orçamento detalhado, contrato formalizado e entrega pontual em todos os bairros e distritos cabistas"
     ],
+    introHeading: "Construção e reforma adaptadas ao vento oceânico e ao relevo cabista",
+    introParagraph: "Em Arraial do Cabo, cada bairro pede um cuidado específico. Na faixa de restinga arenosa de Monte Alto, Figueira, Parque das Garças e Sabiá predominam casas novas em condomínios e loteamentos, onde fundações travadas e impermeabilização de baldrame fazem diferença direta contra a umidade. Já no Centro, Prainha, Praia Grande, Praia dos Anjos e Pontal do Atalaia, o desafio está nas encostas graníticas, nos ventos oceânicos constantes e na alta salinidade — cenário que exige amarração reforçada de telhados, impermeabilização de lajes com manta asfáltica ou poliuretano e pintura elastomérica.",
+    geologyHeading: "Restinga arenosa, encostas graníticas e proteção contra salinidade",
+    benefitsHeading: "Critérios técnicos que adotamos em Arraial do Cabo",
+    neighborhoodsHeading: "Bairros, praias urbanas e condomínios cabistas atendidos",
+    neighborhoodsSubtitle: "Atendimento tanto na área central e praias urbanas quanto na faixa de restinga e condomínios de Monte Alto e Figueira.",
+    servicesHeading: "Serviços essenciais para imóveis de moradia e temporada em Arraial do Cabo",
+    servicesIntro: "Selecionamos soluções pensadas para a exposição ao salitre e às rajadas de vento: impermeabilização de lajes e terraços, reforma de telhados, reforço estrutural para pavimentos superiores e modernização de casas e pousadas.",
+    experienceHeading: "Experiência prática em encostas e faixa litorânea cabista",
+    experienceParagraph: "Antes de ampliar pavimentos em imóveis antigos do Centro, Macedônia ou Canaã, avaliamos a estrutura existente para reforçar sapatas e pilares quando necessário. Em imóveis de temporada na Praia Grande, Prainha e Praia dos Anjos, priorizamos materiais resistentes à maresia e cronograma formal em contrato.",
+    faqTitle: "Perguntas frequentes sobre obras em Arraial do Cabo",
+    faqSubtitle: "Esclarecimentos sobre ampliação de pavimentos, proteção contra vento e maresia e atendimento em Monte Alto e Figueira.",
     faqs: [
       {
         question: "É seguro construir mais um pavimento em uma casa já existente em Arraial do Cabo?",
-        answer: "Somente após vistoria técnica rigorosa das fundações, vigas e colunas existentes. Em Arraial do Cabo, nossa equipe avalia a capacidade da estrutura atual e executa o reforço de sapatas e pilares quando necessário para garantir segurança total na ampliação."
+        answer: "Somente após vistoria técnica das fundações, vigas e colunas atuais. Avaliamos a capacidade da estrutura existente e executamos o reforço de sapatas e pilares quando necessário antes de subir o segundo ou terceiro pavimento."
       },
       {
-        question: "Vocês atendem obras nos distritos de Monte Alto, Figueira, Parque das Garças e Sabiá?",
-        answer: "Sim! Atendemos todo o território de Arraial do Cabo, executando tanto construções do zero em condomínios de Monte Alto e Figueira quanto reformas completas na Praia Grande, Prainha, Centro e Praia dos Anjos."
+        question: "Vocês atendem obras em Monte Alto, Figueira, Parque das Garças e Sabiá?",
+        answer: "Sim. Executamos tanto construções do zero em condomínios como Villaggio di Arraial, Pontal da Barra e Mirante de Figueira quanto reformas completas na Praia Grande, Prainha, Centro, Macedônia, Canaã e Praia dos Anjos."
       },
       {
-        question: "Como evitar infiltrações e desgaste rápido da pintura por causa do vento e maresia em Arraial do Cabo?",
-        answer: "Empregamos seladores acrílicos específicos, tintas elastoméricas hidrorrepelentes, argamassas com aditivos impermeabilizantes no reboco externo e impermeabilização com manta asfáltica ou membrana líquida de poliuretano nas lajes e terraços."
+        question: "Quais sistemas ajudam a evitar infiltrações e descascamento de fachada em Arraial do Cabo?",
+        answer: "Aplicamos seladores acrílicos específicos, tintas elastoméricas hidrorrepelentes, argamassas com aditivos impermeabilizantes no reboco externo e impermeabilização com manta asfáltica ou membrana líquida de poliuretano em lajes e terraços expostos."
       },
       {
-        question: "Vocês realizam reformas de telhados e imóveis de temporada em Arraial do Cabo?",
-        answer: "Sim. Executamos troca de madeiramento com tratamento anticupim, amarração reforçada de telhas contra rajadas de vento e modernização rápida de pisos, banheiros e fachadas para casas e pousadas de temporada."
+        question: "Como funciona a reforma de telhados e imóveis de temporada na Praia Grande, Prainha e Praia dos Anjos?",
+        answer: "Realizamos troca de madeiramento com tratamento anticupim, amarração reforçada de telhas contra rajadas de vento oceânico e modernização de pisos, banheiros e fachadas para casas de veraneio e pousadas."
       }
     ]
   },

@@ -146,10 +146,10 @@ export function getAboutMetadata(): PageMetadata {
 
 export function getContactMetadata(): PageMetadata {
   return {
-    title: "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
+    title: "Contato e Orçamento | Construção em São Pedro da Aldeia RJ",
     description: "Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região.",
     canonical: buildCanonicalUrl("/contato"),
-    ogTitle: "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
+    ogTitle: "Contato e Orçamento | Construção em São Pedro da Aldeia RJ",
     ogDescription: "Fale com nosso construtor legalizado e solicite seu orçamento de obra ou reforma.",
     ogImage: APP_CONFIG.defaultOgImage,
   };

@@ -1,35 +1,56 @@
 import React, { useState, useEffect } from "react";
-import { Check, User, Phone, Briefcase, MessageSquare, Lock, Building2 } from "lucide-react";
+import { Check, User, Phone, Briefcase, MessageSquare, Lock, Building2, MapPin } from "lucide-react";
 import { buildWhatsAppUrl, buildQuickQuoteWhatsAppMessage, QuoteFormData, openWhatsAppUrl } from "../../utils/whatsapp";
 import { trackEvent } from "../../utils/analytics";
+import { obterOuCriarIdentificadorClique, registrarLead } from "../../utils/leads";
+
+const CIDADE_OBRA_OPTIONS = [
+  "São Pedro da Aldeia",
+  "Cabo Frio",
+  "Armação dos Búzios",
+  "Arraial do Cabo",
+  "Iguaba Grande",
+  "Araruama",
+  "Saquarema",
+  "Outra cidade",
+] as const;
 
 interface ExperienceAndFormProps {
   initialService?: string;
   initialCity?: string;
   cityContext?: string;
+  customHeading?: string;
+  customParagraph?: string;
+  onNavigate?: (path: string) => void;
 }
 
 export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
   initialService = "Construção Nova do Zero",
-  initialCity = "São Pedro da Aldeia",
   cityContext,
+  customHeading,
+  customParagraph,
+  onNavigate,
 }) => {
   const [formData, setFormData] = useState<QuoteFormData>({
     name: "",
     phone: "",
-    city: cityContext || initialCity,
+    city: "",
     neighborhood: "",
     serviceType: initialService,
     message: "",
   });
 
+  const [empresaSite, setEmpresaSite] = useState("");
+  const [lgpdAccepted, setLgpdAccepted] = useState(false);
+  const [lgpdError, setLgpdError] = useState("");
+
   useEffect(() => {
     setFormData((prev) => ({
       ...prev,
-      city: cityContext || initialCity,
+      city: "",
       serviceType: initialService,
     }));
-  }, [cityContext, initialCity, initialService]);
+  }, [cityContext, initialService]);
 
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,6 +58,7 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
+    setLgpdError("");
 
     if (!formData.name.trim()) {
       setFormError("Por favor, informe seu nome.");
@@ -46,6 +68,19 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
       setFormError("Por favor, informe seu telefone / WhatsApp com DDD.");
       return;
     }
+    if (!formData.city || !formData.city.trim()) {
+      setFormError("Por favor, selecione a cidade da obra.");
+      return;
+    }
+    if (!lgpdAccepted) {
+      setLgpdError("Marque a autorização de uso dos dados para enviar pelo WhatsApp.");
+      return;
+    }
+
+    const { eventId, codigoAtendimento, isDuplicate } = obterOuCriarIdentificadorClique("orcamento_rapido");
+    if (isDuplicate) {
+      return;
+    }
 
     setIsSubmitting(true);
     trackEvent("contact_form_submitted", {
@@ -53,7 +88,26 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
       city: formData.city,
     });
 
-    const message = buildQuickQuoteWhatsAppMessage(formData);
+    const detalhes = (formData.message || "").trim();
+    const resumo = `Orçamento rápido: ${formData.serviceType} em ${formData.city}${detalhes ? ` — ${detalhes}` : ""}`;
+
+    if (!empresaSite.trim()) {
+      registrarLead({
+        event_id: eventId,
+        codigo_atendimento: codigoAtendimento,
+        origem: "orcamento_rapido",
+        nome: formData.name,
+        whatsapp: formData.phone,
+        cidade: formData.city,
+        bairro_detalhes: detalhes,
+        tipo_servico: formData.serviceType,
+        resumo,
+        consentimento_lgpd: true,
+        empresa_site: empresaSite,
+      });
+    }
+
+    const message = buildQuickQuoteWhatsAppMessage(formData, codigoAtendimento);
     const url = buildWhatsAppUrl(message);
     openWhatsAppUrl(url);
     setIsSubmitting(false);
@@ -86,16 +140,49 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
             
             {/* Headline */}
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-[#0a2540] tracking-tight leading-snug mb-4">
-              {cityContext
-                ? `Mais de 35 Anos de Tradição em Construção Civil em ${cityContext}`
-                : "Mais de 35 Anos de Tradição em Construção Civil na Região dos Lagos"}
+              {customHeading
+                ? customHeading
+                : cityContext
+                  ? `Mais de 35 Anos de Tradição em Construção Civil em ${cityContext}`
+                  : "Mais de 35 Anos de Tradição em Construção Civil na Região dos Lagos"}
             </h2>
 
             {/* Paragraph */}
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-6 font-normal">
-              {cityContext
-                ? `Empresa legalizada atuando como empreiteiro de confiança na construção residencial em ${cityContext}. Especialistas tanto em reformas de casas e condomínios em ${cityContext} quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais.`
-                : "Empresa legalizada atuando como empreiteiro de confiança na construção residencial Região dos Lagos. Especialistas tanto em reformas de Casas em São Pedro da Aldeia quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais."}
+              {customParagraph ? (
+                customParagraph
+              ) : cityContext ? (
+                `Empresa legalizada atuando como empreiteiro de confiança na construção residencial em ${cityContext}. Especialistas tanto em reformas de casas e condomínios em ${cityContext} quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais.`
+              ) : (
+                <>
+                  <a
+                    href="/sobre/"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate("/sobre/");
+                      }
+                    }}
+                    className="text-[#0284c7] font-semibold hover:underline"
+                  >
+                    Empresa legalizada
+                  </a>{" "}
+                  atuando como empreiteiro de confiança na construção residencial Região dos Lagos. Especialistas tanto em reformas de Casas em{" "}
+                  <a
+                    href="/sao-pedro-da-aldeia/"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate("/sao-pedro-da-aldeia/");
+                      }
+                    }}
+                    className="text-[#0284c7] font-semibold hover:underline"
+                  >
+                    São Pedro da Aldeia
+                  </a>{" "}
+                  quanto em obras novas completas com mão de obra qualificada, garantindo cumprimento do cronograma, contrato formal e economia inteligente na compra de materiais.
+                </>
+              )}
             </p>
 
             {/* 4 Bullet Points with solid blue circle & white check */}
@@ -139,8 +226,9 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
 
               {/* Form Inputs */}
               <form onSubmit={handleSubmit} className="space-y-3.5">
+
                 {formError && (
-                  <div className="p-2.5 bg-red-500/20 border border-red-500/50 rounded-lg text-xs text-red-200">
+                  <div role="alert" className="p-2.5 bg-red-500/20 border border-red-500/50 rounded-lg text-xs text-red-200">
                     {formError}
                   </div>
                 )}
@@ -179,7 +267,34 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                   />
                 </div>
 
-                {/* 3. Tipo de serviço */}
+                {/* 3. Cidade da obra (obrigatório) */}
+                <div className="relative">
+                  <label htmlFor="form-city" className="sr-only">Cidade da obra</label>
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                    <MapPin className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <select
+                    id="form-city"
+                    required
+                    value={formData.city || ""}
+                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                    className="w-full pl-10 pr-8 py-3 bg-white text-slate-900 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all appearance-none cursor-pointer min-h-[48px]"
+                  >
+                    <option value="">Selecione a cidade</option>
+                    {CIDADE_OBRA_OPTIONS.map((cidade) => (
+                      <option key={cidade} value={cidade}>
+                        {cidade}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-500">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* 4. Tipo de serviço */}
                 <div className="relative">
                   <label htmlFor="form-service" className="sr-only">Tipo de serviço</label>
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
@@ -207,9 +322,9 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                   </div>
                 </div>
 
-                {/* 4. Mensagem (opcional) */}
+                {/* 5. Bairro ou detalhes do imóvel (opcional) */}
                 <div className="relative">
-                  <label htmlFor="form-message" className="sr-only">Cidade, bairro ou detalhes do imóvel</label>
+                  <label htmlFor="form-message" className="sr-only">Bairro ou detalhes do imóvel</label>
                   <div className="absolute top-3 left-0 pl-3.5 flex items-start pointer-events-none text-slate-500">
                     <MessageSquare className="w-4 h-4" aria-hidden="true" />
                   </div>
@@ -218,13 +333,60 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                     id="form-message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={
-                      cityContext
-                        ? `Bairro ou condomínio em ${cityContext} e detalhes do imóvel`
-                        : "Cidade, bairro ou detalhes do imóvel"
-                    }
+                    placeholder="Bairro ou detalhes do imóvel"
                     className="w-full pl-10 pr-3 py-3 bg-white text-slate-900 placeholder-slate-500 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] transition-all min-h-[48px]"
                   />
+                </div>
+
+                {/* Campo honeypot oculto */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="form-empresa-site">Empresa ou site</label>
+                  <input
+                    type="text"
+                    id="form-empresa-site"
+                    name="empresa_site"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={empresaSite}
+                    onChange={(e) => setEmpresaSite(e.target.value)}
+                  />
+                </div>
+
+                {/* Consentimento LGPD obrigatório */}
+                <div className="pt-1">
+                  <label htmlFor="form-lgpd" className="flex items-start gap-2.5 text-[11px] sm:text-xs text-slate-200 leading-snug cursor-pointer">
+                    <input
+                      id="form-lgpd"
+                      type="checkbox"
+                      checked={lgpdAccepted}
+                      onChange={(e) => {
+                        setLgpdAccepted(e.target.checked);
+                        if (e.target.checked) setLgpdError("");
+                      }}
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0284c7] focus:ring-[#38bdf8] flex-shrink-0 cursor-pointer"
+                    />
+                    <span>
+                      Autorizo o uso dos meus dados para receber o orçamento e o contato pelo WhatsApp, conforme a{" "}
+                      <a
+                        href="/politica-de-privacidade/"
+                        onClick={(e) => {
+                          if (onNavigate) {
+                            e.preventDefault();
+                            onNavigate("/politica-de-privacidade/");
+                          }
+                        }}
+                        className="text-[#38bdf8] underline hover:text-white"
+                      >
+                        Política de Privacidade
+                      </a>
+                      .
+                    </span>
+                  </label>
+                  {lgpdError && (
+                    <p role="alert" className="mt-1.5 text-xs text-red-200 bg-red-500/20 border border-red-500/50 rounded-md px-2.5 py-1.5">
+                      {lgpdError}
+                    </p>
+                  )}
                 </div>
 
                 {/* Submit Green Button with WhatsApp icon */}

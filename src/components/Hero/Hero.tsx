@@ -7,9 +7,16 @@ import heroBgImage from "../../assets/images/hero_silverado_trailer_178933446395
 interface HeroProps {
   onOpenQuoteModal?: () => void;
   onNavigateToCalculator?: () => void;
+  onNavigate?: (path: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal, onNavigate }) => {
+  const handleInternalLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path);
+    }
+  };
   const handlePrimaryCTA = () => {
     trackEvent("quote_requested", { source: "hero_cta_primary" });
     const formElement = document.getElementById("orcamento-form");
@@ -62,7 +69,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
 
           {/* Texto descritivo com contexto de 35+ anos de experiência */}
           <p className="text-sm sm:text-base lg:text-[15px] text-slate-100/90 leading-relaxed font-normal mb-8 max-w-xl">
-            Com mais de 35 anos de tradição, somos uma empresa experiente na Região dos Lagos oferecendo mão de obra qualificada em alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica. Segurança técnica, pontualidade de cronograma e garantia comprovada.
+            Com mais de 35 anos de tradição, somos uma empresa experiente em{" "}
+            <a href="/sao-pedro-da-aldeia/" onClick={(e) => handleInternalLink(e, "/sao-pedro-da-aldeia/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">São Pedro da Aldeia</a>{" "}
+            e na Região dos Lagos oferecendo mão de obra qualificada em alvenaria,{" "}
+            <a href="/servicos/reformas-de-telhados-e-coberturas/" onClick={(e) => handleInternalLink(e, "/servicos/reformas-de-telhados-e-coberturas/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">reformas de telhados</a>,{" "}
+            <a href="/servicos/impermeabilizacao-de-lajes-e-fundacoes/" onClick={(e) => handleInternalLink(e, "/servicos/impermeabilizacao-de-lajes-e-fundacoes/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">impermeabilização</a>,{" "}
+            <a href="/servicos/gesso-e-drywall/" onClick={(e) => handleInternalLink(e, "/servicos/gesso-e-drywall/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">gesso e drywall</a>, piscina, muro,{" "}
+            <a href="/servicos/pintura-profissional-e-efeitos-decorativos/" onClick={(e) => handleInternalLink(e, "/servicos/pintura-profissional-e-efeitos-decorativos/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">pintura profissional</a>,{" "}
+            <a href="/servicos/instalacoes-eletricas-e-iluminacao/" onClick={(e) => handleInternalLink(e, "/servicos/instalacoes-eletricas-e-iluminacao/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">instalações elétricas</a> e{" "}
+            <a href="/servicos/instalacoes-hidraulicas-e-esgoto/" onClick={(e) => handleInternalLink(e, "/servicos/instalacoes-hidraulicas-e-esgoto/")} className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white">instalações hidráulicas</a>. Segurança técnica, pontualidade de cronograma e garantia comprovada.
           </p>
 
           {/* 3 Destaques horizontais com ícones e divisores verticais */}

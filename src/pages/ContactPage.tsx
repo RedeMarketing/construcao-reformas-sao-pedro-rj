@@ -18,7 +18,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
   const businessSchema = generateLocalBusinessSchema();
   const pageSchema = generateWebPageSchema(
-    "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
+    "Contato e Orçamento | Construção em São Pedro da Aldeia RJ",
     "Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região.",
     "/contato"
   );
@@ -32,7 +32,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     <div className="w-full bg-white">
       {/* SEO Dinâmico e Canonical Oficial da Página de Contato */}
       <SEO
-        title="Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ"
+        title="Contato e Orçamento | Construção em São Pedro da Aldeia RJ"
         description="Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região."
         path="/contato"
         jsonLd={[businessSchema, pageSchema, breadcrumbSchema]}
@@ -50,7 +50,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             Fale com Nosso Construtor
           </h1>
           <p className="text-base sm:text-lg text-slate-600">
-            Estamos prontos para atender seu projeto residencial ou comercial em São Pedro da Aldeia e em toda a Região dos Lagos.
+            Estamos prontos para atender seu projeto residencial ou comercial em São Pedro da Aldeia e em toda a Região dos Lagos. Conheça também{" "}
+            <a
+              href="/sobre/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/sobre/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              nossa trajetória de mais de 35 anos
+            </a>
+            .
           </p>
         </div>
 
@@ -99,7 +110,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Lead Form */}
-        <ExperienceAndForm />
+        <ExperienceAndForm onNavigate={onNavigate} />
 
       </div>
     </div>

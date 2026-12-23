@@ -37,7 +37,7 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({ onNavigate }) =>
         <Breadcrumbs items={breadcrumbs} onNavigate={onNavigate} />
       </div>
 
-      <CalculatorSection />
+      <CalculatorSection onNavigate={onNavigate} />
     </div>
   );
 };

@@ -113,7 +113,7 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#0a2540] hover:bg-[#0284c7] text-white text-sm font-bold py-3 px-4 rounded-xl transition-colors cursor-pointer"
               >
-                <span>Ver serviços em {city.name}</span>
+                <span>Construção e reformas em {city.name}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>

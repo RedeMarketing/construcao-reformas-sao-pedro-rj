@@ -47,13 +47,14 @@ export function openWhatsAppUrl(url: string): void {
  */
 export function buildCalculatorWhatsAppMessage(
   input: CalculatorInput,
-  result: CalculatorResult
+  result: CalculatorResult,
+  codigoAtendimento?: string
 ): string {
   const servicesString = input.servicesIncluded && input.servicesIncluded.length > 0 
     ? input.servicesIncluded.join(", ") 
     : "Geral da obra";
 
-  return `Olá! Gostaria de solicitar um orçamento e visita técnica para minha obra/reforma.
+  let message = `Olá! Gostaria de solicitar um orçamento e visita técnica para minha obra/reforma.
 
 *DADOS DA MINHA SIMULAÇÃO:*
 • Cidade: ${input.city || "São Pedro da Aldeia"}
@@ -73,12 +74,21 @@ export function buildCalculatorWhatsAppMessage(
 • Garantia: ${result.warrantyInfo}
 
 Gostaria de agendar uma visita técnica com o construtor responsável para formalizar um orçamento detalhado.`;
+
+  if (codigoAtendimento) {
+    message += `\n\nCódigo de atendimento: ${codigoAtendimento}`;
+  }
+
+  return message;
 }
 
 /**
  * Cria mensagem direta a partir do formulário de orçamento rápido ou contato.
  */
-export function buildQuickQuoteWhatsAppMessage(data: QuoteFormData): string {
+export function buildQuickQuoteWhatsAppMessage(
+  data: QuoteFormData,
+  codigoAtendimento?: string
+): string {
   let message = `Olá! Gostaria de solicitar um orçamento para construção / reforma.
 
 *MEUS DADOS:*
@@ -100,6 +110,11 @@ export function buildQuickQuoteWhatsAppMessage(data: QuoteFormData): string {
   }
 
   message += `\n\nPoderiam me passar uma estimativa e disponibilidade para visita técnica em São Pedro da Aldeia e região?`;
+
+  if (codigoAtendimento) {
+    message += `\n\nCódigo de atendimento: ${codigoAtendimento}`;
+  }
+
   return message;
 }
 

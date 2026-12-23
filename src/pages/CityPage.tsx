@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { MapPin, ArrowRight, Phone, Building2 } from "lucide-react";
-import { CityData } from "../data/cities";
+import { CityData, CITIES_DATA } from "../data/cities";
+import { CROSS_CITY_LINKS_SLUGS } from "../data/serviceLinks";
 import { SERVICES_DATA } from "../data/services";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
@@ -9,7 +10,6 @@ import { FAQSection } from "../components/FAQ/FAQSection";
 import { SEO } from "../components/SEO";
 import { getCityMetadata } from "../seo/metadata";
 import {
-  generateLocalBusinessSchema,
   generateCityServiceSchema,
   generateCityWebPageSchema,
   generateBreadcrumbSchema,
@@ -35,7 +35,6 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
     { label: `${city.name} - RJ` },
   ];
 
-  const businessSchema = generateLocalBusinessSchema();
   const cityServiceSchema = generateCityServiceSchema(city);
   const cityWebPageSchema = generateCityWebPageSchema(city);
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -46,7 +45,6 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
   const faqSchema = generateFAQSchema(city.faqs);
 
   const schemas = [
-    businessSchema,
     cityServiceSchema,
     cityWebPageSchema,
     breadcrumbSchema,
@@ -114,11 +112,22 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
 
       {/* Local Construction & Soil Insights */}
       <section className="py-10 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {city.introHeading && city.introParagraph && (
+          <div className="mb-8 p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-xs">
+            <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3">
+              {city.introHeading}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {city.introParagraph}
+            </p>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           
           <div className="p-6 sm:p-8 bg-sky-50/70 rounded-3xl border border-sky-100">
             <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3">
-              Solo, Clima e o Processo de Construção em {city.name}
+              {city.geologyHeading || `Solo, Clima e o Processo de Construção em ${city.name}`}
             </h2>
             <p className="text-sm text-slate-700 leading-relaxed mb-4">
               {city.localGeology}
@@ -139,7 +148,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
 
           <div className="p-6 sm:p-8 bg-slate-50 rounded-3xl border border-slate-200">
             <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3">
-              Por que Escolher Nosso Construtor em {city.name}?
+              {city.benefitsHeading || `Por que Escolher Nosso Construtor em ${city.name}?`}
             </h2>
             <ul className="space-y-2.5 text-sm text-slate-700">
               {city.keyLocalBenefits.map((benefit, i) => (
@@ -159,10 +168,10 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-6">
             <h2 className="text-xl sm:text-3xl font-black text-[#0a2540]">
-              ATENDEMOS DIVERSOS BAIRROS E CONDOMÍNIOS DE {city.name.toUpperCase()}
+              {city.neighborhoodsHeading || `ATENDEMOS DIVERSOS BAIRROS E CONDOMÍNIOS DE ${city.name.toUpperCase()}`}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Equipe completa preparada para atender residências de rua, condomínios fechados, orla e estabelecimentos comerciais.
+              {city.neighborhoodsSubtitle || "Equipe completa preparada para atender residências de rua, condomínios fechados, orla e estabelecimentos comerciais."}
             </p>
           </div>
 
@@ -240,10 +249,10 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-2xl sm:text-3xl font-black text-[#0a2540]">
-              SERVIÇOS DE CONSTRUÇÃO E REFORMA EM {city.name.toUpperCase()}
+              {city.servicesHeading || `SERVIÇOS DE CONSTRUÇÃO E REFORMA EM ${city.name.toUpperCase()}`}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Conheça nossas soluções completas executadas com mestre de obras e equipe especializada em {city.name}.
+              {city.servicesIntro || `Conheça nossas soluções completas executadas com mestre de obras e equipe especializada em ${city.name}.`}
             </p>
           </div>
 
@@ -270,22 +279,69 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
               </a>
             ))}
           </div>
+
+          <p className="text-center text-sm text-slate-600">
+            Deseja solicitar visita técnica e orçamento para seu imóvel em {city.name}? Fale conosco pela{" "}
+            <a
+              href="/contato/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contato/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              página de contato
+            </a>
+            .
+          </p>
         </div>
       </section>
 
       {/* Interactive Calculator configured exclusively for this city */}
-      <CalculatorSection defaultCity={city.name} cityContext={city} />
+      <CalculatorSection defaultCity={city.name} cityContext={city} onNavigate={onNavigate} />
 
       {/* Lead Form configured exclusively for this city */}
-      <ExperienceAndForm initialCity={city.name} cityContext={city.name} />
+      <ExperienceAndForm
+        initialCity={city.name}
+        cityContext={city.name}
+        customHeading={city.experienceHeading}
+        customParagraph={city.experienceParagraph}
+        onNavigate={onNavigate}
+      />
 
       {/* City Specific FAQs */}
       {city.faqs.length > 0 && (
         <FAQSection
           customFaqs={city.faqs}
-          title={`Perguntas Frequentes sobre Obras e Reformas em ${city.name}`}
-          subtitle={`Respostas técnicas sobre solo, alvenaria, cronogramas e projetos na cidade de ${city.name}.`}
+          title={city.faqTitle || `Perguntas Frequentes sobre Obras e Reformas em ${city.name}`}
+          subtitle={city.faqSubtitle || `Respostas técnicas sobre solo, alvenaria, cronogramas e projetos na cidade de ${city.name}.`}
         />
+      )}
+
+      {/* Cross-city internal links specifically for cabo-frio, araruama, and saquarema */}
+      {(CROSS_CITY_LINKS_SLUGS as readonly string[]).includes(city.slug) && (
+        <section className="py-10 bg-slate-50 border-t border-slate-200">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-lg font-bold text-[#0a2540] mb-4">
+              Outras Cidades Atendidas na Região dos Lagos
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {CITIES_DATA.filter((c) => c.slug !== city.slug).map((otherCity) => (
+                <a
+                  key={otherCity.slug}
+                  href={`/${otherCity.slug}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/${otherCity.slug}/`);
+                  }}
+                  className="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Construção e reformas em {otherCity.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
       )}
     </article>
   );

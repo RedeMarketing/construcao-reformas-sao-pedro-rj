@@ -12,6 +12,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { ServiceItem, SERVICES_DATA } from "../data/services";
+import { RELATED_SERVICES_MAP, SERVICE_RELATED_ANCHORS } from "../data/serviceLinks";
 import { CITIES_DATA } from "../data/cities";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
@@ -346,29 +347,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
               </span>
             </a>
           </div>
-
-          {/* Outros Serviços Especializados */}
-          <div className="pt-8 border-t border-slate-100">
-            <h3 className="text-lg font-bold text-[#0a2540] mb-4 text-center">
-              Outros Serviços de Construção e Reformas na Região
-            </h3>
-            <div className="flex flex-wrap justify-center gap-2">
-              {SERVICES_DATA.filter((s) => s.slug !== service.slug).map((s) => (
-                <a
-                  key={s.slug}
-                  href={`/servicos/${s.slug}/`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/servicos/${s.slug}/`);
-                  }}
-                  className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 hover:text-[#0284c7] text-slate-700 transition-colors cursor-pointer"
-                >
-                  <span>{s.name}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -377,13 +355,58 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
       {/* 'Orçamento Reforma e Simulação Técnica Online - CALCULADORA DE CONSTRUÇÃO  */}
       {/* E REFORMA: Simule o Processo de Construção da sua Obra ou Reforma de Casa' */}
       {/* ========================================================================= */}
-      <CalculatorSection defaultCity="São Pedro da Aldeia" />
+      <CalculatorSection defaultCity="São Pedro da Aldeia" onNavigate={onNavigate} />
 
       {/* Seção Institucional e Formulário de Contato/Orçamento Rápido */}
       <ExperienceAndForm 
         initialService={service.name} 
         initialCity="São Pedro da Aldeia" 
+        onNavigate={onNavigate}
       />
+
+      {/* Bloco de Serviços Relacionados (3 serviços complementares) */}
+      {(() => {
+        const relatedSlugs = RELATED_SERVICES_MAP[service.slug] || [];
+        const relatedServices = relatedSlugs
+          .map((slug) => SERVICES_DATA.find((s) => s.slug === slug))
+          .filter((s): s is ServiceItem => Boolean(s));
+        if (relatedServices.length === 0) return null;
+        return (
+          <section className="py-12 bg-white border-t border-slate-200/80">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0a2540] tracking-tight mb-6 text-center">
+                Serviços relacionados
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                {relatedServices.map((rel) => (
+                  <a
+                    key={rel.slug}
+                    href={`/servicos/${rel.slug}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/servicos/${rel.slug}/`);
+                    }}
+                    className="p-5 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col justify-between group cursor-pointer"
+                  >
+                    <div>
+                      <h3 className="text-base font-bold text-[#0a2540] group-hover:text-[#0284c7] transition-colors mb-2">
+                        {SERVICE_RELATED_ANCHORS[rel.slug] || rel.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-2">
+                        {rel.shortDescription}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284c7] mt-4">
+                      <span>{SERVICE_RELATED_ANCHORS[rel.slug] || rel.name}</span>
+                      <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
     </article>
   );
 };

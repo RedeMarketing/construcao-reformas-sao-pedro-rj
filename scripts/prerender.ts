@@ -17,6 +17,12 @@ import { CITIES_DATA } from "../src/data/cities";
 import { BUSINESS_DATA } from "../src/data/business";
 import { MAIN_FAQS } from "../src/data/faq";
 import {
+  SERVICE_LISTING_ANCHORS,
+  SERVICE_RELATED_ANCHORS,
+  RELATED_SERVICES_MAP,
+  CROSS_CITY_LINKS_SLUGS,
+} from "../src/data/serviceLinks";
+import {
   getHomeMetadata,
   getCityMetadata,
   getCitiesIndexMetadata,
@@ -62,6 +68,27 @@ function findBuiltHeroAsset(): string | undefined {
   return heroFile ? `/assets/${heroFile}` : undefined;
 }
 
+const FAQ_CITY_LINKS: { name: string; href: string }[] = [
+  { name: "Cabo Frio", href: "/cabo-frio/" },
+  { name: "Armação dos Búzios", href: "/armacao-dos-buzios/" },
+  { name: "Arraial do Cabo", href: "/arraial-do-cabo/" },
+  { name: "Iguaba Grande", href: "/iguaba-grande/" },
+];
+
+function linkFaqCitiesHtml(question: string, answer: string): string {
+  if (question !== "Quais cidades e regiões vocês atendem a partir de São Pedro da Aldeia?") {
+    return answer;
+  }
+  let html = answer;
+  for (const city of FAQ_CITY_LINKS) {
+    html = html.replace(
+      city.name,
+      `<a href="${city.href}" class="text-[#0284c7] font-semibold hover:underline">${city.name}</a>`
+    );
+  }
+  return html;
+}
+
 function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
   const routes: RouteConfig[] = [];
   const businessSchema = generateLocalBusinessSchema();
@@ -92,7 +119,8 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
       </header>
       <main class="max-w-7xl mx-auto px-4 py-12">
         <h1 class="text-4xl sm:text-5xl font-black text-[#0a2540] mb-4">Construção Civil e Reformas em São Pedro da Aldeia RJ</h1>
-        <p class="text-lg text-slate-600 mb-8 max-w-3xl">Mais de 35 anos de tradição executando obras do zero, reforma de casa, manutenção predial e acabamentos finos com construtor legalizado e equipe própria na Região dos Lagos.</p>
+        <p class="text-lg text-slate-600 mb-4 max-w-3xl">Mais de 35 anos de tradição executando obras do zero, reforma de casa, manutenção predial e acabamentos finos com <a href="/sobre/" class="text-[#0284c7] font-semibold hover:underline">empresa legalizada</a> e equipe própria na Região dos Lagos.</p>
+        <p class="text-base text-slate-600 mb-8 max-w-3xl">Com mais de 35 anos de tradição, somos uma empresa experiente em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> e na Região dos Lagos oferecendo mão de obra qualificada em alvenaria, <a href="/servicos/reformas-de-telhados-e-coberturas/" class="text-[#0284c7] font-semibold hover:underline">reformas de telhados</a>, <a href="/servicos/impermeabilizacao-de-lajes-e-fundacoes/" class="text-[#0284c7] font-semibold hover:underline">impermeabilização</a>, <a href="/servicos/gesso-e-drywall/" class="text-[#0284c7] font-semibold hover:underline">gesso e drywall</a>, piscina, muro, <a href="/servicos/pintura-profissional-e-efeitos-decorativos/" class="text-[#0284c7] font-semibold hover:underline">pintura profissional</a>, <a href="/servicos/instalacoes-eletricas-e-iluminacao/" class="text-[#0284c7] font-semibold hover:underline">instalações elétricas</a> e <a href="/servicos/instalacoes-hidraulicas-e-esgoto/" class="text-[#0284c7] font-semibold hover:underline">instalações hidráulicas</a>. Segurança técnica, pontualidade de cronograma e garantia comprovada.</p>
         
         <section class="my-10">
           <h2 class="text-2xl font-bold text-[#0a2540] mb-4">Serviços Especializados de Construção</h2>
@@ -101,7 +129,6 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
               <div class="p-4 border border-slate-200 rounded-xl bg-slate-50">
                 <h3 class="font-bold text-base text-[#0a2540]"><a href="/servicos/${s.slug}/" class="hover:underline">${s.name}</a></h3>
                 <p class="text-xs text-slate-600 mt-1">${s.shortDescription}</p>
-                <a href="/servicos/${s.slug}/" class="text-xs text-[#0284c7] font-bold mt-2 inline-block">Ver detalhes do serviço →</a>
               </div>
             `).join("")}
           </div>
@@ -112,9 +139,13 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             ${CITIES_DATA.map(c => `
               <a href="/${c.slug}/" class="p-3 border border-slate-200 rounded-xl bg-white hover:bg-sky-50 text-slate-800 font-semibold text-sm">
-                ${c.name} - RJ
+                Construção e reformas em ${c.name}
               </a>
             `).join("")}
+          </div>
+          <div class="mt-6 text-center space-y-2">
+            <div><a href="/cidades/" class="text-sm font-bold text-[#0284c7] hover:underline">Todas as cidades atendidas na Região dos Lagos</a></div>
+            <p class="text-xs text-slate-600">Precisa agendar uma visita técnica? Fale diretamente pela nossa <a href="/contato/" class="text-[#0284c7] font-semibold hover:underline">página de contato e orçamento</a>.</p>
           </div>
         </section>
 
@@ -124,7 +155,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             ${MAIN_FAQS.map(f => `
               <div class="p-4 border border-slate-200 rounded-xl">
                 <h3 class="font-bold text-[#0a2540]">${f.question}</h3>
-                <p class="text-sm text-slate-600 mt-1">${f.answer}</p>
+                <p class="text-sm text-slate-600 mt-1">${linkFaqCitiesHtml(f.question, f.answer)}</p>
               </div>
             `).join("")}
           </div>
@@ -189,7 +220,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             <article class="p-6 border border-slate-200 rounded-2xl bg-white shadow-xs">
               <h2 class="text-xl font-bold text-[#0a2540] mb-2"><a href="/servicos/${s.slug}/" class="hover:text-[#0284c7]">${s.name}</a></h2>
               <p class="text-sm text-slate-600 mb-4">${s.shortDescription}</p>
-              <a href="/servicos/${s.slug}/" class="text-sm font-bold text-[#0284c7] hover:underline">Ver detalhes e etapas da obra →</a>
+              <a href="/servicos/${s.slug}/" class="text-sm font-bold text-[#0284c7] hover:underline">${SERVICE_LISTING_ANCHORS[s.slug] || `Ver ${s.name.toLowerCase()}`} →</a>
             </article>
           `).join("")}
         </div>
@@ -249,13 +280,17 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           </section>
 
           <section class="my-8 pt-6 border-t border-slate-200">
-            <h2 class="text-xl font-bold text-[#0a2540] mb-4">Outros Serviços de Construção e Reformas</h2>
-            <div class="flex flex-wrap gap-2">
-              ${SERVICES_DATA.filter(s => s.slug !== service.slug).map(s => `
-                <a href="/servicos/${s.slug}/" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">
-                  ${s.name}
-                </a>
-              `).join("")}
+            <h2 class="text-2xl font-black text-[#0a2540] mb-4">Serviços relacionados</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${(RELATED_SERVICES_MAP[service.slug] || [])
+                .map(relSlug => SERVICES_DATA.find(s => s.slug === relSlug))
+                .filter((rel): rel is (typeof SERVICES_DATA)[number] => Boolean(rel))
+                .map(rel => `
+                  <a href="/servicos/${rel.slug}/" class="p-5 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 transition-all block">
+                    <h3 class="text-base font-bold text-[#0a2540] mb-2">${SERVICE_RELATED_ANCHORS[rel.slug] || rel.name}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">${rel.shortDescription}</p>
+                  </a>
+                `).join("")}
             </div>
           </section>
         </article>
@@ -296,7 +331,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             <article class="p-6 border border-slate-200 rounded-2xl bg-white shadow-xs">
               <h2 class="text-xl font-bold text-[#0a2540] mb-2"><a href="/${c.slug}/" class="hover:text-[#0284c7]">${c.name} - RJ</a></h2>
               <p class="text-sm text-slate-600 mb-4">${c.heroText}</p>
-              <a href="/${c.slug}/" class="text-sm font-bold text-[#0284c7] hover:underline">Ver serviços e bairros em ${c.name} →</a>
+              <a href="/${c.slug}/" class="text-sm font-bold text-[#0284c7] hover:underline">Construção e reformas em ${c.name} →</a>
             </article>
           `).join("")}
         </div>
@@ -310,7 +345,6 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
       path: `/${city.slug}/`,
       getMeta: () => getCityMetadata(city),
       getSchemas: () => [
-        businessSchema,
         generateCityServiceSchema(city),
         generateCityWebPageSchema(city),
         generateBreadcrumbSchema([
@@ -330,36 +364,82 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl">${city.h1Subtext || city.heroText}</p>
           </header>
 
+          ${city.introHeading && city.introParagraph ? `
+            <section class="my-8 p-6 bg-white rounded-2xl border border-slate-200">
+              <h2 class="text-2xl font-bold text-[#0a2540] mb-3">${city.introHeading}</h2>
+              <p class="text-slate-700 leading-relaxed">${city.introParagraph}</p>
+            </section>
+          ` : ""}
+
           <section class="my-8 p-6 bg-sky-50/70 rounded-2xl border border-sky-100">
-            <h2 class="text-2xl font-bold text-[#0a2540] mb-3">Solo, Clima e Processo de Construção em ${city.name}</h2>
+            <h2 class="text-2xl font-bold text-[#0a2540] mb-3">${city.geologyHeading || `Solo, Clima e Processo de Construção em ${city.name}`}</h2>
             <p class="text-slate-700 leading-relaxed mb-4">${city.localGeology}</p>
-            <p class="text-xs sm:text-sm font-semibold text-[#0a2540]">Fundação Recomendada: ${city.recommendedDepthEstimate}</p>
+            <p class="text-xs sm:text-sm font-semibold text-[#0a2540] mb-2">Fundação Recomendada: ${city.recommendedDepthEstimate}</p>
+            ${city.waterTableNotes ? `<p class="text-xs sm:text-sm text-slate-700">${city.waterTableNotes}</p>` : ""}
+          </section>
+
+          <section class="my-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+            <h2 class="text-2xl font-bold text-[#0a2540] mb-3">${city.benefitsHeading || `Por que Escolher Nosso Construtor em ${city.name}?`}</h2>
+            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              ${city.keyLocalBenefits.map(b => `<li>${b}</li>`).join("")}
+            </ul>
           </section>
 
           <section class="my-8">
-            <h2 class="text-2xl font-bold text-[#0a2540] mb-4">Bairros e Localidades Atendidas em ${city.name}</h2>
-            <div class="flex flex-wrap gap-2">
+            <h2 class="text-2xl font-bold text-[#0a2540] mb-2">${city.neighborhoodsHeading || `Bairros e Localidades Atendidas em ${city.name}`}</h2>
+            ${city.neighborhoodsSubtitle ? `<p class="text-sm text-slate-600 mb-4">${city.neighborhoodsSubtitle}</p>` : ""}
+            <div class="flex flex-wrap gap-2 mb-4">
               ${city.neighborhoods.map(b => `<span class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg text-slate-700">${b}</span>`).join("")}
             </div>
+            ${city.condominiums && city.condominiums.length > 0 ? `
+              <h3 class="text-base font-bold text-[#0a2540] mt-4 mb-2">Condomínios Fechados e Loteamentos em ${city.name}</h3>
+              <div class="flex flex-wrap gap-2">
+                ${city.condominiums.map(condo => `<span class="text-xs bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-slate-700">${condo}</span>`).join("")}
+              </div>
+            ` : ""}
           </section>
 
           <section class="my-8">
-            <h2 class="text-2xl font-bold text-[#0a2540] mb-4">Serviços de Construção Civil em ${city.name}</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <h2 class="text-2xl font-bold text-[#0a2540] mb-2">${city.servicesHeading || `Serviços de Construção Civil em ${city.name}`}</h2>
+            ${city.servicesIntro ? `<p class="text-sm text-slate-600 mb-4">${city.servicesIntro}</p>` : ""}
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-4">
               ${SERVICES_DATA.map(s => `
                 <a href="/servicos/${s.slug}/" class="p-3 border border-slate-200 rounded-xl bg-white hover:bg-sky-50 text-slate-800 text-sm font-semibold">
                   ${s.name} em ${city.name}
                 </a>
               `).join("")}
             </div>
+            <p class="text-sm text-slate-600">Deseja solicitar visita técnica e orçamento para seu imóvel em ${city.name}? Fale conosco pela <a href="/contato/" class="text-[#0284c7] font-semibold hover:underline">página de contato</a>.</p>
           </section>
+
+          ${city.experienceHeading || city.experienceParagraph ? `
+            <section class="my-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+              ${city.experienceHeading ? `<h2 class="text-2xl font-bold text-[#0a2540] mb-3">${city.experienceHeading}</h2>` : ""}
+              ${city.experienceParagraph ? `<p class="text-slate-700 leading-relaxed">${city.experienceParagraph}</p>` : ""}
+            </section>
+          ` : ""}
+
+          ${city.faqs && city.faqs.length > 0 ? `
+            <section class="my-8">
+              <h2 class="text-2xl font-bold text-[#0a2540] mb-2">${city.faqTitle || `Perguntas Frequentes sobre Obras e Reformas em ${city.name}`}</h2>
+              ${city.faqSubtitle ? `<p class="text-sm text-slate-600 mb-4">${city.faqSubtitle}</p>` : ""}
+              <div class="space-y-3">
+                ${city.faqs.map(f => `
+                  <div class="p-4 border border-slate-200 rounded-xl">
+                    <h3 class="font-bold text-[#0a2540]">${f.question}</h3>
+                    <p class="text-sm text-slate-600 mt-1">${f.answer}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
 
           <section class="my-8 pt-6 border-t border-slate-200">
             <h2 class="text-lg font-bold text-[#0a2540] mb-3">Outras Cidades Atendidas na Região dos Lagos</h2>
             <div class="flex flex-wrap gap-2">
               ${CITIES_DATA.filter(c => c.slug !== city.slug).map(c => `
                 <a href="/${c.slug}/" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">
-                  ${c.name} - RJ
+                  ${(CROSS_CITY_LINKS_SLUGS as readonly string[]).includes(city.slug) ? `Construção e reformas em ${c.name}` : `${c.name} - RJ`}
                 </a>
               `).join("")}
             </div>
@@ -391,7 +471,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <a href="/">Início</a> &gt; <span>Sobre Nós</span>
         </nav>
         <h1 class="text-3xl sm:text-5xl font-black text-[#0a2540] mb-4">Mais de 35 Anos Construindo com Solidez e Confiança</h1>
-        <p class="text-lg text-slate-600 mb-8 max-w-3xl">Referência em reformas e construção em São Pedro da Aldeia e toda a Região dos Lagos. Construtor legalizado com equipe completa para obras residenciais e comerciais do alicerce ao acabamento fino.</p>
+        <p class="text-lg text-slate-600 mb-8 max-w-3xl">Referência em reformas e construção em São Pedro da Aldeia e toda a Região dos Lagos. Construtor legalizado com equipe completa para obras residenciais e comerciais do alicerce ao acabamento fino. Para agendar uma visita técnica, acesse nossa <a href="/contato/" class="text-[#0284c7] font-semibold hover:underline">página de contato</a>.</p>
       </main>
     `
   });
@@ -403,7 +483,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
     getSchemas: () => [
       businessSchema,
       generateWebPageSchema(
-        "Contato e Orçamento de Obra | Construção e Reformas São Pedro da Aldeia RJ",
+        "Contato e Orçamento | Construção em São Pedro da Aldeia RJ",
         "Entre em contato conosco para solicitar visita técnica, consultoria de obra e orçamento de construção e reforma em São Pedro da Aldeia, Cabo Frio, Búzios e região.",
         "/contato/"
       ),
@@ -418,7 +498,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <a href="/">Início</a> &gt; <span>Contato</span>
         </nav>
         <h1 class="text-3xl sm:text-5xl font-black text-[#0a2540] mb-4">Fale com Nosso Construtor e Solicite seu Orçamento</h1>
-        <p class="text-lg text-slate-600 mb-8 max-w-3xl">Estamos prontos para atender seu projeto residencial ou comercial em São Pedro da Aldeia e em toda a Região dos Lagos.</p>
+        <p class="text-lg text-slate-600 mb-8 max-w-3xl">Estamos prontos para atender seu projeto residencial ou comercial em São Pedro da Aldeia e em toda a Região dos Lagos. Conheça também <a href="/sobre/" class="text-[#0284c7] font-semibold hover:underline">nossa trajetória de mais de 35 anos</a>.</p>
         <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
           <p class="font-bold text-[#0a2540]">Telefone e WhatsApp: ${BUSINESS_DATA.whatsappFormatted}</p>
           <p class="text-slate-600 mt-1">Endereço: ${BUSINESS_DATA.address.street}, ${BUSINESS_DATA.address.neighborhood} - ${BUSINESS_DATA.address.city} / ${BUSINESS_DATA.address.stateCode}</p>

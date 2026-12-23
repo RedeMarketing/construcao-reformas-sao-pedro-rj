@@ -44,8 +44,8 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
               }}
               className="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition-all cursor-pointer"
             >
-              <span>Ver Bairros de {primaryCity.name}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Construção e reformas em {primaryCity.name}</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" />
             </a>
           </div>
 
@@ -106,12 +106,42 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-xs font-bold text-[#0284c7]">
-                <span>Página da Cidade</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <div className="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-xs font-bold text-[#0284c7] gap-2">
+                <span>Construção e reformas em {city.name}</span>
+                <ArrowRight className="w-3.5 h-3.5 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
               </div>
             </a>
           ))}
+        </div>
+
+        <div className="mt-8 text-center space-y-2">
+          <div>
+            <a
+              href="/cidades/"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCity("cidades");
+              }}
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#0284c7] hover:underline cursor-pointer"
+            >
+              <span>Todas as cidades atendidas na Região dos Lagos</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" />
+            </a>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Precisa agendar uma visita técnica? Fale diretamente pela nossa{" "}
+            <a
+              href="/contato/"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCity("contato");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              página de contato e orçamento
+            </a>
+            .
+          </p>
         </div>
 
       </div>

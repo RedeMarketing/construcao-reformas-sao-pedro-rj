@@ -15,6 +15,7 @@ import { TermsOfUsePage } from "./pages/TermsOfUsePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { CITIES_DATA } from "./data/cities";
 import { SERVICES_DATA } from "./data/services";
+import { capturarUtmsDaSessao } from "./utils/leads";
 import { 
   updateDocumentMeta,
   getHomeMetadata,
@@ -46,6 +47,7 @@ export default function App({ initialPath }: AppProps = {}) {
   const [currentPath, setCurrentPath] = useState<string>(getCleanPath());
 
   useEffect(() => {
+    capturarUtmsDaSessao();
     const handleLocationChange = () => {
       setCurrentPath(window.location.pathname || "/");
     };

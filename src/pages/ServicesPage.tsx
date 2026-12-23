@@ -12,6 +12,7 @@ import {
   CheckCircle 
 } from "lucide-react";
 import { SERVICES_DATA } from "../data/services";
+import { SERVICE_LISTING_ANCHORS } from "../data/serviceLinks";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { SEO } from "../components/SEO";
 import { generateLocalBusinessSchema, generateCollectionPageSchema, generateBreadcrumbSchema } from "../seo/schema";
@@ -122,8 +123,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                     }}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284c7] hover:underline cursor-pointer"
                   >
-                    <span>Ver detalhes do serviço</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>{SERVICE_LISTING_ANCHORS[service.slug] || `Ver ${service.name.toLowerCase()}`}</span>
+                    <ArrowRight className="w-4 h-4 flex-shrink-0" />
                   </a>
                 </div>
               </div>

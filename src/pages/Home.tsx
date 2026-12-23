@@ -39,6 +39,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           document.getElementById("orcamento-form")?.scrollIntoView({ behavior: "smooth" });
         }}
         onNavigateToCalculator={() => onNavigate("/calculadora-de-construcao-e-reforma")}
+        onNavigate={onNavigate}
       />
 
       {/* 2. Barra de Serviços em Destaque */}
@@ -50,6 +51,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       <ExperienceAndForm
         initialService="Construção Nova do Zero"
         initialCity="São Pedro da Aldeia"
+        onNavigate={onNavigate}
       />
 
       {/* 4. Vantagens e Benefícios do Construtor Legalizado */}
@@ -62,6 +64,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       {/* 5. Calculadora e Simulador de Obra e Reforma */}
       <CalculatorSection
         defaultCity="São Pedro da Aldeia"
+        onNavigate={onNavigate}
       />
 
       {/* 6. Cidades e Regiões Atendidas */}
@@ -73,7 +76,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       <GallerySection />
 
       {/* 8. Perguntas Frequentes (FAQ) */}
-      <FAQSection />
+      <FAQSection onNavigate={onNavigate} />
     </main>
   );
 };
