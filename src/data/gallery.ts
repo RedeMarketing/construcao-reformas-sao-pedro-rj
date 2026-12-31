@@ -6,7 +6,7 @@
 export interface GalleryItem {
   id: string;
   title: string;
-  category: "construcao" | "reforma" | "telhado" | "acabamento" | "lazer";
+  category: "construcao" | "reforma" | "telhado" | "acabamento" | "gesso" | "lazer";
   description: string;
   imageUrl: string;
   alt: string;
@@ -60,5 +60,13 @@ export const GALLERY_DATA: GalleryItem[] = [
     description: "Construção de muros de contenção e fechamento com brocas armadas, cintamento e impermeabilização contra umidade litorânea.",
     imageUrl: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
     alt: "Construção de alvenaria e muros reforçados com ferragem protegida contra maresia"
+  },
+  {
+    id: "forro-drywall-estrutura-metalica",
+    title: "Forro Rebaixado em Gesso e Drywall",
+    category: "gesso",
+    description: "Medição, nivelamento e montagem de estrutura metálica galvanizada para forro rebaixado em drywall e iluminação embutida em São Pedro da Aldeia RJ.",
+    imageUrl: "/assets/aistudio/profissional-medindo-estrutura-de-forro-de-drywall-em-sao-pedro-da-aldeia-rj.jpg",
+    alt: "Gesseiro medindo estrutura metálica de forro rebaixado em drywall em São Pedro da Aldeia RJ"
   }
 ];

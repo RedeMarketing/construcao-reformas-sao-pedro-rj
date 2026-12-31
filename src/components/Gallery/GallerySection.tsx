@@ -12,8 +12,12 @@ export const GallerySection: React.FC = () => {
     { id: "reforma", label: "Reformas Gerais" },
     { id: "telhado", label: "Telhados & Calhas" },
     { id: "acabamento", label: "Pisos & Acabamento" },
+    { id: "gesso", label: "Gesso & Drywall" },
     { id: "lazer", label: "Área Gourmet & Lazer" },
   ];
+
+  const getCategoryLabel = (categoryId: string) =>
+    categories.find((c) => c.id === categoryId)?.label || categoryId;
 
   const filteredPhotos = activeCategory === "todos"
     ? GALLERY_DATA
@@ -133,6 +137,9 @@ export const GallerySection: React.FC = () => {
             </div>
 
             <div className="p-6 bg-slate-900">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1.5">
+                {getCategoryLabel(selectedPhoto.category)}
+              </span>
               <h3 className="text-lg sm:text-xl font-black text-white mb-2">
                 {selectedPhoto.title}
               </h3>

@@ -116,6 +116,12 @@ export function generateServiceSchema(
   cityName: string = "São Pedro da Aldeia"
 ): Record<string, unknown> {
   const serviceUrl = `${cleanBaseUrl}/servicos/${service.slug}/`;
+  const toAbs = (url: string) =>
+    url.startsWith("http") ? url : `${cleanBaseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
+  const images = [
+    ...(service.heroImage ? [toAbs(service.heroImage)] : []),
+    ...(service.secondaryImage ? [toAbs(service.secondaryImage)] : []),
+  ];
   return {
     "@type": "Service",
     "@id": `${serviceUrl}#service`,
@@ -123,6 +129,7 @@ export function generateServiceSchema(
     "serviceType": service.name,
     "description": service.shortDescription,
     "url": serviceUrl,
+    ...(images.length > 0 ? { "image": images.length === 1 ? images[0] : images } : {}),
     "provider": { "@id": BUSINESS_ID },
     "areaServed": {
       "@type": "City",

@@ -17,9 +17,18 @@ export interface ServiceItem {
   pageBgColor: string; // Cor de fundo individual e exclusiva derivada da paleta
   heroImage: string; // Imagem real em alta resolução específica do serviço
   heroImageAlt: string;
+  heroImageWidth?: number;
+  heroImageHeight?: number;
+  heroImagePosition?: string; // Posicionamento responsivo opcional da imagem do banner
+  heroBgClass?: string; // Cor de fundo base opcional do banner (ex: mesma da Home)
   heroImageClass?: string; // Classes adicionais para ajuste de tom e nitidez da imagem
   heroGradientOverlay: string; // Gradiente exclusivo em tons de azul (#5289AD, #243C4C, #698696)
   heroAccentColor: string; // Tom de destaque do banner
+  secondaryImage?: string; // Imagem complementar opcional exibida no corpo do serviço
+  secondaryImageAlt?: string;
+  secondaryImageCaption?: string;
+  secondaryImageWidth?: number;
+  secondaryImageHeight?: number;
   seoKeywordsShortTail: string[];
   seoKeywordsLongTail: string[];
   seoSubtext: string; // Subtexto estratégico abaixo do H1 com cauda curta e longa
@@ -518,10 +527,19 @@ export const SERVICES_DATA: ServiceItem[] = [
     seoTitle: "Gesso e Drywall em São Pedro da Aldeia RJ | Rebaixamento e Sancas",
     seoDescription: "Gesseiro e drywall em São Pedro da Aldeia e Região dos Lagos. Rebaixamento de teto, divisórias em drywall, sancas e forros modernos.",
     pageBgColor: "#F4FCFB", // Branco Gelo da paleta oficial
-    heroImage: "https://images.unsplash.com/photo-1513467535987-0811be9b32b0?auto=format&fit=crop&w=1600&q=80",
-    heroImageAlt: "Instalação de forro de drywall e rebaixamento de gesso com iluminação embutida",
-    heroGradientOverlay: "bg-gradient-to-r from-[#192c3a] via-[#2c4e63]/95 sm:via-[#2c4e63]/85 lg:via-[#42718e]/65 to-transparent",
+    heroImage: "/assets/aistudio/construcao-e-reforma-servico-de-paredes-de-drywall-em-sao-pedro-da-aldeia-rj.jpg",
+    heroImageAlt: "Profissional executando montagem de parede de drywall com estrutura metálica galvanizada e isolamento em São Pedro da Aldeia RJ",
+    heroImageWidth: 1376,
+    heroImageHeight: 768,
+    heroImagePosition: "object-center sm:object-[62%_center] lg:object-center",
+    heroBgClass: "bg-[#061d3d]",
+    heroGradientOverlay: "bg-gradient-to-r from-[#061d3d] via-[#061d3d]/90 sm:via-[#061d3d]/80 lg:via-[#061d3d]/65 to-transparent",
     heroAccentColor: "#38bdf8",
+    secondaryImage: "/assets/aistudio/profissional-medindo-estrutura-de-forro-de-drywall-em-sao-pedro-da-aldeia-rj.jpg",
+    secondaryImageAlt: "Gesseiro medindo estrutura metálica de forro rebaixado em drywall em São Pedro da Aldeia RJ",
+    secondaryImageCaption: "Conferência e nivelamento da estrutura metálica para rebaixamento de forro em drywall.",
+    secondaryImageWidth: 740,
+    secondaryImageHeight: 493,
     seoKeywordsShortTail: [
       "Gesso São Pedro da Aldeia",
       "Drywall Região dos Lagos",

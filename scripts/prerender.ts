@@ -15,6 +15,7 @@ import path from "node:path";
 import { SERVICES_DATA } from "../src/data/services";
 import { CITIES_DATA } from "../src/data/cities";
 import { BUSINESS_DATA } from "../src/data/business";
+import { GALLERY_DATA } from "../src/data/gallery";
 import { MAIN_FAQS } from "../src/data/faq";
 import {
   SERVICE_LISTING_ANCHORS,
@@ -56,6 +57,7 @@ interface RouteConfig {
   getSchemas: () => Record<string, unknown>[];
   renderHtmlBody: () => string;
   preloadImageUrl?: string;
+  preloadImageType?: string;
 }
 
 const DIST_DIR = path.resolve(process.cwd(), "dist");
@@ -149,6 +151,41 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           </div>
         </section>
 
+        <section id="galeria-obras" class="py-12 sm:py-16 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+              <div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0a2540] tracking-tight">Qualidade em Cada Detalhe</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-xl">Confira registros de construções novas do zero, reformas residenciais e comerciais, telhados, pisos, porcelanatos e áreas de lazer executadas por nossa equipe em São Pedro da Aldeia e região.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-[#0284c7] text-white shadow-sm">Todas as Obras</span>
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-slate-100 text-slate-600">Construção do Zero</span>
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-slate-100 text-slate-600">Reformas Gerais</span>
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-slate-100 text-slate-600">Telhados &amp; Calhas</span>
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-slate-100 text-slate-600">Pisos &amp; Acabamento</span>
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-slate-100 text-slate-600">Gesso &amp; Drywall</span>
+                <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-slate-100 text-slate-600">Área Gourmet &amp; Lazer</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${GALLERY_DATA.map(item => `
+                <div class="rounded-2xl overflow-hidden shadow-sm bg-slate-100 border border-slate-200/80 flex flex-col" data-category="${item.category}">
+                  <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                    <img src="${item.imageUrl}" alt="${item.alt}" width="600" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-4 bg-white flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 class="text-base font-bold text-[#0a2540] mb-1">${item.title}</h3>
+                      <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${item.description}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
         <section class="my-10">
           <h2 class="text-2xl font-bold text-[#0a2540] mb-4">Perguntas Frequentes sobre Construção e Reformas</h2>
           <div class="space-y-3">
@@ -233,6 +270,13 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
     routes.push({
       path: `/servicos/${service.slug}/`,
       preloadImageUrl: service.heroImage,
+      preloadImageType: service.heroImage?.endsWith(".png")
+        ? "image/png"
+        : service.heroImage?.endsWith(".webp")
+          ? "image/webp"
+          : service.heroImage?.endsWith(".jpg") || service.heroImage?.endsWith(".jpeg")
+            ? "image/jpeg"
+            : undefined,
       getMeta: () => getServiceMetadata(service),
       getSchemas: () => [
         businessSchema,
@@ -251,11 +295,22 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <header class="mb-8">
             <h1 class="text-3xl sm:text-5xl font-black text-[#0a2540] leading-tight mb-4">${service.h1Title || service.name}</h1>
             <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl">${service.seoSubtext || service.fullDescription}</p>
+            ${service.heroImage ? `<img src="${service.heroImage}" alt="${service.heroImageAlt || `${service.name} em São Pedro da Aldeia RJ`}" width="${service.heroImageWidth || 1920}" height="${service.heroImageHeight || 1080}" loading="eager" decoding="async" fetchpriority="high" class="mt-6 w-full max-w-4xl h-auto rounded-2xl object-cover" />` : ""}
           </header>
 
           <section class="my-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
             <h2 class="text-2xl font-bold text-[#0a2540] mb-3">Como Funciona o Serviço de ${service.name}</h2>
-            <p class="text-slate-700 leading-relaxed mb-6">${service.fullDescription}</p>
+            ${service.secondaryImage ? `
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mb-6">
+                <p class="md:col-span-7 text-slate-700 leading-relaxed">${service.fullDescription}</p>
+                <figure class="md:col-span-5">
+                  <img src="${service.secondaryImage}" alt="${service.secondaryImageAlt || `${service.name} em São Pedro da Aldeia RJ`}" width="${service.secondaryImageWidth || 740}" height="${service.secondaryImageHeight || 493}" loading="lazy" decoding="async" class="w-full h-auto rounded-xl object-cover" />
+                  ${service.secondaryImageCaption ? `<figcaption class="mt-2 text-xs text-slate-500">${service.secondaryImageCaption}</figcaption>` : ""}
+                </figure>
+              </div>
+            ` : `
+              <p class="text-slate-700 leading-relaxed mb-6">${service.fullDescription}</p>
+            `}
             
             <h3 class="text-lg font-bold text-[#0a2540] mb-3">Etapas do Processo Executivo</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -564,7 +619,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
   return routes;
 }
 
-function applyHeadMeta(rawTemplate: string, meta: PageMetadata, schemaGraph: Record<string, unknown> | null, preloadImageUrl?: string): string {
+function applyHeadMeta(rawTemplate: string, meta: PageMetadata, schemaGraph: Record<string, unknown> | null, preloadImageUrl?: string, preloadImageType?: string): string {
   let html = rawTemplate;
 
   // 1. Atualiza <title>
@@ -593,7 +648,8 @@ function applyHeadMeta(rawTemplate: string, meta: PageMetadata, schemaGraph: Rec
 
   // 4. Preload da imagem LCP (quando aplicável)
   if (preloadImageUrl) {
-    html = html.replace("</head>", `    <link rel="preload" as="image" href="${preloadImageUrl}" fetchpriority="high" />\n  </head>`);
+    const typeAttr = preloadImageType ? ` type="${preloadImageType}"` : "";
+    html = html.replace("</head>", `    <link rel="preload" as="image" href="${preloadImageUrl}" fetchpriority="high"${typeAttr} />\n  </head>`);
   }
 
   // 5. Atualiza OpenGraph tags
@@ -614,6 +670,16 @@ function applyHeadMeta(rawTemplate: string, meta: PageMetadata, schemaGraph: Rec
       /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/is,
       `<meta property="og:image" content="${meta.ogImage}" />`
     );
+    const ogImgExtras: string[] = [];
+    if (meta.ogImageWidth) ogImgExtras.push(`    <meta property="og:image:width" content="${meta.ogImageWidth}" />`);
+    if (meta.ogImageHeight) ogImgExtras.push(`    <meta property="og:image:height" content="${meta.ogImageHeight}" />`);
+    if (meta.ogImageType) ogImgExtras.push(`    <meta property="og:image:type" content="${meta.ogImageType}" />`);
+    if (ogImgExtras.length > 0) {
+      html = html.replace(
+        `<meta property="og:image" content="${meta.ogImage}" />`,
+        `<meta property="og:image" content="${meta.ogImage}" />\n${ogImgExtras.join("\n")}`
+      );
+    }
   }
 
   // 6. Atualiza Twitter tags
@@ -659,7 +725,7 @@ export async function prerender() {
     const schemaGraph = toJsonLdGraph(route.getSchemas());
     const bodyContent = route.renderHtmlBody();
 
-    let html = applyHeadMeta(rawTemplate, meta, schemaGraph, route.preloadImageUrl);
+    let html = applyHeadMeta(rawTemplate, meta, schemaGraph, route.preloadImageUrl, route.preloadImageType);
     html = html.replace(/<div\s+id="root"><\/div>/is, `<div id="root">${bodyContent}</div>`);
 
     if (route.path === "/") {

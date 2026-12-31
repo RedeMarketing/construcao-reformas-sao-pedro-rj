@@ -18,6 +18,9 @@ export interface PageMetadata {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
   ogType?: "website" | "article";
   twitterTitle?: string;
   twitterDescription?: string;
@@ -101,13 +104,31 @@ export function getCitiesIndexMetadata(): PageMetadata {
 export function getServiceMetadata(service: ServiceItem): PageMetadata {
   const title = service.seoTitle || `${service.name} em São Pedro da Aldeia e Região | Construtor Legalizado`;
   const description = service.seoDescription || service.shortDescription;
+  const resolvedOgImage = service.heroImage
+    ? service.heroImage.startsWith("http")
+      ? service.heroImage
+      : `${SITE_URL.replace(/\/+$/, "")}${service.heroImage.startsWith("/") ? "" : "/"}${service.heroImage}`
+    : APP_CONFIG.defaultOgImage;
+  const resolvedOgImageType = resolvedOgImage.endsWith(".png")
+    ? "image/png"
+    : resolvedOgImage.endsWith(".webp")
+      ? "image/webp"
+      : resolvedOgImage.endsWith(".jpg") || resolvedOgImage.endsWith(".jpeg")
+        ? "image/jpeg"
+        : undefined;
   return {
     title,
     description,
     canonical: buildCanonicalUrl(`/servicos/${service.slug}`),
     ogTitle: title,
     ogDescription: description,
-    ogImage: service.heroImage || APP_CONFIG.defaultOgImage,
+    ogImage: resolvedOgImage,
+    ...(service.heroImageWidth ? { ogImageWidth: service.heroImageWidth } : {}),
+    ...(service.heroImageHeight ? { ogImageHeight: service.heroImageHeight } : {}),
+    ...(service.heroImageWidth && service.heroImageHeight && resolvedOgImageType
+      ? { ogImageType: resolvedOgImageType }
+      : {}),
+    twitterImage: resolvedOgImage,
   };
 }
 

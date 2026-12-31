@@ -73,7 +73,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
         title={meta.title}
         description={meta.description}
         path={`/servicos/${service.slug}`}
-        ogImage={service.heroImage || meta.ogImage}
+        ogImage={meta.ogImage}
         jsonLd={[businessSchema, serviceSchema, breadcrumbSchema]}
       />
 
@@ -89,19 +89,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
       {/* ========================================================================= */}
       <section 
         id="service-hero-banner"
-        className="relative text-white overflow-hidden py-12 sm:py-16 lg:py-20"
+        className={`relative text-white overflow-hidden py-12 sm:py-16 lg:py-20 ${service.heroBgClass || ""}`}
       >
         {/* Imagem de Fundo Real e Específica */}
         <div className="absolute inset-0 z-0">
           <img
             src={service.heroImage}
             alt={service.heroImageAlt || `${service.name} em São Pedro da Aldeia RJ`}
-            width={1920}
-            height={1080}
+            width={service.heroImageWidth || 1920}
+            height={service.heroImageHeight || 1080}
             loading="eager"
             fetchPriority="high"
-            decoding="sync"
-            className={`w-full h-full object-cover object-right sm:object-[75%_center] lg:object-center ${service.heroImageClass || ""}`}
+            decoding="async"
+            className={`w-full h-full object-cover ${service.heroImagePosition || "object-right sm:object-[75%_center] lg:object-center"} ${service.heroImageClass || ""}`}
             referrerPolicy="no-referrer"
           />
           {/* Gradiente de nuance azul exclusivo da página (varia sutilmente em cada serviço) */}
@@ -179,9 +179,35 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
               <h2 className="text-xl sm:text-3xl font-black text-[#0a2540] tracking-tight mb-4">
                 Como Funciona o Serviço de {service.name}
               </h2>
-              <p className="text-sm sm:text-lg text-slate-700 leading-relaxed">
-                {service.fullDescription}
-              </p>
+              {service.secondaryImage ? (
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
+                  <p className="sm:col-span-7 text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed">
+                    {service.fullDescription}
+                  </p>
+                  <figure className="sm:col-span-5">
+                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm bg-slate-100 aspect-[3/2]">
+                      <img
+                        src={service.secondaryImage}
+                        alt={service.secondaryImageAlt || `${service.name} em São Pedro da Aldeia RJ`}
+                        width={service.secondaryImageWidth || 740}
+                        height={service.secondaryImageHeight || 493}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
+                    {service.secondaryImageCaption && (
+                      <figcaption className="mt-2 text-xs text-slate-500 leading-snug text-center sm:text-left">
+                        {service.secondaryImageCaption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </div>
+              ) : (
+                <p className="text-sm sm:text-lg text-slate-700 leading-relaxed">
+                  {service.fullDescription}
+                </p>
+              )}
             </div>
 
             {/* Bloco: Etapas Executivas */}
