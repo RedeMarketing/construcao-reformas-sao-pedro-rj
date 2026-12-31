@@ -33,69 +33,69 @@ export const SERVICE_RELATED_ANCHORS: Record<string, string> = {
 };
 
 /**
- * 3 serviços complementares por página, priorizando:
- * telhados, hidráulica, elétrica, impermeabilização, gesso/drywall e pintura.
+ * 3 serviços complementares por página, com grafo balanceado:
+ * cada um dos 12 serviços envia 3 e recebe exatamente 3 links de relacionados.
  */
 export const RELATED_SERVICES_MAP: Record<string, [string, string, string]> = {
   "construcao-de-casas-e-obras-do-zero": [
-    "impermeabilizacao-de-lajes-e-fundacoes",
+    "alvenaria-estrutural-muros-e-reboco",
     "reformas-de-telhados-e-coberturas",
     "instalacoes-eletricas-e-iluminacao",
   ],
   "reformas-residenciais-e-comerciais": [
     "gesso-e-drywall",
-    "pintura-profissional-e-efeitos-decorativos",
-    "instalacoes-hidraulicas-e-esgoto",
+    "pedreiro-e-mao-de-obra-qualificada",
+    "assentamento-de-pisos-e-porcelanatos",
   ],
   "pedreiro-e-mao-de-obra-qualificada": [
+    "alvenaria-estrutural-muros-e-reboco",
+    "construcao-de-casas-e-obras-do-zero",
     "impermeabilizacao-de-lajes-e-fundacoes",
-    "instalacoes-hidraulicas-e-esgoto",
-    "reformas-de-telhados-e-coberturas",
   ],
   "alvenaria-estrutural-muros-e-reboco": [
     "impermeabilizacao-de-lajes-e-fundacoes",
-    "pintura-profissional-e-efeitos-decorativos",
-    "instalacoes-eletricas-e-iluminacao",
+    "pedreiro-e-mao-de-obra-qualificada",
+    "construcao-de-casas-e-obras-do-zero",
   ],
   "reformas-de-telhados-e-coberturas": [
     "impermeabilizacao-de-lajes-e-fundacoes",
-    "gesso-e-drywall",
+    "instalacoes-hidraulicas-e-esgoto",
     "pintura-profissional-e-efeitos-decorativos",
   ],
   "instalacoes-hidraulicas-e-esgoto": [
-    "impermeabilizacao-de-lajes-e-fundacoes",
-    "instalacoes-eletricas-e-iluminacao",
-    "gesso-e-drywall",
+    "assentamento-de-pisos-e-porcelanatos",
+    "construcao-e-reforma-de-piscinas-e-gourmet",
+    "reformas-residenciais-e-comerciais",
   ],
   "instalacoes-eletricas-e-iluminacao": [
     "gesso-e-drywall",
-    "pintura-profissional-e-efeitos-decorativos",
-    "instalacoes-hidraulicas-e-esgoto",
+    "reformas-residenciais-e-comerciais",
+    "construcao-e-reforma-de-piscinas-e-gourmet",
   ],
   "impermeabilizacao-de-lajes-e-fundacoes": [
     "reformas-de-telhados-e-coberturas",
-    "pintura-profissional-e-efeitos-decorativos",
-    "instalacoes-hidraulicas-e-esgoto",
+    "construcao-e-reforma-de-piscinas-e-gourmet",
+    "alvenaria-estrutural-muros-e-reboco",
   ],
   "gesso-e-drywall": [
     "instalacoes-eletricas-e-iluminacao",
     "pintura-profissional-e-efeitos-decorativos",
-    "reformas-de-telhados-e-coberturas",
+    "reformas-residenciais-e-comerciais",
   ],
   "assentamento-de-pisos-e-porcelanatos": [
-    "impermeabilizacao-de-lajes-e-fundacoes",
     "instalacoes-hidraulicas-e-esgoto",
+    "pedreiro-e-mao-de-obra-qualificada",
     "pintura-profissional-e-efeitos-decorativos",
   ],
   "pintura-profissional-e-efeitos-decorativos": [
     "gesso-e-drywall",
-    "impermeabilizacao-de-lajes-e-fundacoes",
+    "assentamento-de-pisos-e-porcelanatos",
     "reformas-de-telhados-e-coberturas",
   ],
   "construcao-e-reforma-de-piscinas-e-gourmet": [
-    "impermeabilizacao-de-lajes-e-fundacoes",
     "instalacoes-hidraulicas-e-esgoto",
     "instalacoes-eletricas-e-iluminacao",
+    "construcao-de-casas-e-obras-do-zero",
   ],
 };
 

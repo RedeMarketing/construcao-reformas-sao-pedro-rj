@@ -59,6 +59,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         onNavigateToServices={() => onNavigate("/servicos")}
         onNavigateToCalculator={() => onNavigate("/calculadora-de-construcao-e-reforma")}
         onSelectService={(slug) => onNavigate(`/servicos/${slug}`)}
+        onNavigate={onNavigate}
       />
 
       {/* 5. Calculadora e Simulador de Obra e Reforma */}
@@ -73,7 +74,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       />
 
       {/* 7. Galeria de Fotos e Obras Recentes */}
-      <GallerySection />
+      <GallerySection onNavigate={onNavigate} />
 
       {/* 8. Perguntas Frequentes (FAQ) */}
       <FAQSection onNavigate={onNavigate} />

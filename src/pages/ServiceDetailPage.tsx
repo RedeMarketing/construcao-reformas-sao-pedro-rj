@@ -277,7 +277,16 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
                   <h3 className="text-base font-bold text-[#0a2540]">
                     Diferenciais Técnicos
                   </h3>
-                  <p className="text-xs text-slate-500">Mais de 35 anos de tradição</p>
+                  <a
+                    href="/sobre/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/sobre/");
+                    }}
+                    className="text-xs text-[#0284c7] font-semibold hover:underline"
+                  >
+                    Mais de 35 anos de tradição
+                  </a>
                 </div>
               </div>
 
@@ -373,6 +382,32 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
               </span>
             </a>
           </div>
+
+          <p className="text-center text-sm text-slate-600">
+            Quer planejar prazo e equipe antes da visita? Use a{" "}
+            <a
+              href="/calculadora-de-construcao-e-reforma/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/calculadora-de-construcao-e-reforma/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              calculadora de obra e reforma
+            </a>{" "}
+            ou solicite seu orçamento pela{" "}
+            <a
+              href="/contato/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contato/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              página de contato e orçamento
+            </a>
+            .
+          </p>
         </div>
       </section>
 

@@ -204,6 +204,49 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
               ))}
             </div>
 
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold">
+              {(() => {
+                const currentPath =
+                  typeof window === "undefined"
+                    ? ""
+                    : window.location.pathname.endsWith("/")
+                      ? window.location.pathname
+                      : `${window.location.pathname}/`;
+                return (
+                  <>
+                    {currentPath !== "/calculadora-de-construcao-e-reforma/" && (
+                      <a
+                        href="/calculadora-de-construcao-e-reforma/"
+                        onClick={(e) => {
+                          if (onNavigate) {
+                            e.preventDefault();
+                            onNavigate("/calculadora-de-construcao-e-reforma/");
+                          }
+                        }}
+                        className="text-[#0284c7] hover:underline"
+                      >
+                        Calcular estimativa da obra →
+                      </a>
+                    )}
+                    {currentPath !== "/contato/" && (
+                      <a
+                        href="/contato/"
+                        onClick={(e) => {
+                          if (onNavigate) {
+                            e.preventDefault();
+                            onNavigate("/contato/");
+                          }
+                        }}
+                        className="text-[#0a2540] hover:text-[#0284c7] hover:underline"
+                      >
+                        Falar com a equipe e solicitar orçamento →
+                      </a>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
+
           </div>
 
           {/* Right Column: Dark Navy Form Card */}

@@ -50,7 +50,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             Fale com Nosso Construtor
           </h1>
           <p className="text-base sm:text-lg text-slate-600">
-            Estamos prontos para atender seu projeto residencial ou comercial em São Pedro da Aldeia e em toda a Região dos Lagos. Conheça também{" "}
+            Estamos prontos para atender seu projeto residencial ou comercial em{" "}
+            <a
+              href="/sao-pedro-da-aldeia/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/sao-pedro-da-aldeia/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              São Pedro da Aldeia
+            </a>{" "}
+            e em toda a Região dos Lagos. Conheça também{" "}
             <a
               href="/sobre/"
               onClick={(e) => {
@@ -62,6 +73,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               nossa trajetória de mais de 35 anos
             </a>
             .
+          </p>
+          <p className="text-xs sm:text-sm text-slate-500 mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <a href="/servicos/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              Ver serviços de construção e reformas
+            </a>
+            <span aria-hidden="true">•</span>
+            <a href="/cidades/" onClick={(e) => { e.preventDefault(); onNavigate("/cidades/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              Ver cidades atendidas na Região dos Lagos
+            </a>
+            <span aria-hidden="true">•</span>
+            <a href="/calculadora-de-construcao-e-reforma/" onClick={(e) => { e.preventDefault(); onNavigate("/calculadora-de-construcao-e-reforma/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              Calcular estimativa da obra
+            </a>
           </p>
         </div>
 

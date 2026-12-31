@@ -73,7 +73,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
             <h3 className="text-lg font-bold text-[#0a2540] mb-2">Mão de Obra Qualificada e Própria</h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Mestre de obras e equipes com maestria em alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica com coordenação unificada.
+              Mestre de obras e equipes com maestria em{" "}
+              <a href="/servicos/alvenaria-estrutural-muros-e-reboco/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/alvenaria-estrutural-muros-e-reboco/"); }} className="text-[#0284c7] font-semibold hover:underline">alvenaria</a>,{" "}
+              <a href="/servicos/reformas-de-telhados-e-coberturas/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/reformas-de-telhados-e-coberturas/"); }} className="text-[#0284c7] font-semibold hover:underline">telhado</a>,{" "}
+              <a href="/servicos/impermeabilizacao-de-lajes-e-fundacoes/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/impermeabilizacao-de-lajes-e-fundacoes/"); }} className="text-[#0284c7] font-semibold hover:underline">impermeabilização</a>,{" "}
+              <a href="/servicos/gesso-e-drywall/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/gesso-e-drywall/"); }} className="text-[#0284c7] font-semibold hover:underline">gesso e drywall</a>,{" "}
+              <a href="/servicos/construcao-e-reforma-de-piscinas-e-gourmet/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/construcao-e-reforma-de-piscinas-e-gourmet/"); }} className="text-[#0284c7] font-semibold hover:underline">piscina</a>, muro,{" "}
+              <a href="/servicos/pintura-profissional-e-efeitos-decorativos/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/pintura-profissional-e-efeitos-decorativos/"); }} className="text-[#0284c7] font-semibold hover:underline">pintura</a>,{" "}
+              <a href="/servicos/instalacoes-eletricas-e-iluminacao/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/instalacoes-eletricas-e-iluminacao/"); }} className="text-[#0284c7] font-semibold hover:underline">elétrica</a> e{" "}
+              <a href="/servicos/instalacoes-hidraulicas-e-esgoto/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/instalacoes-hidraulicas-e-esgoto/"); }} className="text-[#0284c7] font-semibold hover:underline">hidráulica</a>{" "}
+              com coordenação unificada.
             </p>
           </div>
 
@@ -97,10 +106,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Engenharia Aplicada, Orçamento Reforma Transparente e Segurança
           </h3>
           <p>
-            Construir ou reformar na Região dos Lagos exige cuidados especiais que profissionais sem experiência ignoram: fundações dimensionadas para o solo arenoso ou argiloso, proteção rigorosa contra maresia em ferragens e tubulações, e telhados com amarração segura para ventos fortes característicos da laguna de Araruama.
+            Construir ou reformar na{" "}
+            <a href="/cidades/" onClick={(e) => { e.preventDefault(); onNavigate("/cidades/"); }} className="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>{" "}
+            exige cuidados especiais que profissionais sem experiência ignoram: fundações dimensionadas para o solo arenoso ou argiloso, proteção rigorosa contra maresia em ferragens e tubulações, e telhados com amarração segura para ventos fortes característicos da laguna de Araruama.
           </p>
           <p>
-            Com mais de 35 anos de atuação ininterrupta, dominamos cada etapa do processo de construção, desde o orçamento rápido inicial até a entrega das chaves, garantindo compra transparente de insumos diretamente com fornecedores parceiros locais e entrega com acabamento impecável. Para agendar uma visita técnica, acesse nossa{" "}
+            Com mais de 35 anos de atuação ininterrupta em{" "}
+            <a href="/sao-pedro-da-aldeia/" onClick={(e) => { e.preventDefault(); onNavigate("/sao-pedro-da-aldeia/"); }} className="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a>,
+            dominamos cada etapa do processo de construção, desde a estimativa inicial na{" "}
+            <a href="/calculadora-de-construcao-e-reforma/" onClick={(e) => { e.preventDefault(); onNavigate("/calculadora-de-construcao-e-reforma/"); }} className="text-[#0284c7] font-semibold hover:underline">calculadora de obra e reforma</a>{" "}
+            até a entrega das chaves, garantindo compra transparente de insumos diretamente com fornecedores parceiros locais e entrega com acabamento impecável. Para agendar uma visita técnica, acesse nossa{" "}
             <a
               href="/contato/"
               onClick={(e) => {
@@ -109,7 +124,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               }}
               className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
             >
-              página de contato
+              página de contato e orçamento
             </a>
             .
           </p>

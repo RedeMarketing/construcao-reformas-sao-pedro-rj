@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { 
   ChevronRight, 
   ChevronLeft, 
@@ -21,6 +21,7 @@ interface BenefitsSectionProps {
   onNavigateToServices?: () => void;
   onNavigateToCalculator?: () => void;
   onSelectService?: (slug: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 interface ServicePhotoContext {
@@ -31,6 +32,7 @@ interface ServicePhotoContext {
   alt: string;
   serviceSlug: string;
   serviceName: string;
+  modalAnchor: string;
   headline: string;
   contextDescription: string;
   keyFeatures: string[];
@@ -44,8 +46,9 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     category: "Obras do Zero",
     imageUrl: "/images/Fundação e alvenaria, Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ. (2).jpg",
     alt: "Fundação e alvenaria, Construção Civil e reformas em São Pedro da Aldeia e cidades vizinhas na Região dos Lagos RJ.",
-    serviceSlug: "construcao-de-casas-e-obras-do-zero",
-    serviceName: "Construção de Casas e Obras do Zero",
+    serviceSlug: "alvenaria-estrutural-muros-e-reboco",
+    serviceName: "Alvenaria Estrutural, Muros e Reboco",
+    modalAnchor: "Ver alvenaria estrutural, muros e reboco",
     headline: "Fundações Sólidas e Alvenaria com Proteção Contra Maresia",
     contextDescription:
       "A fundação é a alma de qualquer construção segura. Em São Pedro da Aldeia e região litorânea, executamos sapatas, estacas e vigas baldrames com impermeabilização dupla e recobrimento reforçado de concreto, blindando a estrutura contra o salitre e a umidade do solo.",
@@ -70,6 +73,7 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     alt: "Telhados, Vigamentos e Calhas em São Pedro da Aldeia rj e Regiao dos Lagos",
     serviceSlug: "reformas-de-telhados-e-coberturas",
     serviceName: "Reformas de Telhados e Coberturas",
+    modalAnchor: "Ver reformas de telhados e coberturas",
     headline: "Estruturas de Madeira Tratada e Manta Térmica Impermeável",
     contextDescription:
       "Construção e reforma completa de telhados coloniais, embutidos e termoacústicos. Empregamos madeiramento de lei tratado contra cupins e fungos, manta térmica de dupla face que reduz a temperatura interna em até 8°C e calhas galvanizadas com rufos vedados.",
@@ -94,6 +98,7 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     alt: "Acabamentos Finos Assentamento de Porcelanatos e Pisos Nivelamento a Laser e Alinhamento Milimétrico colocação de pisos e porcelanatos em São Pedro da Aldeia Rj e regiao dos lagos",
     serviceSlug: "assentamento-de-pisos-e-porcelanatos",
     serviceName: "Assentamento de Pisos e Porcelanatos",
+    modalAnchor: "Ver assentamento de pisos e porcelanatos",
     headline: "Nivelamento a Laser e Alinhamento Milimétrico",
     contextDescription:
       "A colocação de pisos e porcelanatos exige precisão de mestre. Realizamos o nivelamento a laser do contrapiso, aplicação da argamassa correta para grandes formatos (AC-III) e uso de niveladores de tração para juntas perfeitas e sem dentes.",
@@ -118,6 +123,7 @@ const WORK_PHOTOS: ServicePhotoContext[] = [
     alt: "Instalação de quadros de distribuição com disjuntores termomagnéticos e DR em São Pedro da Aldeia RJ",
     serviceSlug: "instalacoes-eletricas-e-iluminacao",
     serviceName: "Instalações Elétricas e Iluminação",
+    modalAnchor: "Ver instalações elétricas e iluminação",
     headline: "Sistemas Dimensionados Conforme Normas ABNT NBR 5410",
     contextDescription:
       "A segurança oculta da sua casa. Instalamos quadros de distribuição com disjuntores termomagnéticos e DR para proteção total contra choques elétricos, além de fiação antichama e iluminação técnica em LED.",
@@ -140,10 +146,38 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
   onNavigateToServices,
   onNavigateToCalculator,
   onSelectService,
+  onNavigate,
 }) => {
   const [selectedServicePhoto, setSelectedServicePhoto] = useState<ServicePhotoContext | null>(null);
   const [isBenefitsModalOpen, setIsBenefitsModalOpen] = useState<boolean>(false);
   const [carouselIndex, setCarouselIndex] = useState<number>(0);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!selectedServicePhoto && !isBenefitsModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setSelectedServicePhoto(null);
+        setIsBenefitsModalOpen(false);
+        requestAnimationFrame(() => {
+          lastTriggerRef.current?.focus();
+        });
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedServicePhoto, isBenefitsModalOpen]);
+
+  const closeServiceModal = () => {
+    setSelectedServicePhoto(null);
+    requestAnimationFrame(() => lastTriggerRef.current?.focus());
+  };
+
+  const closeBenefitsModal = () => {
+    setIsBenefitsModalOpen(false);
+    requestAnimationFrame(() => lastTriggerRef.current?.focus());
+  };
 
   const nextSlide = () => {
     setCarouselIndex((prev) => (prev + 1) % WORK_PHOTOS.length);
@@ -153,14 +187,23 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
     setCarouselIndex((prev) => (prev - 1 + WORK_PHOTOS.length) % WORK_PHOTOS.length);
   };
 
-  const handleOpenBenefitsModal = () => {
+  const handleOpenBenefitsModal = (trigger?: HTMLElement | null) => {
+    if (trigger) lastTriggerRef.current = trigger;
     trackEvent("benefits_modal_opened", { source: "benefits_banner" });
     setIsBenefitsModalOpen(true);
   };
 
-  const handleOpenPhotoContext = (photo: ServicePhotoContext) => {
+  const handleOpenPhotoContext = (photo: ServicePhotoContext, trigger?: HTMLElement | null) => {
+    if (trigger) lastTriggerRef.current = trigger;
     trackEvent("service_photo_clicked", { photo_id: photo.id, service: photo.serviceName });
     setSelectedServicePhoto(photo);
+  };
+
+  const handleInternalLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path);
+    }
   };
 
   const handleWhatsAppForService = (serviceName: string) => {
@@ -213,15 +256,24 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                 e Construtor Legalizado
               </h2>
               <p className="text-sm sm:text-[15px] text-slate-100/95 leading-relaxed mb-6 font-normal max-w-md">
-                Contratar uma empresa experiente na Região dos Lagos garante total domínio sobre o processo de construção, segurança jurídica com contrato formal, cumprimento fiel de prazos e acabamento de alto padrão.
+                Contratar uma{" "}
+                <a
+                  href="/sobre/"
+                  onClick={(e) => handleInternalLink(e, "/sobre/")}
+                  className="text-sky-200 underline decoration-sky-400/50 underline-offset-2 hover:text-white"
+                >
+                  empresa experiente
+                </a>{" "}
+                na Região dos Lagos garante total domínio sobre o processo de construção, segurança jurídica com contrato formal, cumprimento fiel de prazos e acabamento de alto padrão.
               </p>
               <div>
                 <button
-                  onClick={handleOpenBenefitsModal}
+                  type="button"
+                  onClick={(e) => handleOpenBenefitsModal(e.currentTarget)}
                   id="benefits-saiba-mais-btn"
-                  className="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white text-sm sm:text-base font-bold px-6 py-3.5 rounded-full transition-all duration-200 active:scale-95 shadow-lg shadow-sky-950/40 cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white text-sm sm:text-base font-bold px-6 py-3.5 rounded-full transition-all duration-200 active:scale-95 shadow-lg shadow-sky-950/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
                 >
-                  <span>Saiba Mais Sobre os Benefícios</span>
+                  <span>Conheça os Benefícios do Construtor Legalizado</span>
                   <ChevronRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
               </div>
@@ -329,13 +381,22 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                 Qualidade em Cada Detalhe da Reforma de Casa ou Obra Nova
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
-                Confira alguns dos nossos projetos executados e veja por que somos a empresa de construção civil e reformas em São Pedro da Aldeia de maior prestígio e confiança técnica na Região dos Lagos.
+                Confira alguns dos nossos projetos executados e veja por que somos a empresa de construção civil e reformas em{" "}
+                <a
+                  href="/sao-pedro-da-aldeia/"
+                  onClick={(e) => handleInternalLink(e, "/sao-pedro-da-aldeia/")}
+                  className="text-[#0284c7] font-semibold hover:underline"
+                >
+                  São Pedro da Aldeia
+                </a>{" "}
+                de maior prestígio e confiança técnica na Região dos Lagos.
               </p>
               <div>
                 <button
+                  type="button"
                   onClick={handleScrollToGallery}
                   id="benefits-ver-mais-fotos-btn"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0284c7] border-2 border-[#0284c7] text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition-all duration-200 active:scale-95 cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0284c7] border-2 border-[#0284c7] text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition-all duration-200 active:scale-95 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                 >
                   <span>Ver Mais Fotos</span>
                   <ChevronRight className="w-4 h-4 stroke-[2.5]" />
@@ -351,39 +412,40 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                 {WORK_PHOTOS.map((photo) => (
                   <div
                     key={photo.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Ver detalhes de ${photo.title}`}
-                    onClick={() => handleOpenPhotoContext(photo)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleOpenPhotoContext(photo);
-                      }
-                    }}
-                    className="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 bg-slate-100 cursor-pointer"
-                    title={`Clique para abrir os detalhes de: ${photo.title}`}
+                    className="group relative rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 bg-white flex flex-col"
                   >
-                    <img
-                      src={photo.imageUrl}
-                      alt={photo.alt}
-                      width={600}
-                      height={450}
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3 text-white">
-                      <span className="text-[10px] uppercase font-bold text-[#38bdf8] tracking-wider">
+                    <button
+                      type="button"
+                      aria-label={`Ampliar foto e informações: ${photo.title}`}
+                      onClick={(e) => handleOpenPhotoContext(photo, e.currentTarget)}
+                      className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden cursor-pointer block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284c7]"
+                    >
+                      <img
+                        src={photo.imageUrl}
+                        alt={photo.alt}
+                        width={600}
+                        height={450}
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    </button>
+                    <div className="p-2.5 flex-1 flex flex-col justify-between">
+                      <span className="text-[10px] uppercase font-bold text-[#0284c7] tracking-wider block">
                         {photo.category}
                       </span>
-                      <p className="text-xs font-bold leading-tight line-clamp-2">
+                      <a
+                        href={`/servicos/${photo.serviceSlug}/`}
+                        onClick={(e) => {
+                          if (onSelectService) {
+                            e.preventDefault();
+                            onSelectService(photo.serviceSlug);
+                          }
+                        }}
+                        className="text-xs font-bold text-[#0a2540] hover:text-[#0284c7] leading-tight line-clamp-2 mt-0.5 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
+                      >
                         {photo.title}
-                      </p>
-                      <span className="text-[11px] text-sky-200 mt-1 flex items-center gap-1">
-                        <span>Ver detalhes do serviço</span>
-                        <ChevronRight className="w-3 h-3" />
-                      </span>
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -391,19 +453,12 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
 
               {/* Modo Carrossel Mobile */}
               <div className="md:hidden relative">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-md">
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Ver detalhes de ${WORK_PHOTOS[carouselIndex].title}`}
-                    onClick={() => handleOpenPhotoContext(WORK_PHOTOS[carouselIndex])}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleOpenPhotoContext(WORK_PHOTOS[carouselIndex]);
-                      }
-                    }}
-                    className="relative aspect-[4/3] w-full bg-slate-100 cursor-pointer"
+                <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-md bg-white">
+                  <button
+                    type="button"
+                    aria-label={`Ampliar foto e informações: ${WORK_PHOTOS[carouselIndex].title}`}
+                    onClick={(e) => handleOpenPhotoContext(WORK_PHOTOS[carouselIndex], e.currentTarget)}
+                    className="relative aspect-[4/3] w-full bg-slate-100 cursor-pointer block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284c7]"
                   >
                     <img
                       src={WORK_PHOTOS[carouselIndex].imageUrl}
@@ -414,18 +469,25 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 text-white">
-                      <span className="text-[10px] uppercase font-extrabold text-[#38bdf8] tracking-wider">
-                        {WORK_PHOTOS[carouselIndex].category}
-                      </span>
-                      <h4 className="text-sm font-bold text-white leading-snug">
+                  </button>
+                  <div className="p-3.5 bg-white">
+                    <span className="text-[10px] uppercase font-extrabold text-[#0284c7] tracking-wider block">
+                      {WORK_PHOTOS[carouselIndex].category}
+                    </span>
+                    <h4 className="text-sm font-bold text-[#0a2540] leading-snug mt-0.5">
+                      <a
+                        href={`/servicos/${WORK_PHOTOS[carouselIndex].serviceSlug}/`}
+                        onClick={(e) => {
+                          if (onSelectService) {
+                            e.preventDefault();
+                            onSelectService(WORK_PHOTOS[carouselIndex].serviceSlug);
+                          }
+                        }}
+                        className="hover:text-[#0284c7] hover:underline"
+                      >
                         {WORK_PHOTOS[carouselIndex].title}
-                      </h4>
-                      <p className="text-[11px] text-slate-200 mt-1 flex items-center gap-1 font-medium">
-                        <span>Toque para ver o contexto deste serviço</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </p>
-                    </div>
+                      </a>
+                    </h4>
                   </div>
                 </div>
 
@@ -475,15 +537,16 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/80 flex items-start sm:items-center justify-center p-3 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
-          onClick={() => setSelectedServicePhoto(null)}
+          onClick={closeServiceModal}
         >
           <div
             className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-800 my-4 sm:my-8 max-h-[92dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => setSelectedServicePhoto(null)}
-              className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-black/50 hover:bg-black/80 text-white transition-colors cursor-pointer"
+              type="button"
+              onClick={closeServiceModal}
+              className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-black/50 hover:bg-black/80 text-white transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Fechar janela"
             >
               <X className="w-5 h-5" />
@@ -550,10 +613,11 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-slate-100">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-4 border-t border-slate-100">
                 <button
+                  type="button"
                   onClick={() => handleWhatsAppForService(selectedServicePhoto.serviceName)}
-                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-md transition-all active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-md transition-all active:scale-95 cursor-pointer min-h-[44px]"
                 >
                   <span>Solicitar Orçamento deste Serviço</span>
                   <ChevronRight className="w-4 h-4" />
@@ -568,10 +632,10 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                       onSelectService(selectedServicePhoto.serviceSlug);
                     }
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-3.5 rounded-full font-bold text-sm shadow-md transition-all cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white px-5 py-3.5 rounded-full font-bold text-sm shadow-md transition-all cursor-pointer min-h-[44px]"
                 >
-                  <span>Página Deste Serviço</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{selectedServicePhoto.modalAnchor}</span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
                 </a>
 
                 {onNavigateToServices && (
@@ -582,10 +646,10 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
                       setSelectedServicePhoto(null);
                       onNavigateToServices();
                     }}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-3.5 rounded-full font-bold text-sm transition-all cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-3.5 rounded-full font-bold text-sm transition-all cursor-pointer min-h-[44px]"
                   >
-                    <span>Ver Todos os Serviços</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Ver todos os serviços de construção e reformas</span>
+                    <ArrowRight className="w-4 h-4 flex-shrink-0" />
                   </a>
                 )}
               </div>
@@ -601,7 +665,7 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/80 flex items-start sm:items-center justify-center p-3 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
-          onClick={() => setIsBenefitsModalOpen(false)}
+          onClick={closeBenefitsModal}
         >
           <div
             className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-800 my-4 sm:my-8"
@@ -609,8 +673,9 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
           >
             <div className="bg-[#061d3d] p-6 sm:p-8 text-white relative">
               <button
-                onClick={() => setIsBenefitsModalOpen(false)}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                type="button"
+                onClick={closeBenefitsModal}
+                className="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="Fechar janela"
               >
                 <X className="w-5 h-5" />

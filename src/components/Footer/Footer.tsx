@@ -134,7 +134,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => handleLinkClick("/servicos/", e)}
                   className="text-xs font-bold text-[#38bdf8] hover:underline cursor-pointer inline-block"
                 >
-                  Ver todos os serviços →
+                  Ver todos os serviços de construção →
                 </a>
               </li>
             </ul>
@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => handleLinkClick("/cidades/", e)}
                   className="text-xs font-bold text-[#38bdf8] hover:underline cursor-pointer inline-block"
                 >
-                  Ver cidades atendidas na região →
+                  Ver cidades atendidas na Região dos Lagos →
                 </a>
               </li>
             </ul>
@@ -226,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => handleLinkClick("/contato/", e)}
                   className="text-slate-400 hover:text-white transition-colors cursor-pointer block"
                 >
-                  Fale Conosco
+                  Contato e orçamento
                 </a>
               </li>
             </ul>

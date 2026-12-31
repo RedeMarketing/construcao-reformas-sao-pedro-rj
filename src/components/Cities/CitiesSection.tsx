@@ -58,7 +58,7 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
               {primaryCity.neighborhoods.map((bairro, idx) => (
                 <span
                   key={idx}
-                  className="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1 rounded-lg hover:bg-sky-50 hover:text-[#0284c7] transition-colors"
+                  className="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1 rounded-lg"
                 >
                   {bairro}
                 </span>
@@ -124,7 +124,7 @@ export const CitiesSection: React.FC<CitiesSectionProps> = ({ onSelectCity }) =>
               }}
               className="inline-flex items-center gap-2 text-sm font-bold text-[#0284c7] hover:underline cursor-pointer"
             >
-              <span>Todas as cidades atendidas na Região dos Lagos</span>
+              <span>Ver cidades atendidas na Região dos Lagos</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0" />
             </a>
           </div>

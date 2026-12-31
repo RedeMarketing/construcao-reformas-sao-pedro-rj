@@ -12,6 +12,12 @@ export interface GalleryItem {
   alt: string;
   width?: number;
   height?: number;
+  serviceSlug: string;
+  serviceAnchor: string;
+  secondaryService?: {
+    slug: string;
+    anchor: string;
+  };
 }
 
 export const GALLERY_DATA: GalleryItem[] = [
@@ -23,7 +29,13 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageUrl: "/assets/aistudio/construcao-residencial-alvenaria-estrutural-sao-pedro-da-aldeia-rj.jpg",
     alt: "Construção residencial em alvenaria de blocos de concreto com pilares armados e trabalhadores em São Pedro da Aldeia RJ",
     width: 1376,
-    height: 768
+    height: 768,
+    serviceSlug: "alvenaria-estrutural-muros-e-reboco",
+    serviceAnchor: "Ver alvenaria estrutural, muros e reboco",
+    secondaryService: {
+      slug: "construcao-de-casas-e-obras-do-zero",
+      anchor: "Construção de casas e obras do zero"
+    }
   },
   {
     id: "reforma-geral-cobertura-telhado",
@@ -33,7 +45,9 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageUrl: "/assets/aistudio/reforma-estrutural-telhado-calhas-sao-pedro-da-aldeia-rj.jpg",
     alt: "Estrutura metálica de vigamento de cobertura instalada sobre paredes de blocos cerâmicos em obra residencial em São Pedro da Aldeia RJ",
     width: 1024,
-    height: 768
+    height: 768,
+    serviceSlug: "reformas-de-telhados-e-coberturas",
+    serviceAnchor: "Ver reformas de telhados e coberturas"
   },
   {
     id: "assentamento-porcelanato-sala",
@@ -43,7 +57,9 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageUrl: "/assets/aistudio/assentamento-porcelanato-polido-retificado-sao-pedro-da-aldeia-rj.jpg",
     alt: "Dois profissionais assentando peças de porcelanato bege de grande formato com niveladores, martelo de borracha e desempenadeira dentada",
     width: 896,
-    height: 672
+    height: 672,
+    serviceSlug: "assentamento-de-pisos-e-porcelanatos",
+    serviceAnchor: "Ver assentamento de pisos e porcelanatos"
   },
   {
     id: "area-gourmet-churrasqueira-pergolado",
@@ -51,7 +67,9 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "lazer",
     description: "Execução especializada de piscinas, áreas gourmet integradas, churrasqueiras em alvenaria e pergolados com acabamento de alto padrão em São Pedro da Aldeia e região.",
     imageUrl: "/images/construção de Area gourmet-piscina-pergolado.jpg",
-    alt: "Construção de Piscinas e Áreas Gourmet com Churrasqueira e Pergolado em São Pedro da Aldeia"
+    alt: "Construção de Piscinas e Áreas Gourmet com Churrasqueira e Pergolado em São Pedro da Aldeia",
+    serviceSlug: "construcao-e-reforma-de-piscinas-e-gourmet",
+    serviceAnchor: "Ver piscinas e áreas gourmet"
   },
   {
     id: "reforma-ampliacao-fachada",
@@ -59,7 +77,13 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "reforma",
     description: "Revitalização completa de fachada com revestimento 3D, nova rede elétrica, pintura emborrachada e iluminação LED embutida.",
     imageUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80",
-    alt: "Reforma de fachada e ampliação predial com construtor legalizado"
+    alt: "Reforma de fachada e ampliação predial com construtor legalizado",
+    serviceSlug: "reformas-residenciais-e-comerciais",
+    serviceAnchor: "Ver reformas residenciais e comerciais",
+    secondaryService: {
+      slug: "pintura-profissional-e-efeitos-decorativos",
+      anchor: "Pintura profissional e texturas"
+    }
   },
   {
     id: "muros-concreto-impermeabilizacao",
@@ -67,7 +91,13 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "construcao",
     description: "Construção de muros de contenção e fechamento com brocas armadas, cintamento e impermeabilização contra umidade litorânea.",
     imageUrl: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
-    alt: "Construção de alvenaria e muros reforçados com ferragem protegida contra maresia"
+    alt: "Construção de alvenaria e muros reforçados com ferragem protegida contra maresia",
+    serviceSlug: "alvenaria-estrutural-muros-e-reboco",
+    serviceAnchor: "Ver muros, alvenaria e reboco",
+    secondaryService: {
+      slug: "impermeabilizacao-de-lajes-e-fundacoes",
+      anchor: "Impermeabilização de lajes e fundações"
+    }
   },
   {
     id: "forro-drywall-estrutura-metalica",
@@ -75,6 +105,8 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "gesso",
     description: "Medição, nivelamento e montagem de estrutura metálica galvanizada para forro rebaixado em drywall e iluminação embutida em São Pedro da Aldeia RJ.",
     imageUrl: "/assets/aistudio/profissional-medindo-estrutura-de-forro-de-drywall-em-sao-pedro-da-aldeia-rj.jpg",
-    alt: "Gesseiro medindo estrutura metálica de forro rebaixado em drywall em São Pedro da Aldeia RJ"
+    alt: "Gesseiro medindo estrutura metálica de forro rebaixado em drywall em São Pedro da Aldeia RJ",
+    serviceSlug: "gesso-e-drywall",
+    serviceAnchor: "Ver gesso, drywall e rebaixamento"
   }
 ];

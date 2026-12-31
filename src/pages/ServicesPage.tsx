@@ -79,26 +79,58 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             Soluções Completas para Construção Residencial Região dos Lagos e Reforma de Casa
           </h2>
           <p className="text-base sm:text-lg text-slate-600">
-            Mais de 35 anos de tradição executando obras do zero, reforma de casa, manutenção predial e acabamentos finos. Mão de obra qualificada em alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica em São Pedro da Aldeia e toda a Região dos Lagos.
+            Mais de 35 anos de tradição executando obras do zero, reforma de casa, manutenção predial e acabamentos finos. Mão de obra qualificada em alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica em{" "}
+            <a
+              href="/sao-pedro-da-aldeia/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/sao-pedro-da-aldeia/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              São Pedro da Aldeia
+            </a>{" "}
+            e toda a{" "}
+            <a
+              href="/cidades/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/cidades/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              Região dos Lagos
+            </a>
+            .
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SERVICES_DATA.map((service) => {
             const Icon = getIcon(service.iconName);
+            const serviceHref = `/servicos/${service.slug}/`;
             return (
               <div
                 key={service.slug}
                 className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 hover:border-sky-300 hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-sky-50 text-[#0284c7] flex items-center justify-center mb-5">
-                    <Icon className="w-6 h-6 stroke-[1.75]" />
-                  </div>
+                  <a
+                    href={serviceHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(serviceHref);
+                    }}
+                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded-xl"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-sky-50 group-hover:bg-[#0284c7] text-[#0284c7] group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                      <Icon className="w-6 h-6 stroke-[1.75]" />
+                    </div>
 
-                  <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-3 leading-snug">
-                    {service.name}
-                  </h2>
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] group-hover:text-[#0284c7] transition-colors mb-3 leading-snug">
+                      {service.name}
+                    </h2>
+                  </a>
 
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
                     {service.shortDescription}
@@ -116,10 +148,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                   <a
-                    href={`/servicos/${service.slug}/`}
+                    href={serviceHref}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(`/servicos/${service.slug}/`);
+                      onNavigate(serviceHref);
                     }}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284c7] hover:underline cursor-pointer"
                   >
@@ -130,6 +162,50 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 text-center">
+          <h2 className="text-xl sm:text-2xl font-black text-[#0a2540] mb-2">
+            Planeje sua obra com nossa equipe
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 mb-6 max-w-2xl mx-auto">
+            Faça uma simulação preliminar de prazo e equipe ou solicite uma visita técnica sem compromisso com nossa{" "}
+            <a
+              href="/sobre/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/sobre/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              empresa legalizada
+            </a>
+            .
+          </p>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <a
+              href="/contato/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contato/");
+              }}
+              className="inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow transition-colors min-h-[48px]"
+            >
+              <span>Solicitar orçamento com nossa equipe</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" />
+            </a>
+            <a
+              href="/calculadora-de-construcao-e-reforma/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/calculadora-de-construcao-e-reforma/");
+              }}
+              className="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-[#0a2540] font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
+            >
+              <span>Calcular estimativa da obra</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

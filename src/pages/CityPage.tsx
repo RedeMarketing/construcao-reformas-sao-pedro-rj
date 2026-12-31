@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { MapPin, ArrowRight, Phone, Building2 } from "lucide-react";
 import { CityData, CITIES_DATA } from "../data/cities";
-import { CROSS_CITY_LINKS_SLUGS } from "../data/serviceLinks";
 import { SERVICES_DATA } from "../data/services";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
@@ -179,7 +178,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
             {city.neighborhoods.map((bairro, idx) => (
               <div
                 key={idx}
-                className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center text-xs font-bold text-slate-700 hover:border-sky-400 hover:text-[#0284c7] transition-all flex items-center justify-center min-h-[44px] break-words"
+                className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center text-xs font-bold text-slate-700 flex items-center justify-center min-h-[44px] break-words"
               >
                 {bairro}
               </div>
@@ -281,7 +280,29 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
           </div>
 
           <p className="text-center text-sm text-slate-600">
-            Deseja solicitar visita técnica e orçamento para seu imóvel em {city.name}? Fale conosco pela{" "}
+            Deseja planejar sua obra em {city.name} com{" "}
+            <a
+              href="/sobre/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/sobre/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              empresa legalizada
+            </a>
+            ? Simule na{" "}
+            <a
+              href="/calculadora-de-construcao-e-reforma/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/calculadora-de-construcao-e-reforma/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
+            >
+              calculadora de obra e reforma
+            </a>{" "}
+            ou solicite visita técnica pela{" "}
             <a
               href="/contato/"
               onClick={(e) => {
@@ -290,7 +311,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
               }}
               className="text-[#0284c7] font-semibold hover:underline cursor-pointer"
             >
-              página de contato
+              página de contato e orçamento
             </a>
             .
           </p>
@@ -315,34 +336,34 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
           customFaqs={city.faqs}
           title={city.faqTitle || `Perguntas Frequentes sobre Obras e Reformas em ${city.name}`}
           subtitle={city.faqSubtitle || `Respostas técnicas sobre solo, alvenaria, cronogramas e projetos na cidade de ${city.name}.`}
+          onNavigate={onNavigate}
+          excludeHref={`/${city.slug}/`}
         />
       )}
 
-      {/* Cross-city internal links specifically for cabo-frio, araruama, and saquarema */}
-      {(CROSS_CITY_LINKS_SLUGS as readonly string[]).includes(city.slug) && (
-        <section className="py-10 bg-slate-50 border-t border-slate-200">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-lg font-bold text-[#0a2540] mb-4">
-              Outras Cidades Atendidas na Região dos Lagos
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {CITIES_DATA.filter((c) => c.slug !== city.slug).map((otherCity) => (
-                <a
-                  key={otherCity.slug}
-                  href={`/${otherCity.slug}/`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/${otherCity.slug}/`);
-                  }}
-                  className="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] text-slate-700 transition-colors cursor-pointer"
-                >
-                  Construção e reformas em {otherCity.name}
-                </a>
-              ))}
-            </div>
+      {/* Cross-city internal links across all 7 cities */}
+      <section className="py-10 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-lg font-bold text-[#0a2540] mb-4">
+            Outras Cidades Atendidas na Região dos Lagos
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {CITIES_DATA.filter((c) => c.slug !== city.slug).map((otherCity) => (
+              <a
+                key={otherCity.slug}
+                href={`/${otherCity.slug}/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/${otherCity.slug}/`);
+                }}
+                className="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] text-slate-700 transition-colors cursor-pointer"
+              >
+                Construção e reformas em {otherCity.name}
+              </a>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </article>
   );
 };
