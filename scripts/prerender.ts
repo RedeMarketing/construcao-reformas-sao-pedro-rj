@@ -172,7 +172,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
               ${GALLERY_DATA.map(item => `
                 <div class="rounded-2xl overflow-hidden shadow-sm bg-slate-100 border border-slate-200/80 flex flex-col" data-category="${item.category}">
                   <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
-                    <img src="${item.imageUrl}" alt="${item.alt}" width="600" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                    <img src="${item.imageUrl}" alt="${item.alt}" width="${item.width || 600}" height="${item.height || 450}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
                   </div>
                   <div class="p-4 bg-white flex-1 flex flex-col justify-between">
                     <div>

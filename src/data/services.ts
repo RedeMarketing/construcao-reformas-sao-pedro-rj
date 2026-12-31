@@ -52,8 +52,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     seoTitle: "Construção de Casas em São Pedro da Aldeia RJ | Construtor e Empreiteiro",
     seoDescription: "Construção residencial Região dos Lagos e construção de Casas em São Pedro da Aldeia. Construtor legalizado, obras do zero e equipe completa.",
     pageBgColor: "#F4FCFB", // Branco Gelo da paleta oficial
-    heroImage: "https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=1600&q=80",
-    heroImageAlt: "Canteiro de obras e construção de casa do zero em São Pedro da Aldeia RJ",
+    heroImage: "/assets/aistudio/construcao-residencial-alvenaria-estrutural-sao-pedro-da-aldeia-rj.jpg",
+    heroImageAlt: "Canteiro de obra residencial em alvenaria de blocos de concreto com pilares armados e trabalhadores em São Pedro da Aldeia RJ",
+    heroImageWidth: 1376,
+    heroImageHeight: 768,
     heroGradientOverlay: "bg-gradient-to-r from-[#172d3b] via-[#243C4C]/95 sm:via-[#243C4C]/85 lg:via-[#243C4C]/65 to-transparent",
     heroAccentColor: "#38bdf8",
     seoKeywordsShortTail: [
@@ -291,8 +293,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     seoTitle: "Reforma de Telhados e Coberturas em São Pedro da Aldeia RJ | Telhadista",
     seoDescription: "Construção e reforma de telhados em São Pedro da Aldeia e cidades vizinhas. Troca de telhas, madeiramento, calhas e vedação completa.",
     pageBgColor: "#F4FCFB", // Branco Gelo da paleta oficial
-    heroImage: "https://images.unsplash.com/photo-1621839673705-6617adf9e890?auto=format&fit=crop&w=1600&q=80",
-    heroImageAlt: "Reforma de telhado colonial com estrutura de madeira e telhas novas",
+    heroImage: "/assets/aistudio/reforma-estrutural-telhado-calhas-sao-pedro-da-aldeia-rj.jpg",
+    heroImageAlt: "Estrutura metálica de vigamento de cobertura instalada sobre paredes de blocos cerâmicos em obra residencial em São Pedro da Aldeia RJ",
+    heroImageWidth: 1024,
+    heroImageHeight: 768,
     heroGradientOverlay: "bg-gradient-to-r from-[#122736] via-[#204a63]/95 sm:via-[#204a63]/85 lg:via-[#326a8c]/65 to-transparent",
     heroAccentColor: "#38bdf8",
     seoKeywordsShortTail: [
@@ -595,8 +599,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     seoTitle: "Colocação de Pisos e Porcelanatos em São Pedro da Aldeia RJ | Azulejista",
     seoDescription: "Azulejista e colocador de porcelanato em São Pedro da Aldeia e cidades vizinhas. Cortes a 45 graus, nichos e nivelamento impecável.",
     pageBgColor: "#ECEFF2", // Cinza Claro Suave da paleta oficial (#ACBCBF)
-    heroImage: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80",
-    heroImageAlt: "Assentamento de porcelanato polido de grande formato com niveladores de piso",
+    heroImage: "/assets/aistudio/assentamento-porcelanato-polido-retificado-sao-pedro-da-aldeia-rj.jpg",
+    heroImageAlt: "Dois profissionais assentando peças de porcelanato bege de grande formato com niveladores, martelo de borracha e desempenadeira dentada",
+    heroImageWidth: 896,
+    heroImageHeight: 672,
     heroGradientOverlay: "bg-gradient-to-r from-[#112736] via-[#254c66]/95 sm:via-[#254c66]/85 lg:via-[#3d7092]/65 to-transparent",
     heroAccentColor: "#93c5fd",
     seoKeywordsShortTail: [

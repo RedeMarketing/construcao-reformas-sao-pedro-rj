@@ -77,8 +77,8 @@ export const GallerySection: React.FC = () => {
                 <img
                   src={item.imageUrl}
                   alt={item.alt}
-                  width={600}
-                  height={450}
+                  width={item.width || 600}
+                  height={item.height || 450}
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -132,6 +132,9 @@ export const GallerySection: React.FC = () => {
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.alt}
+                width={selectedPhoto.width}
+                height={selectedPhoto.height}
+                decoding="async"
                 className="w-full h-full max-h-[70vh] object-contain"
               />
             </div>

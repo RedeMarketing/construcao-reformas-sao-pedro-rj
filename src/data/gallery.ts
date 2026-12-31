@@ -10,6 +10,8 @@ export interface GalleryItem {
   description: string;
   imageUrl: string;
   alt: string;
+  width?: number;
+  height?: number;
 }
 
 export const GALLERY_DATA: GalleryItem[] = [
@@ -18,24 +20,30 @@ export const GALLERY_DATA: GalleryItem[] = [
     title: "Construção Residencial em Alvenaria Estrutural",
     category: "construcao",
     description: "Execução completa de fundações, alvenaria de vedação, lajes e cintamento em condomínio fechado em São Pedro da Aldeia RJ.",
-    imageUrl: "https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=800&q=80",
-    alt: "Construção de casa residencial do zero com alvenaria e fundação em São Pedro da Aldeia RJ"
+    imageUrl: "/assets/aistudio/construcao-residencial-alvenaria-estrutural-sao-pedro-da-aldeia-rj.jpg",
+    alt: "Construção residencial em alvenaria de blocos de concreto com pilares armados e trabalhadores em São Pedro da Aldeia RJ",
+    width: 1376,
+    height: 768
   },
   {
     id: "reforma-geral-cobertura-telhado",
     title: "Reforma Estrutural de Telhado e Calhas",
     category: "telhado",
     description: "Substituição de vigamento, madeiramento de lei tratado, manta térmica aluminizada e telhas esmaltadas com acabamento impecável.",
-    imageUrl: "https://images.unsplash.com/photo-1621839673705-6617adf9e890?auto=format&fit=crop&w=800&q=80",
-    alt: "Reforma e montagem de telhado residencial com estrutura de madeira e telhas em São Pedro da Aldeia"
+    imageUrl: "/assets/aistudio/reforma-estrutural-telhado-calhas-sao-pedro-da-aldeia-rj.jpg",
+    alt: "Estrutura metálica de vigamento de cobertura instalada sobre paredes de blocos cerâmicos em obra residencial em São Pedro da Aldeia RJ",
+    width: 1024,
+    height: 768
   },
   {
     id: "assentamento-porcelanato-sala",
     title: "Assentamento de Porcelanato Polido e Retificado",
     category: "acabamento",
     description: "Nivelamento a laser de contrapiso e assentamento milimétrico de porcelanato de grandes formatos em Cabo Frio e região.",
-    imageUrl: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-    alt: "Acabamento fino e assentamento de porcelanato polido em piso residencial"
+    imageUrl: "/assets/aistudio/assentamento-porcelanato-polido-retificado-sao-pedro-da-aldeia-rj.jpg",
+    alt: "Dois profissionais assentando peças de porcelanato bege de grande formato com niveladores, martelo de borracha e desempenadeira dentada",
+    width: 896,
+    height: 672
   },
   {
     id: "area-gourmet-churrasqueira-pergolado",

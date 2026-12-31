@@ -190,10 +190,10 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
         {/* Foto de Fundo: Construção de qualidade com iluminação elegante */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=1600&q=80"
-            alt="Obra de construção e reformas em São Pedro da Aldeia RJ"
-            width={1600}
-            height={900}
+            src="/assets/aistudio/construcao-residencial-alvenaria-estrutural-sao-pedro-da-aldeia-rj.jpg"
+            alt="Construção residencial em alvenaria de blocos de concreto com trabalhadores em São Pedro da Aldeia RJ"
+            width={1376}
+            height={768}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover object-right lg:object-right-center"
