@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import { Hero } from "../components/Hero/Hero";
 import { ServicesBar } from "../components/Services/ServicesBar";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
@@ -78,6 +79,39 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
 
       {/* 8. Perguntas Frequentes (FAQ) */}
       <FAQSection onNavigate={onNavigate} />
+
+      {/* 9. CTA Final Discreto pós-FAQ */}
+      <section className="py-10 sm:py-12 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm sm:text-base font-semibold text-slate-700 mb-5">
+            Pronto para planejar sua construção ou reforma com nossa equipe?
+          </p>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <a
+              href="/calculadora-de-construcao-e-reforma/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/calculadora-de-construcao-e-reforma/");
+              }}
+              className="inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow transition-colors min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] focus-visible:ring-offset-2"
+            >
+              <span>Calcular estimativa da obra</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="/contato/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contato/");
+              }}
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 border border-slate-300 text-[#0a2540] font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] focus-visible:ring-offset-2"
+            >
+              <span>Falar com a equipe e solicitar orçamento</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
   );
 };

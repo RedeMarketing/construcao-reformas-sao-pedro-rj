@@ -51,7 +51,7 @@ export const MAIN_FAQS: FAQItem[] = [
   },
   {
     question: "Quais cidades e regiões vocês atendem a partir de São Pedro da Aldeia?",
-    answer: "Com nossa base central em São Pedro da Aldeia, atendemos com rapidez toda a Região dos Lagos: Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande e condomínios de toda a orla lacustre.",
+    answer: "Com nossa base central em São Pedro da Aldeia, atendemos com rapidez toda a Região dos Lagos: Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama, Saquarema e condomínios de toda a orla lacustre.",
     category: "Atendimento"
   }
 ];

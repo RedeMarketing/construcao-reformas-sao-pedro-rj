@@ -36,40 +36,53 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           O link que você tentou acessar pode ter sido alterado, movido ou está temporariamente indisponível.
         </p>
 
-        {/* 4 Required Action Buttons */}
+        {/* 4 Required Actions (3 real internal links + WhatsApp button) */}
         <div className="flex flex-col gap-2.5">
-          <button
-            onClick={() => onNavigate("/")}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("/");
+            }}
             id="not-found-home-btn"
-            className="w-full flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer shadow"
+            className="w-full flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] text-white py-3 px-4 rounded-xl font-bold text-sm transition-all shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] focus-visible:ring-offset-2"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4" aria-hidden="true" />
             <span>Voltar para o início</span>
-          </button>
+          </a>
 
-          <button
-            onClick={() => onNavigate("/servicos")}
+          <a
+            href="/servicos/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("/servicos/");
+            }}
             id="not-found-services-btn"
-            className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 px-4 rounded-xl font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] focus-visible:ring-offset-2"
           >
-            <span>Ver serviços</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            <span>Ver serviços de construção e reformas</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
 
-          <button
-            onClick={() => onNavigate("/calculadora-de-construcao-e-reforma")}
+          <a
+            href="/calculadora-de-construcao-e-reforma/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("/calculadora-de-construcao-e-reforma/");
+            }}
             id="not-found-calc-btn"
-            className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 px-4 rounded-xl font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] focus-visible:ring-offset-2"
           >
-            <span>Solicitar orçamento / Simulação de Obra</span>
-          </button>
+            <span>Calcular estimativa da obra</span>
+          </a>
 
           <button
+            type="button"
             onClick={handleWhatsApp}
             id="not-found-whatsapp-btn"
-            className="w-full flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer shadow"
+            className="w-full flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a] focus-visible:ring-offset-2"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4" aria-hidden="true" />
             <span>Falar pelo WhatsApp</span>
           </button>
         </div>

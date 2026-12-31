@@ -12,6 +12,9 @@ interface FAQSectionProps {
 
 const FAQ_CONTEXT_LINKS: { term: string; href: string }[] = [
   { term: "Calculadora de Obra", href: "/calculadora-de-construcao-e-reforma/" },
+  { term: "visita técnica", href: "/contato/" },
+  { term: "contrato formal", href: "/sobre/" },
+  { term: "sapatas isoladas, radiers ou brocas", href: "/servicos/alvenaria-estrutural-muros-e-reboco/" },
   { term: "Armação dos Búzios", href: "/armacao-dos-buzios/" },
   { term: "Arraial do Cabo", href: "/arraial-do-cabo/" },
   { term: "Iguaba Grande", href: "/iguaba-grande/" },

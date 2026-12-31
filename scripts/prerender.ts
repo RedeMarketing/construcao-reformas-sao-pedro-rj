@@ -71,6 +71,9 @@ function findBuiltHeroAsset(): string | undefined {
 
 const FAQ_CONTEXT_LINKS: { term: string; href: string }[] = [
   { term: "Calculadora de Obra", href: "/calculadora-de-construcao-e-reforma/" },
+  { term: "visita técnica", href: "/contato/" },
+  { term: "contrato formal", href: "/sobre/" },
+  { term: "sapatas isoladas, radiers ou brocas", href: "/servicos/alvenaria-estrutural-muros-e-reboco/" },
   { term: "Armação dos Búzios", href: "/armacao-dos-buzios/" },
   { term: "Arraial do Cabo", href: "/arraial-do-cabo/" },
   { term: "Iguaba Grande", href: "/iguaba-grande/" },
@@ -221,6 +224,14 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
                 <p class="text-sm text-slate-600 mt-1">${linkFaqContextHtml(f.answer)}</p>
               </div>
             `).join("")}
+          </div>
+        </section>
+
+        <section class="my-10 py-8 px-6 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+          <p class="text-sm sm:text-base font-semibold text-slate-700 mb-4">Pronto para planejar sua construção ou reforma com nossa equipe?</p>
+          <div class="flex flex-wrap justify-center gap-4 text-sm font-bold">
+            <a href="/calculadora-de-construcao-e-reforma/" class="text-[#0284c7] hover:underline">Calcular estimativa da obra →</a>
+            <a href="/contato/" class="text-[#0a2540] hover:text-[#0284c7] hover:underline">Falar com a equipe e solicitar orçamento →</a>
           </div>
         </section>
       </main>
@@ -814,7 +825,7 @@ export async function prerender() {
   let notFoundHtml = applyHeadMeta(rawTemplate, notFoundMeta, null);
   notFoundHtml = notFoundHtml.replace(
     /<div\s+id="root"><\/div>/is,
-    `<div id="root"><main class="max-w-lg mx-auto px-4 py-16 text-center"><h1 class="text-3xl font-black text-[#0a2540] mb-3">Página não encontrada (404)</h1><p class="text-slate-600 mb-6">A página solicitada não existe ou foi movida.</p><a href="/" class="text-[#0284c7] font-bold hover:underline">Voltar para o início</a></main></div>`
+    `<div id="root"><main class="max-w-lg mx-auto px-4 py-16 text-center"><h1 class="text-3xl font-black text-[#0a2540] mb-3">Página não encontrada</h1><p class="text-slate-600 mb-6">O link que você tentou acessar pode ter sido alterado, movido ou está temporariamente indisponível.</p><div class="flex flex-col gap-2.5"><a href="/" class="text-[#0284c7] font-bold hover:underline">Voltar para o início</a><a href="/servicos/" class="text-[#0a2540] font-bold hover:text-[#0284c7] hover:underline">Ver serviços de construção e reformas</a><a href="/calculadora-de-construcao-e-reforma/" class="text-[#0a2540] font-bold hover:text-[#0284c7] hover:underline">Calcular estimativa da obra</a></div></main></div>`
   );
   fs.writeFileSync(path.join(DIST_DIR, "404.html"), notFoundHtml, "utf-8");
   console.log(`  ✓ Página 404 real salva em dist/404.html (noindex, nofollow)`);

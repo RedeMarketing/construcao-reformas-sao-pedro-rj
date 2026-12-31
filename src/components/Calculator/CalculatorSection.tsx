@@ -40,12 +40,14 @@ interface CalculatorSectionProps {
   defaultCity?: string;
   cityContext?: CityData;
   onNavigate?: (path: string) => void;
+  asMainHeading?: boolean;
 }
 
 export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   defaultCity = "São Pedro da Aldeia",
   cityContext,
   onNavigate,
+  asMainHeading = false,
 }) => {
   const activeCityName = cityContext?.name || defaultCity;
 
@@ -196,12 +198,25 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
         
         {/* Section Header */}
         <div className="text-center w-full mx-auto mb-8">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0a2540] tracking-tight mb-3 break-words">
-            CALCULADORA DE CONSTRUÇÃO E REFORMA
-          </h2>
-          <h3 className="text-lg sm:text-xl font-bold text-[#0284c7] mb-2">
-            Simule o Processo de Construção da sua Obra ou Reforma de Casa
-          </h3>
+          {asMainHeading ? (
+            <>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0a2540] tracking-tight mb-3 break-words">
+                CALCULADORA DE CONSTRUÇÃO E REFORMA
+              </h1>
+              <h2 className="text-lg sm:text-xl font-bold text-[#0284c7] mb-2">
+                Simule o Processo de Construção da sua Obra ou Reforma de Casa
+              </h2>
+            </>
+          ) : (
+            <>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0a2540] tracking-tight mb-3 break-words">
+                CALCULADORA DE CONSTRUÇÃO E REFORMA
+              </h2>
+              <h3 className="text-lg sm:text-xl font-bold text-[#0284c7] mb-2">
+                Simule o Processo de Construção da sua Obra ou Reforma de Casa
+              </h3>
+            </>
+          )}
           <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
             {cityContext
               ? `Planeje a construção de casas ou reformas em ${cityContext.name} com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica para imóveis em ${cityContext.name}.`

@@ -39,7 +39,7 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({ onNavigate }) =>
         <Breadcrumbs items={breadcrumbs} onNavigate={onNavigate} />
       </div>
 
-      <CalculatorSection onNavigate={onNavigate} />
+      <CalculatorSection onNavigate={onNavigate} asMainHeading />
 
       <section className="py-10 sm:py-12 bg-slate-50 border-t border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
