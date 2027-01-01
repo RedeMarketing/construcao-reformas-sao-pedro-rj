@@ -13,23 +13,142 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L,QSA]
 
-# 1. Raiz oficial
+# 1. Redirects 301 permanentes (single-hop, preservando query string) de aliases duplicados para URLs oficiais
+# 1a. 7 páginas de cidade sob /cidades/ → raiz oficial /{cidade}/
+RewriteRule ^cidades/sao-pedro-da-aldeia/?$ https://%{HTTP_HOST}/sao-pedro-da-aldeia/ [R=301,L,QSA,NC]
+RewriteRule ^cidades/cabo-frio/?$ https://%{HTTP_HOST}/cabo-frio/ [R=301,L,QSA,NC]
+RewriteRule ^cidades/armacao-dos-buzios/?$ https://%{HTTP_HOST}/armacao-dos-buzios/ [R=301,L,QSA,NC]
+RewriteRule ^cidades/arraial-do-cabo/?$ https://%{HTTP_HOST}/arraial-do-cabo/ [R=301,L,QSA,NC]
+RewriteRule ^cidades/iguaba-grande/?$ https://%{HTTP_HOST}/iguaba-grande/ [R=301,L,QSA,NC]
+RewriteRule ^cidades/araruama/?$ https://%{HTTP_HOST}/araruama/ [R=301,L,QSA,NC]
+RewriteRule ^cidades/saquarema/?$ https://%{HTTP_HOST}/saquarema/ [R=301,L,QSA,NC]
+
+# 1b. Aliases legados exatos identificados no roteador SPA
+RewriteRule ^calculadora-de-poco-artesiano/?$ https://%{HTTP_HOST}/calculadora-de-construcao-e-reforma/ [R=301,L,QSA,NC]
+RewriteRule ^servicos/instalacoes-hidraulicas-e-redes-de-esgoto/?$ https://%{HTTP_HOST}/servicos/instalacoes-hidraulicas-e-esgoto/ [R=301,L,QSA,NC]
+
+# 2. Raiz oficial
 RewriteRule ^$ index.html [L]
 
-# 2. Preservar arquivos físicos existentes (assets, sitemap.xml, robots.txt, 404.html, etc.)
+# 3. Preservar arquivos físicos existentes (assets, images, sitemap.xml, robots.txt, 404.html, etc.)
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
 
-# 3. Padronização com barra final (trailing slash) via 301 para subrotas pré-renderizadas válidas
+# 4. Normalização 301 de maiúsculas para minúsculas em rotas oficiais (somente quando REQUEST_URI contém [A-Z])
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/calculadora-de-construcao-e-reforma/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/calculadora-de-construcao-e-reforma/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/cidades/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/cidades/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/sobre/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/sobre/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/contato/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/contato/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/politica-de-privacidade/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/politica-de-privacidade/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/termos-de-uso/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/termos-de-uso/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/sao-pedro-da-aldeia/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/sao-pedro-da-aldeia/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/cabo-frio/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/cabo-frio/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/armacao-dos-buzios/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/armacao-dos-buzios/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/arraial-do-cabo/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/arraial-do-cabo/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/iguaba-grande/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/iguaba-grande/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/araruama/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/araruama/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/saquarema/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/saquarema/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/construcao-de-casas-e-obras-do-zero/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/construcao-de-casas-e-obras-do-zero/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/reformas-residenciais-e-comerciais/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/reformas-residenciais-e-comerciais/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/pedreiro-e-mao-de-obra-qualificada/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/pedreiro-e-mao-de-obra-qualificada/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/alvenaria-estrutural-muros-e-reboco/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/alvenaria-estrutural-muros-e-reboco/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/reformas-de-telhados-e-coberturas/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/reformas-de-telhados-e-coberturas/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/instalacoes-hidraulicas-e-esgoto/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/instalacoes-hidraulicas-e-esgoto/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/instalacoes-eletricas-e-iluminacao/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/instalacoes-eletricas-e-iluminacao/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/impermeabilizacao-de-lajes-e-fundacoes/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/impermeabilizacao-de-lajes-e-fundacoes/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/gesso-e-drywall/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/gesso-e-drywall/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/assentamento-de-pisos-e-porcelanatos/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/assentamento-de-pisos-e-porcelanatos/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/pintura-profissional-e-efeitos-decorativos/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/pintura-profissional-e-efeitos-decorativos/ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_URI} ^/servicos/construcao-e-reforma-de-piscinas-e-gourmet/?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/servicos/construcao-e-reforma-de-piscinas-e-gourmet/ [R=301,L,QSA]
+
+# 5. Padronização com barra final (trailing slash) via 301 para subrotas pré-renderizadas válidas
 RewriteCond %{REQUEST_URI} !^.*/$
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L,QSA]
 
-# 4. Servir index.html pré-renderizado de subrotas válidas com barra final
+# 6. Servir index.html pré-renderizado de subrotas válidas com barra final
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
 RewriteRule ^(.*)/$ $1/index.html [L]
 
-# 5. Rotas inexistentes retornam HTTP 404 real (sem soft-404 / fallback 200 da Home)
+# 7. Rotas inexistentes retornam HTTP 404 real (sem soft-404 / fallback 200 da Home)
 RewriteRule ^ - [R=404,L]
 
 # Compressão GZIP para velocidade mobile (LCP)

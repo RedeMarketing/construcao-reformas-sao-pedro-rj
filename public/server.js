@@ -20,6 +20,33 @@ app.use((req, res, next) => {
   next();
 });
 
+// 2. Redirects 301 permanentes (single-hop, preservando query string) de aliases duplicados para URLs oficiais
+const EXPLICIT_REDIRECTS = {
+  'cidades/sao-pedro-da-aldeia': '/sao-pedro-da-aldeia/',
+  'cidades/cabo-frio': '/cabo-frio/',
+  'cidades/armacao-dos-buzios': '/armacao-dos-buzios/',
+  'cidades/arraial-do-cabo': '/arraial-do-cabo/',
+  'cidades/iguaba-grande': '/iguaba-grande/',
+  'cidades/araruama': '/araruama/',
+  'cidades/saquarema': '/saquarema/',
+  'calculadora-de-poco-artesiano': '/calculadora-de-construcao-e-reforma/',
+  'servicos/instalacoes-hidraulicas-e-redes-de-esgoto': '/servicos/instalacoes-hidraulicas-e-esgoto/',
+};
+
+function getQueryString(originalUrl) {
+  const qsIndex = originalUrl.indexOf('?');
+  return qsIndex !== -1 ? originalUrl.slice(qsIndex) : '';
+}
+
+app.use((req, res, next) => {
+  const cleanLower = req.path.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const redirectTarget = EXPLICIT_REDIRECTS[cleanLower];
+  if (redirectTarget) {
+    return res.redirect(301, `${redirectTarget}${getQueryString(req.originalUrl)}`);
+  }
+  next();
+});
+
 app.use('/assets', express.static(path.join(distPath, 'assets'), {
   maxAge: '1y',
   immutable: true,
@@ -34,12 +61,12 @@ app.get('*', (req, res) => {
     return res.sendFile(path.join(distPath, 'index.html'));
   }
 
-  const subrouteIndex = path.join(distPath, cleanPath, 'index.html');
+  const lowerPath = cleanPath.toLowerCase();
+  const subrouteIndex = path.join(distPath, lowerPath, 'index.html');
   if (fs.existsSync(subrouteIndex)) {
-    if (!req.path.endsWith('/')) {
-      const qsIndex = req.originalUrl.indexOf('?');
-      const qs = qsIndex !== -1 ? req.originalUrl.slice(qsIndex) : '';
-      return res.redirect(301, `/${cleanPath}/${qs}`);
+    const canonicalPath = `/${lowerPath}/`;
+    if (req.path !== canonicalPath) {
+      return res.redirect(301, `${canonicalPath}${getQueryString(req.originalUrl)}`);
     }
     return res.sendFile(subrouteIndex);
   }

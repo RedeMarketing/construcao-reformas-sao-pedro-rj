@@ -167,7 +167,7 @@ export const ExperienceAndForm: React.FC<ExperienceAndFormProps> = ({
                   >
                     Empresa legalizada
                   </a>{" "}
-                  atuando como empreiteiro de confiança na construção residencial Região dos Lagos. Especialistas tanto em reformas de Casas em{" "}
+                  atuando como empreiteiro de confiança na construção residencial na Região dos Lagos. Especialistas tanto em reformas de Casas em{" "}
                   <a
                     href="/sao-pedro-da-aldeia/"
                     onClick={(e) => {

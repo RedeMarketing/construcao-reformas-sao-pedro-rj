@@ -74,7 +74,7 @@ export default function App({ initialPath }: AppProps = {}) {
     }
 
     // 2. Calculadora
-    if (path === "/calculadora-de-construcao-e-reforma" || path === "/calculadora-de-poco-artesiano") {
+    if (path === "/calculadora-de-construcao-e-reforma") {
       updateDocumentMeta(getCalculatorMetadata());
       return;
     }
@@ -85,11 +85,8 @@ export default function App({ initialPath }: AppProps = {}) {
       return;
     }
 
-    // 4. Página específica de Cidade
-    let cleanCitySlug = path.startsWith("/") ? path.slice(1) : path;
-    if (cleanCitySlug.startsWith("cidades/")) {
-      cleanCitySlug = cleanCitySlug.replace("cidades/", "");
-    }
+    // 4. Página específica de Cidade (somente forma oficial na raiz: /{cidade}/)
+    const cleanCitySlug = path.startsWith("/") ? path.slice(1) : path;
     const matchedCity = CITIES_DATA.find((c) => c.slug === cleanCitySlug);
     if (matchedCity) {
       updateDocumentMeta(getCityMetadata(matchedCity));
@@ -104,10 +101,7 @@ export default function App({ initialPath }: AppProps = {}) {
 
     // 6. Página específica de Serviço
     if (path.startsWith("/servicos/")) {
-      let serviceSlug = path.replace("/servicos/", "").replace(/\/$/, "");
-      if (serviceSlug === "instalacoes-hidraulicas-e-redes-de-esgoto") {
-        serviceSlug = "instalacoes-hidraulicas-e-esgoto";
-      }
+      const serviceSlug = path.replace("/servicos/", "").replace(/\/$/, "");
       const matchedService = SERVICES_DATA.find((s) => s.slug === serviceSlug);
       if (matchedService) {
         updateDocumentMeta(getServiceMetadata(matchedService));
@@ -167,7 +161,7 @@ export default function App({ initialPath }: AppProps = {}) {
     }
 
     // 2. Calculator
-    if (path === "/calculadora-de-construcao-e-reforma" || path === "/calculadora-de-poco-artesiano") {
+    if (path === "/calculadora-de-construcao-e-reforma") {
       return <CalculatorPage onNavigate={navigateTo} />;
     }
 
@@ -176,11 +170,8 @@ export default function App({ initialPath }: AppProps = {}) {
       return <CitiesIndex onNavigate={navigateTo} />;
     }
 
-    // 4. City specific page (/sao-pedro-da-aldeia, /cidades/sao-pedro-da-aldeia, etc.)
-    let cleanCitySlug = path.startsWith("/") ? path.slice(1) : path;
-    if (cleanCitySlug.startsWith("cidades/")) {
-      cleanCitySlug = cleanCitySlug.replace("cidades/", "");
-    }
+    // 4. City specific page (somente forma oficial na raiz: /{cidade}/)
+    const cleanCitySlug = path.startsWith("/") ? path.slice(1) : path;
     const matchedCity = CITIES_DATA.find((c) => c.slug === cleanCitySlug);
     if (matchedCity) {
       return <CityPage city={matchedCity} onNavigate={navigateTo} />;
@@ -191,12 +182,9 @@ export default function App({ initialPath }: AppProps = {}) {
       return <ServicesPage onNavigate={navigateTo} />;
     }
 
-    // 6. Service detail page (/servicos/construcao-nova-do-zero, etc.)
+    // 6. Service detail page
     if (path.startsWith("/servicos/")) {
-      let serviceSlug = path.replace("/servicos/", "").replace(/\/$/, "");
-      if (serviceSlug === "instalacoes-hidraulicas-e-redes-de-esgoto") {
-        serviceSlug = "instalacoes-hidraulicas-e-esgoto";
-      }
+      const serviceSlug = path.replace("/servicos/", "").replace(/\/$/, "");
       const matchedService = SERVICES_DATA.find((s) => s.slug === serviceSlug);
       if (matchedService) {
         return <ServiceDetailPage service={matchedService} onNavigate={navigateTo} />;

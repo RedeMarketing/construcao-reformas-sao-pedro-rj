@@ -127,7 +127,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             </div>
             <h2 className="text-sm font-bold text-[#0a2540] mb-1">Sede de Atendimento</h2>
             <p className="text-xs text-slate-600 leading-relaxed">
-              São Pedro da Aldeia, Cabo Frio, Búzios, Arraial do Cabo e Iguaba Grande - RJ
+              São Pedro da Aldeia, Cabo Frio, Armação dos Búzios, Arraial do Cabo, Iguaba Grande, Araruama e Saquarema - RJ
             </p>
           </div>
 

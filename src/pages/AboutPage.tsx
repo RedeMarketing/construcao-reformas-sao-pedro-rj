@@ -51,7 +51,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Sua Empresa de Construção Civil e Empreiteiro em São Pedro da Aldeia
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Referência em reformas e construção em São Pedro da Aldeia, somos uma empresa experiente na Região dos Lagos especializada em construção residencial Região dos Lagos e reforma de casa. Atuamos como empreiteiro legalizado com mão de obra qualificada para construção de Casas em São Pedro da Aldeia e reformas de Casas em São Pedro da Aldeia do alicerce ao acabamento fino.
+            Referência em reformas e construção em São Pedro da Aldeia, somos uma empresa experiente na Região dos Lagos especializada em construção residencial na Região dos Lagos e reforma de casa. Atuamos como empreiteiro legalizado com mão de obra qualificada para construção de Casas em São Pedro da Aldeia e reformas de Casas em São Pedro da Aldeia do alicerce ao acabamento fino.
           </p>
         </div>
 
