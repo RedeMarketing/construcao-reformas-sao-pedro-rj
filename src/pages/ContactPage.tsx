@@ -133,6 +133,40 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
         </div>
 
+        {/* Contextual prose links before the form */}
+        <div className="max-w-4xl mx-auto mb-8 text-center space-y-2 text-sm text-slate-600 leading-relaxed">
+          <p>
+            Atendemos também{" "}
+            <a href="/armacao-dos-buzios/" onClick={(e) => { e.preventDefault(); onNavigate("/armacao-dos-buzios/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              projetos de alto padrão na península buziana
+            </a>
+            ,{" "}
+            <a href="/arraial-do-cabo/" onClick={(e) => { e.preventDefault(); onNavigate("/arraial-do-cabo/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              ampliações e reforços estruturais em Arraial do Cabo
+            </a>{" "}
+            e{" "}
+            <a href="/iguaba-grande/" onClick={(e) => { e.preventDefault(); onNavigate("/iguaba-grande/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              reformas completas em Iguaba Grande
+            </a>
+            .
+          </p>
+          <p>
+            Antes de pedir orçamento, veja como trabalhamos com{" "}
+            <a href="/servicos/gesso-e-drywall/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/gesso-e-drywall/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              forros de gesso e drywall
+            </a>
+            ,{" "}
+            <a href="/servicos/instalacoes-eletricas-e-iluminacao/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/instalacoes-eletricas-e-iluminacao/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              instalações elétricas normatizadas
+            </a>{" "}
+            e{" "}
+            <a href="/servicos/instalacoes-hidraulicas-e-esgoto/" onClick={(e) => { e.preventDefault(); onNavigate("/servicos/instalacoes-hidraulicas-e-esgoto/"); }} className="text-[#0284c7] font-semibold hover:underline">
+              redes hidráulicas e de esgoto
+            </a>
+            .
+          </p>
+        </div>
+
         {/* Lead Form */}
         <ExperienceAndForm onNavigate={onNavigate} />
 

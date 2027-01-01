@@ -108,7 +108,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <p>
             Construir ou reformar na{" "}
             <a href="/cidades/" onClick={(e) => { e.preventDefault(); onNavigate("/cidades/"); }} className="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>{" "}
-            exige cuidados especiais que profissionais sem experiência ignoram: fundações dimensionadas para o solo arenoso ou argiloso, proteção rigorosa contra maresia em ferragens e tubulações, e telhados com amarração segura para ventos fortes característicos da laguna de Araruama.
+            exige cuidados especiais que profissionais sem experiência ignoram: fundações dimensionadas para o solo arenoso ou argiloso, proteção rigorosa contra maresia em ferragens e tubulações, e telhados com amarração segura para ventos fortes característicos da laguna de Araruama. Nossas frentes de obra atendem regularmente{" "}
+            <a href="/armacao-dos-buzios/" onClick={(e) => { e.preventDefault(); onNavigate("/armacao-dos-buzios/"); }} className="text-[#0284c7] font-semibold hover:underline">encostas e casas de veraneio em Búzios</a>,{" "}
+            <a href="/arraial-do-cabo/" onClick={(e) => { e.preventDefault(); onNavigate("/arraial-do-cabo/"); }} className="text-[#0284c7] font-semibold hover:underline">projetos costeiros em Arraial do Cabo</a>{" "}
+            e{" "}
+            <a href="/iguaba-grande/" onClick={(e) => { e.preventDefault(); onNavigate("/iguaba-grande/"); }} className="text-[#0284c7] font-semibold hover:underline">lotes residenciais em Iguaba Grande</a>.
           </p>
           <p>
             Com mais de 35 anos de atuação ininterrupta em{" "}

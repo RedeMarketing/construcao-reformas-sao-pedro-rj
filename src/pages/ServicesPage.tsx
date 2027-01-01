@@ -103,6 +103,42 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             </a>
             .
           </p>
+          <p className="text-sm sm:text-base text-slate-600 mt-3">
+            Além da sede, executamos{" "}
+            <a
+              href="/armacao-dos-buzios/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/armacao-dos-buzios/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              reformas em condomínios de Búzios
+            </a>
+            ,{" "}
+            <a
+              href="/arraial-do-cabo/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/arraial-do-cabo/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              obras residenciais em Arraial do Cabo
+            </a>{" "}
+            e{" "}
+            <a
+              href="/iguaba-grande/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/iguaba-grande/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              construção de casas em Iguaba Grande
+            </a>
+            .
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

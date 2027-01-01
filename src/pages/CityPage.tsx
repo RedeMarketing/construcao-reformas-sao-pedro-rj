@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { MapPin, ArrowRight, Phone, Building2 } from "lucide-react";
 import { CityData, CITIES_DATA } from "../data/cities";
 import { SERVICES_DATA } from "../data/services";
+import { CITIES_INDEX_ANCHORS, getCityServiceCardAnchor } from "../data/serviceLinks";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
 import { ExperienceAndForm } from "../components/LeadForm/ExperienceAndForm";
@@ -256,27 +257,36 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-            {SERVICES_DATA.map((srv) => (
-              <a
-                key={srv.slug}
-                href={`/servicos/${srv.slug}/`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/servicos/${srv.slug}/`);
-                }}
-                className="p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex items-center justify-between group cursor-pointer"
-              >
-                <div>
-                  <h3 className="text-sm font-bold text-[#0a2540] group-hover:text-[#0284c7] transition-colors">
-                    {srv.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">
-                    {srv.shortDescription.replace(/na Região dos Lagos/gi, `em ${city.name}`)}
-                  </p>
+            {SERVICES_DATA.map((srv) => {
+              const variedAnchor = getCityServiceCardAnchor(city.slug, city.name, srv.slug, srv.name);
+              const srvHref = `/servicos/${srv.slug}/`;
+              return (
+                <div
+                  key={srv.slug}
+                  className="p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0a2540]">
+                      {srv.name}
+                    </h3>
+                    <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">
+                      {srv.shortDescription.replace(/na Região dos Lagos/gi, `em ${city.name}`)}
+                    </p>
+                  </div>
+                  <a
+                    href={srvHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(srvHref);
+                    }}
+                    className="inline-flex items-center justify-between gap-2 text-xs font-bold text-[#0284c7] hover:underline pt-2 border-t border-slate-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
+                  >
+                    <span>{variedAnchor}</span>
+                    <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                  </a>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284c7] flex-shrink-0 ml-2" />
-              </a>
-            ))}
+              );
+            })}
           </div>
 
           <p className="text-center text-sm text-slate-600">
@@ -347,7 +357,7 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
           <h2 className="text-lg font-bold text-[#0a2540] mb-4">
             Outras Cidades Atendidas na Região dos Lagos
           </h2>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 mb-4">
             {CITIES_DATA.filter((c) => c.slug !== city.slug).map((otherCity) => (
               <a
                 key={otherCity.slug}
@@ -362,6 +372,19 @@ export const CityPage: React.FC<CityPageProps> = ({ city, onNavigate }) => {
               </a>
             ))}
           </div>
+          <p className="text-sm">
+            <a
+              href="/cidades/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/cidades/");
+              }}
+              className="inline-flex items-center gap-1.5 font-bold text-[#0284c7] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
+            >
+              <span>{CITIES_INDEX_ANCHORS[city.slug] || "Todas as cidades atendidas na Região dos Lagos"}</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+            </a>
+          </p>
         </div>
       </section>
     </article>

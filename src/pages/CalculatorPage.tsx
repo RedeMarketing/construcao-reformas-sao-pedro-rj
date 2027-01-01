@@ -58,6 +58,39 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({ onNavigate }) =>
             >
               Região dos Lagos
             </a>
+            . Atuamos com equipe própria em{" "}
+            <a
+              href="/armacao-dos-buzios/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/armacao-dos-buzios/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              construções na península de Búzios
+            </a>
+            ,{" "}
+            <a
+              href="/arraial-do-cabo/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/arraial-do-cabo/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              reformas litorâneas em Arraial do Cabo
+            </a>{" "}
+            e{" "}
+            <a
+              href="/iguaba-grande/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/iguaba-grande/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              obras térreas em Iguaba Grande
+            </a>
             .
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">

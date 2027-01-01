@@ -22,10 +22,15 @@ const FAQ_CONTEXT_LINKS: { term: string; href: string }[] = [
   { term: "Araruama", href: "/araruama/" },
   { term: "Saquarema", href: "/saquarema/" },
   { term: "impermeabilização", href: "/servicos/impermeabilizacao-de-lajes-e-fundacoes/" },
+  { term: "troca de madeiramento com tratamento anticupim", href: "/servicos/reformas-de-telhados-e-coberturas/" },
   { term: "telhadistas", href: "/servicos/reformas-de-telhados-e-coberturas/" },
   { term: "encanador predial", href: "/servicos/instalacoes-hidraulicas-e-esgoto/" },
+  { term: "instalação elétrica", href: "/servicos/instalacoes-eletricas-e-iluminacao/" },
+  { term: "hidráulica", href: "/servicos/instalacoes-hidraulicas-e-esgoto/" },
   { term: "eletricista residencial/comercial", href: "/servicos/instalacoes-eletricas-e-iluminacao/" },
   { term: "porcelanato", href: "/servicos/assentamento-de-pisos-e-porcelanatos/" },
+  { term: "tintas emborrachadas hidrorrepelentes", href: "/servicos/pintura-profissional-e-efeitos-decorativos/" },
+  { term: "tintas acrílicas emborrachadas", href: "/servicos/pintura-profissional-e-efeitos-decorativos/" },
   { term: "equipe de pintura", href: "/servicos/pintura-profissional-e-efeitos-decorativos/" },
 ];
 

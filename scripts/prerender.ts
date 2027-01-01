@@ -21,6 +21,10 @@ import {
   SERVICE_LISTING_ANCHORS,
   SERVICE_RELATED_ANCHORS,
   RELATED_SERVICES_MAP,
+  CITIES_INDEX_ANCHORS,
+  SERVICE_PROSE_LINKS,
+  getCityServiceCardAnchor,
+  getServiceCityCardAnchor,
 } from "../src/data/serviceLinks";
 import {
   getHomeMetadata,
@@ -81,10 +85,15 @@ const FAQ_CONTEXT_LINKS: { term: string; href: string }[] = [
   { term: "Araruama", href: "/araruama/" },
   { term: "Saquarema", href: "/saquarema/" },
   { term: "impermeabilização", href: "/servicos/impermeabilizacao-de-lajes-e-fundacoes/" },
+  { term: "troca de madeiramento com tratamento anticupim", href: "/servicos/reformas-de-telhados-e-coberturas/" },
   { term: "telhadistas", href: "/servicos/reformas-de-telhados-e-coberturas/" },
   { term: "encanador predial", href: "/servicos/instalacoes-hidraulicas-e-esgoto/" },
+  { term: "instalação elétrica", href: "/servicos/instalacoes-eletricas-e-iluminacao/" },
+  { term: "hidráulica", href: "/servicos/instalacoes-hidraulicas-e-esgoto/" },
   { term: "eletricista residencial/comercial", href: "/servicos/instalacoes-eletricas-e-iluminacao/" },
   { term: "porcelanato", href: "/servicos/assentamento-de-pisos-e-porcelanatos/" },
+  { term: "tintas emborrachadas hidrorrepelentes", href: "/servicos/pintura-profissional-e-efeitos-decorativos/" },
+  { term: "tintas acrílicas emborrachadas", href: "/servicos/pintura-profissional-e-efeitos-decorativos/" },
   { term: "equipe de pintura", href: "/servicos/pintura-profissional-e-efeitos-decorativos/" },
 ];
 
@@ -109,6 +118,38 @@ function linkFaqContextHtml(answer: string, excludeHref?: string): string {
       if (before) out.push({ text: before, isHtml: false });
       out.push({
         text: `<a href="${link.href}" class="text-[#0284c7] font-semibold hover:underline">${link.term}</a>`,
+        isHtml: true,
+      });
+      if (after) out.push({ text: after, isHtml: false });
+      return out;
+    });
+  }
+
+  return segments.map((s) => s.text).join("");
+}
+
+function renderServiceProseHtml(serviceSlug: string, text: string): string {
+  const links = SERVICE_PROSE_LINKS[serviceSlug];
+  if (!links || links.length === 0) return text;
+  type Segment = { text: string; isHtml: boolean };
+  let segments: Segment[] = [{ text, isHtml: false }];
+  const used = new Set<string>();
+
+  for (const link of links) {
+    if (used.has(link.href)) continue;
+    let replaced = false;
+    segments = segments.flatMap((seg) => {
+      if (replaced || seg.isHtml) return [seg];
+      const pos = seg.text.indexOf(link.term);
+      if (pos === -1) return [seg];
+      replaced = true;
+      used.add(link.href);
+      const before = seg.text.slice(0, pos);
+      const after = seg.text.slice(pos + link.term.length);
+      const out: Segment[] = [];
+      if (before) out.push({ text: before, isHtml: false });
+      out.push({
+        text: `<a href="${link.href}" class="text-[#0284c7] font-semibold hover:underline">${link.anchor || link.term}</a>`,
         isHtml: true,
       });
       if (after) out.push({ text: after, isHtml: false });
@@ -256,10 +297,10 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <a href="/">Início</a> &gt; <span>Calculadora de Obra e Reforma</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-black text-[#0a2540] mb-4">Calculadora de Construção e Reforma em São Pedro da Aldeia RJ</h1>
-        <p class="text-slate-600 mb-8">Simule prazos, estimativas de equipe e etapas executivas da sua construção ou reforma residencial e comercial na Região dos Lagos.</p>
+        <p class="text-slate-600 mb-8">Planeje a construção de Casas em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> ou sua reforma de casa com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica conforme as melhores práticas da construção civil.</p>
         <section class="pt-8 border-t border-slate-200">
           <h2 class="text-xl sm:text-2xl font-black text-[#0a2540] mb-2">Serviços que você pode estimar</h2>
-          <p class="text-sm text-slate-600 mb-6">Confira as páginas técnicas dos serviços incluídos nas simulações ou fale diretamente com nossa equipe para orçamento detalhado em toda a <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>.</p>
+          <p class="text-sm text-slate-600 mb-6">Confira as páginas técnicas dos serviços incluídos nas simulações ou fale diretamente com nossa equipe para orçamento detalhado em toda a <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>. Atuamos com equipe própria em <a href="/armacao-dos-buzios/" class="text-[#0284c7] font-semibold hover:underline">construções na península de Búzios</a>, <a href="/arraial-do-cabo/" class="text-[#0284c7] font-semibold hover:underline">reformas litorâneas em Arraial do Cabo</a> e <a href="/iguaba-grande/" class="text-[#0284c7] font-semibold hover:underline">obras térreas em Iguaba Grande</a>.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">
             ${SERVICES_DATA.map(s => `
               <a href="/servicos/${s.slug}/" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-[#0a2540] hover:text-[#0284c7]">${s.name}</a>
@@ -301,7 +342,8 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <a href="/">Início</a> &gt; <span>Serviços</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-black text-[#0a2540] mb-4">Nossos Serviços de Construção e Reformas</h1>
-        <p class="text-slate-600 mb-8 max-w-3xl">Conheça o catálogo completo de soluções para obras e reformas com mais de 35 anos de tradição em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> e toda a <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>.</p>
+        <p class="text-slate-600 mb-3 max-w-3xl">Conheça o catálogo completo de soluções para obras e reformas com mais de 35 anos de tradição em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> e toda a <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>.</p>
+        <p class="text-sm sm:text-base text-slate-600 mb-8 max-w-3xl">Além da sede, executamos <a href="/armacao-dos-buzios/" class="text-[#0284c7] font-semibold hover:underline">reformas em condomínios de Búzios</a>, <a href="/arraial-do-cabo/" class="text-[#0284c7] font-semibold hover:underline">obras residenciais em Arraial do Cabo</a> e <a href="/iguaba-grande/" class="text-[#0284c7] font-semibold hover:underline">construção de casas em Iguaba Grande</a>.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           ${SERVICES_DATA.map(s => `
             <article class="p-6 border border-slate-200 rounded-2xl bg-white shadow-xs">
@@ -360,14 +402,14 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             <h2 class="text-2xl font-bold text-[#0a2540] mb-3">Como Funciona o Serviço de ${service.name}</h2>
             ${service.secondaryImage ? `
               <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mb-6">
-                <p class="md:col-span-7 text-slate-700 leading-relaxed">${service.fullDescription}</p>
+                <p class="md:col-span-7 text-slate-700 leading-relaxed">${renderServiceProseHtml(service.slug, service.fullDescription)}</p>
                 <figure class="md:col-span-5">
                   <img src="${service.secondaryImage}" alt="${service.secondaryImageAlt || `${service.name} em São Pedro da Aldeia RJ`}" width="${service.secondaryImageWidth || 740}" height="${service.secondaryImageHeight || 493}" loading="lazy" decoding="async" class="w-full h-auto rounded-xl object-cover" />
                   ${service.secondaryImageCaption ? `<figcaption class="mt-2 text-xs text-slate-500">${service.secondaryImageCaption}</figcaption>` : ""}
                 </figure>
               </div>
             ` : `
-              <p class="text-slate-700 leading-relaxed mb-6">${service.fullDescription}</p>
+              <p class="text-slate-700 leading-relaxed mb-6">${renderServiceProseHtml(service.slug, service.fullDescription)}</p>
             `}
             
             <h3 class="text-lg font-bold text-[#0a2540] mb-3">Etapas do Processo Executivo</h3>
@@ -386,7 +428,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             <div class="flex flex-wrap gap-2 mb-4">
               ${CITIES_DATA.map(c => `
                 <a href="/${c.slug}/" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-50 text-[#0284c7] hover:bg-sky-100">
-                  ${service.name} em ${c.name} - RJ
+                  ${getServiceCityCardAnchor(service.slug, service.name, c.slug, c.name)}
                 </a>
               `).join("")}
               <a href="/cidades/" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#0a2540] text-white hover:bg-[#0284c7]">
@@ -454,7 +496,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
         </div>
         <section class="mt-12 p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 text-center">
           <h2 class="text-xl sm:text-2xl font-black text-[#0a2540] mb-2">Atendimento completo na Região dos Lagos</h2>
-          <p class="text-sm text-slate-600 mb-6">Conheça todos os serviços disponíveis ou solicite uma visita técnica com nossa <a href="/sobre/" class="text-[#0284c7] font-semibold hover:underline">equipe legalizada</a>.</p>
+          <p class="text-sm text-slate-600 mb-6">Conheça todos os serviços disponíveis ou solicite uma visita técnica com nossa <a href="/sobre/" class="text-[#0284c7] font-semibold hover:underline">equipe legalizada</a>. Em cada município entregamos frentes especializadas de <a href="/servicos/reformas-de-telhados-e-coberturas/" class="text-[#0284c7] font-semibold hover:underline">reforma de cobertura e telhado</a>, <a href="/servicos/impermeabilizacao-de-lajes-e-fundacoes/" class="text-[#0284c7] font-semibold hover:underline">impermeabilização de laje</a> e <a href="/servicos/pintura-profissional-e-efeitos-decorativos/" class="text-[#0284c7] font-semibold hover:underline">pintura externa e texturas</a> adaptadas ao clima litorâneo.</p>
           <div class="flex flex-wrap justify-center gap-4 text-sm font-bold">
             <a href="/servicos/" class="text-[#0284c7] hover:underline">Ver todos os serviços de construção e reformas →</a>
             <a href="/contato/" class="text-[#0a2540] hover:text-[#0284c7] hover:underline">Falar com a equipe e solicitar orçamento →</a>
@@ -529,9 +571,15 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
             ${city.servicesIntro ? `<p class="text-sm text-slate-600 mb-4">${city.servicesIntro}</p>` : ""}
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-4">
               ${SERVICES_DATA.map(s => `
-                <a href="/servicos/${s.slug}/" class="p-3 border border-slate-200 rounded-xl bg-white hover:bg-sky-50 text-slate-800 text-sm font-semibold">
-                  ${s.name} em ${city.name}
-                </a>
+                <div class="p-3 border border-slate-200 rounded-xl bg-white hover:bg-sky-50 flex flex-col justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold text-[#0a2540]">${s.name}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${s.shortDescription.replace(/na Região dos Lagos/gi, `em ${city.name}`)}</p>
+                  </div>
+                  <a href="/servicos/${s.slug}/" class="text-xs font-bold text-[#0284c7] hover:underline pt-2 border-t border-slate-100">
+                    ${getCityServiceCardAnchor(city.slug, city.name, s.slug, s.name)} →
+                  </a>
+                </div>
               `).join("")}
             </div>
             <p class="text-sm text-slate-600">Deseja planejar sua obra em ${city.name} com <a href="/sobre/" class="text-[#0284c7] font-semibold hover:underline">empresa legalizada</a>? Simule na <a href="/calculadora-de-construcao-e-reforma/" class="text-[#0284c7] font-semibold hover:underline">calculadora de obra e reforma</a> ou solicite visita técnica pela <a href="/contato/" class="text-[#0284c7] font-semibold hover:underline">página de contato e orçamento</a>.</p>
@@ -561,13 +609,16 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
 
           <section class="my-8 pt-6 border-t border-slate-200">
             <h2 class="text-lg font-bold text-[#0a2540] mb-3">Outras Cidades Atendidas na Região dos Lagos</h2>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2 mb-4">
               ${CITIES_DATA.filter(c => c.slug !== city.slug).map(c => `
                 <a href="/${c.slug}/" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">
                   Construção e reformas em ${c.name}
                 </a>
               `).join("")}
             </div>
+            <p class="text-sm">
+              <a href="/cidades/" class="font-bold text-[#0284c7] hover:underline">${CITIES_INDEX_ANCHORS[city.slug] || "Todas as cidades atendidas na Região dos Lagos"} →</a>
+            </p>
           </section>
         </article>
       `
@@ -596,7 +647,7 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
           <a href="/">Início</a> &gt; <span>Sobre Nós</span>
         </nav>
         <h1 class="text-3xl sm:text-5xl font-black text-[#0a2540] mb-4">Mais de 35 Anos Construindo com Solidez e Confiança</h1>
-        <p class="text-lg text-slate-600 mb-6 max-w-3xl">Referência em reformas e construção em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> e toda a <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>. Construtor legalizado com equipe completa para obras residenciais e comerciais do alicerce ao acabamento fino.</p>
+        <p class="text-lg text-slate-600 mb-6 max-w-3xl">Referência em reformas e construção em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> e toda a <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Região dos Lagos</a>. Construtor legalizado com equipe completa para obras residenciais e comerciais do alicerce ao acabamento fino. Nossas frentes de obra atendem regularmente <a href="/armacao-dos-buzios/" class="text-[#0284c7] font-semibold hover:underline">encostas e casas de veraneio em Búzios</a>, <a href="/arraial-do-cabo/" class="text-[#0284c7] font-semibold hover:underline">projetos costeiros em Arraial do Cabo</a> e <a href="/iguaba-grande/" class="text-[#0284c7] font-semibold hover:underline">lotes residenciais em Iguaba Grande</a>.</p>
         <p class="text-base text-slate-700 mb-6 max-w-3xl">Mestre de obras e equipes com maestria em <a href="/servicos/alvenaria-estrutural-muros-e-reboco/" class="text-[#0284c7] font-semibold hover:underline">alvenaria</a>, <a href="/servicos/reformas-de-telhados-e-coberturas/" class="text-[#0284c7] font-semibold hover:underline">telhado</a>, <a href="/servicos/impermeabilizacao-de-lajes-e-fundacoes/" class="text-[#0284c7] font-semibold hover:underline">impermeabilização</a>, <a href="/servicos/gesso-e-drywall/" class="text-[#0284c7] font-semibold hover:underline">gesso e drywall</a>, <a href="/servicos/construcao-e-reforma-de-piscinas-e-gourmet/" class="text-[#0284c7] font-semibold hover:underline">piscina</a>, muro, <a href="/servicos/pintura-profissional-e-efeitos-decorativos/" class="text-[#0284c7] font-semibold hover:underline">pintura</a>, <a href="/servicos/instalacoes-eletricas-e-iluminacao/" class="text-[#0284c7] font-semibold hover:underline">elétrica</a> e <a href="/servicos/instalacoes-hidraulicas-e-esgoto/" class="text-[#0284c7] font-semibold hover:underline">hidráulica</a> com coordenação unificada.</p>
         <p class="text-base text-slate-600 max-w-3xl">Dominamos cada etapa do processo de construção, desde a estimativa inicial na <a href="/calculadora-de-construcao-e-reforma/" class="text-[#0284c7] font-semibold hover:underline">calculadora de obra e reforma</a> até a entrega das chaves. Para agendar uma visita técnica, acesse nossa <a href="/contato/" class="text-[#0284c7] font-semibold hover:underline">página de contato e orçamento</a>.</p>
       </main>
@@ -626,11 +677,15 @@ function getRoutes(heroPreloadUrl?: string): RouteConfig[] {
         </nav>
         <h1 class="text-3xl sm:text-5xl font-black text-[#0a2540] mb-4">Fale com Nosso Construtor e Solicite seu Orçamento</h1>
         <p class="text-lg text-slate-600 mb-4 max-w-3xl">Estamos prontos para atender seu projeto residencial ou comercial em <a href="/sao-pedro-da-aldeia/" class="text-[#0284c7] font-semibold hover:underline">São Pedro da Aldeia</a> e em toda a Região dos Lagos. Conheça também <a href="/sobre/" class="text-[#0284c7] font-semibold hover:underline">nossa trajetória de mais de 35 anos</a>.</p>
-        <p class="text-sm text-slate-600 mb-8 flex flex-wrap gap-x-4 gap-y-1">
+        <p class="text-sm text-slate-600 mb-6 flex flex-wrap gap-x-4 gap-y-1">
           <a href="/servicos/" class="text-[#0284c7] font-semibold hover:underline">Ver serviços de construção e reformas</a>
           <a href="/cidades/" class="text-[#0284c7] font-semibold hover:underline">Ver cidades atendidas na Região dos Lagos</a>
           <a href="/calculadora-de-construcao-e-reforma/" class="text-[#0284c7] font-semibold hover:underline">Calcular estimativa da obra</a>
         </p>
+        <div class="mb-6 space-y-2 text-sm text-slate-600">
+          <p>Atendemos também <a href="/armacao-dos-buzios/" class="text-[#0284c7] font-semibold hover:underline">projetos de alto padrão na península buziana</a>, <a href="/arraial-do-cabo/" class="text-[#0284c7] font-semibold hover:underline">ampliações e reforços estruturais em Arraial do Cabo</a> e <a href="/iguaba-grande/" class="text-[#0284c7] font-semibold hover:underline">reformas completas em Iguaba Grande</a>.</p>
+          <p>Antes de pedir orçamento, veja como trabalhamos com <a href="/servicos/gesso-e-drywall/" class="text-[#0284c7] font-semibold hover:underline">forros de gesso e drywall</a>, <a href="/servicos/instalacoes-eletricas-e-iluminacao/" class="text-[#0284c7] font-semibold hover:underline">instalações elétricas normatizadas</a> e <a href="/servicos/instalacoes-hidraulicas-e-esgoto/" class="text-[#0284c7] font-semibold hover:underline">redes hidráulicas e de esgoto</a>.</p>
+        </div>
         <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
           <p class="font-bold text-[#0a2540]">Telefone e WhatsApp: ${BUSINESS_DATA.whatsappFormatted}</p>
           <p class="text-slate-600 mt-1">Endereço: ${BUSINESS_DATA.address.street}, ${BUSINESS_DATA.address.neighborhood} - ${BUSINESS_DATA.address.city} / ${BUSINESS_DATA.address.stateCode}</p>

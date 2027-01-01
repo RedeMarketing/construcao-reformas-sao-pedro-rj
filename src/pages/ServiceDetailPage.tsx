@@ -12,7 +12,12 @@ import {
   Sparkles
 } from "lucide-react";
 import { ServiceItem, SERVICES_DATA } from "../data/services";
-import { RELATED_SERVICES_MAP, SERVICE_RELATED_ANCHORS } from "../data/serviceLinks";
+import {
+  RELATED_SERVICES_MAP,
+  SERVICE_RELATED_ANCHORS,
+  SERVICE_PROSE_LINKS,
+  getServiceCityCardAnchor,
+} from "../data/serviceLinks";
 import { CITIES_DATA } from "../data/cities";
 import { Breadcrumbs } from "../components/Breadcrumbs/Breadcrumbs";
 import { CalculatorSection } from "../components/Calculator/CalculatorSection";
@@ -26,6 +31,48 @@ import { trackEvent } from "../utils/analytics";
 interface ServiceDetailPageProps {
   service: ServiceItem;
   onNavigate: (path: string) => void;
+}
+
+function renderServiceProse(
+  serviceSlug: string,
+  text: string,
+  onNavigate: (path: string) => void
+): React.ReactNode {
+  const links = SERVICE_PROSE_LINKS[serviceSlug];
+  if (!links || links.length === 0) return text;
+  let nodes: React.ReactNode[] = [text];
+  const used = new Set<string>();
+  for (const link of links) {
+    if (used.has(link.href)) continue;
+    let replaced = false;
+    nodes = nodes.flatMap((node, idx) => {
+      if (replaced || typeof node !== "string") return [node];
+      const pos = node.indexOf(link.term);
+      if (pos === -1) return [node];
+      replaced = true;
+      used.add(link.href);
+      const out: React.ReactNode[] = [];
+      const before = node.slice(0, pos);
+      const after = node.slice(pos + link.term.length);
+      if (before) out.push(before);
+      out.push(
+        <a
+          key={`${link.href}-${idx}`}
+          href={link.href}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(link.href);
+          }}
+          className="text-[#0284c7] font-semibold hover:underline"
+        >
+          {link.anchor || link.term}
+        </a>
+      );
+      if (after) out.push(after);
+      return out;
+    });
+  }
+  return nodes;
 }
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, onNavigate }) => {
@@ -182,7 +229,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
               {service.secondaryImage ? (
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
                   <p className="sm:col-span-7 text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed">
-                    {service.fullDescription}
+                    {renderServiceProse(service.slug, service.fullDescription, onNavigate)}
                   </p>
                   <figure className="sm:col-span-5">
                     <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm bg-slate-100 aspect-[3/2]">
@@ -205,7 +252,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
                 </div>
               ) : (
                 <p className="text-sm sm:text-lg text-slate-700 leading-relaxed">
-                  {service.fullDescription}
+                  {renderServiceProse(service.slug, service.fullDescription, onNavigate)}
                 </p>
               )}
             </div>
@@ -360,7 +407,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service, o
                   )}
                 </div>
                 <span className="text-sm sm:text-base font-bold text-[#0a2540] group-hover:text-[#0284c7] transition-colors">
-                  {city.name}
+                  {getServiceCityCardAnchor(service.slug, service.name, city.slug, city.name)}
                 </span>
                 <span className="text-xs text-slate-500 mt-1 line-clamp-1">
                   {city.neighborhoods.slice(0, 3).join(", ")}

@@ -170,7 +170,40 @@ export const CitiesIndex: React.FC<CitiesIndexProps> = ({ onNavigate }) => {
             >
               equipe legalizada
             </a>
-            .
+            . Em cada município entregamos frentes especializadas de{" "}
+            <a
+              href="/servicos/reformas-de-telhados-e-coberturas/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/servicos/reformas-de-telhados-e-coberturas/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              reforma de cobertura e telhado
+            </a>
+            ,{" "}
+            <a
+              href="/servicos/impermeabilizacao-de-lajes-e-fundacoes/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/servicos/impermeabilizacao-de-lajes-e-fundacoes/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              impermeabilização de laje
+            </a>{" "}
+            e{" "}
+            <a
+              href="/servicos/pintura-profissional-e-efeitos-decorativos/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/servicos/pintura-profissional-e-efeitos-decorativos/");
+              }}
+              className="text-[#0284c7] font-semibold hover:underline"
+            >
+              pintura externa e texturas
+            </a>{" "}
+            adaptadas ao clima litorâneo.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <a

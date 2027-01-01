@@ -218,9 +218,28 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
             </>
           )}
           <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-            {cityContext
-              ? `Planeje a construção de casas ou reformas em ${cityContext.name} com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica para imóveis em ${cityContext.name}.`
-              : "Planeje a construção de Casas em São Pedro da Aldeia ou sua reforma de casa com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica conforme as melhores práticas da construção civil."}
+            {cityContext ? (
+              `Planeje a construção de casas ou reformas em ${cityContext.name} com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica para imóveis em ${cityContext.name}.`
+            ) : asMainHeading ? (
+              <>
+                Planeje a construção de Casas em{" "}
+                <a
+                  href="/sao-pedro-da-aldeia/"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate("/sao-pedro-da-aldeia/");
+                    }
+                  }}
+                  className="text-[#0284c7] font-semibold hover:underline"
+                >
+                  São Pedro da Aldeia
+                </a>{" "}
+                ou sua reforma de casa com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica conforme as melhores práticas da construção civil.
+              </>
+            ) : (
+              "Planeje a construção de Casas em São Pedro da Aldeia ou sua reforma de casa com previsibilidade total. Simule cronograma, dimensionamento de equipe e as fases de alvenaria, telhado, impermeabilização, gesso, drywall, piscina, muro, pintura, elétrica e hidráulica conforme as melhores práticas da construção civil."
+            )}
           </p>
           <p className="text-xs text-slate-500 mt-2">
             *Planejamento preliminar com base em padrões de engenharia civil e mais de 35 anos de experiência prática de construtor legalizado.
